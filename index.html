@@ -32,12 +32,30 @@ textarea{font:inherit;width:100%;color:var(--text);background:var(--s2);border:1
 img.m,video{max-width:100%;border-radius:14px}
 #toast{position:fixed;inset-inline:16px;bottom:16px;z-index:20;background:var(--s2);border:1px solid var(--sky);border-radius:14px;padding:12px 16px;margin:auto;max-width:520px}
 #jobs:empty::after,#alist:empty::after,#people:empty::after,#feed:empty::after{content:attr(data-empty);color:var(--muted)}
+.off{display:none!important}body{padding-bottom:84px}
+.top{display:flex;gap:8px;margin-bottom:12px}.top input{flex:1;min-width:0;background:#fff;color:#111}
+#cats{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:84px;gap:10px;overflow-x:auto;margin-bottom:20px}
+#cats button{background:none;border:0;padding:0;font-size:.85rem}#cats i{display:grid;place-items:center;width:66px;height:66px;margin:auto;border-radius:45%;font-size:1.8rem;font-style:normal;background:linear-gradient(135deg,#38bdf855,#6366f166)}
+#hero{position:relative;height:160px;border-radius:24px;overflow:hidden;margin-bottom:20px}
+#hero div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;font-size:1.5rem;font-weight:900;color:#041122;background:linear-gradient(135deg,var(--sky),var(--indigo),var(--em));opacity:0;animation:slide 12s infinite}
+#hero div:nth-child(2){animation-delay:4s}#hero div:nth-child(3){animation-delay:8s}
+@keyframes slide{0%{opacity:0;transform:translateX(30px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}section,.card{animation:up .5s both}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+button:active{transform:scale(.95)}
+#nav{position:fixed;bottom:0;inset-inline:0;z-index:8;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav button{background:none;border:0;padding:8px 2px;font-size:.75rem}#nav .act{color:var(--sky)}
+#chatLog{max-height:45vh;overflow:auto}#chatLog p{background:var(--s2);border-radius:12px;padding:6px 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#hero div:first-child{opacity:1}}
 </style>
 </head>
 <body><div class="wrap">
+<div class="top"><button id="menu" aria-label="profile">☰</button><input id="q" type="search"></div>
 <header><span class="brand">CREOVA</span><div class="row">
 <select id="lang" aria-label="Language"><option value="0">العربية</option><option value="1">English</option><option value="2">Français</option></select>
 <span id="who"></span><button id="inBtn" data-t="login"></button><button id="upBtn" class="primary" data-t="signup"></button><button id="outBtn" data-t="logout"></button></div></header>
+<div id="home"><div id="cats"></div><div id="hero"><div data-t="h1"></div><div data-t="h2"></div><div data-t="h3"></div></div></div>
+<section id="svc"><h2 data-t="svc"></h2><div class="row"><select id="fc"></select><select id="fp"><option value="1e9" data-t="anyPrice"></option><option>50</option><option>200</option><option>1000</option><option>10000</option></select></div>
+<form id="sForm" hidden><label><span data-t="cat"></span><select id="sc"></select></label><label><span data-t="jobTitle"></span><input id="st" required maxlength="120"></label><label><span data-t="details"></span><textarea id="sd" required maxlength="2000" placeholder="#hashtag"></textarea></label><label><span data-t="price"></span><input id="sp" type="number" min="20" max="100000" required></label><label><span data-t="dur"></span><select id="sdays"><option>1</option><option>3</option><option>7</option><option>14</option><option>30</option><option>60</option><option>90</option><option>180</option></select></label><label><span data-t="media"></span><input id="sm" type="file" accept="image/*,video/*" required></label><p><button class="primary" data-t="publish"></button></p></form><br><div class="grid" id="slist"></div></section>
 <section><h1 data-t="title"></h1><p data-t="lead"></p><p class="msg" id="notice"></p></section>
 <section id="verify" hidden><h2 data-t="verify"></h2><form id="vForm">
 <label><span data-t="idF"></span><input name="id_front" type="file" accept="image/*" required></label>
@@ -48,8 +66,8 @@ img.m,video{max-width:100%;border-radius:14px}
 <label><span data-t="degSelfie"></span><input name="degree_selfie" type="file" accept="image/*" capture="user" required></label></div>
 <p><button class="primary" data-t="send"></button></p></form></section>
 <section id="admin" hidden><h2 data-t="review"></h2><div id="queue"></div></section>
-<section id="mine" hidden><h2 data-t="profile"></h2><form id="pForm"><textarea id="bio" maxlength="600"></textarea><label><span data-t="skills"></span><input id="skills" maxlength="200"></label><p><button class="primary" data-t="save"></button></p></form></section>
-<section><h2 data-t="jobs"></h2><form id="jForm" hidden><label><span data-t="jobTitle"></span><input id="jt" required maxlength="120"></label><label><span data-t="details"></span><textarea id="jd" required maxlength="3000"></textarea></label><label><span data-t="budget"></span><input id="jb" type="number" min="1" required></label><p><button class="primary" data-t="publish"></button></p></form><div class="grid" id="jobs"></div></section>
+<section id="mine" hidden><h2 data-t="profile"></h2><form id="pForm"><textarea id="bio" maxlength="600"></textarea><label><span data-t="skills"></span><input id="skills" maxlength="200"></label><p data-t="interests"></p><div class="row" id="ints"></div><p><button class="primary" data-t="save"></button></p></form><h3 data-t="inbox"></h3><div class="row" id="inbox"></div></section>
+<section><h2 data-t="jobs"></h2><form id="jForm" hidden><label><span data-t="jobTitle"></span><input id="jt" required maxlength="120"></label><label><span data-t="details"></span><textarea id="jd" required maxlength="3000"></textarea></label><label><span data-t="budget"></span><input id="jb" type="number" min="20" max="100000" required></label><label><span data-t="cat"></span><select id="jc"></select></label><p><button class="primary" data-t="publish"></button></p></form><div class="grid" id="jobs"></div></section>
 <section><h2 data-t="auctions"></h2><form id="aForm" hidden><label><span data-t="jobTitle"></span><input id="at" required maxlength="120"></label><label><span data-t="details"></span><textarea id="ad" required maxlength="3000"></textarea></label><label><span data-t="start"></span><input id="as" type="number" min="1" required></label><label><span data-t="dur"></span><input id="adays" type="number" min="1" max="30" value="3" required></label><p data-t="fee20"></p><p><button class="primary" data-t="publish"></button></p></form><div class="grid" id="alist"></div></section>
 <section><h2 data-t="people"></h2><div class="grid" id="people"></div></section>
 <section><h2 data-t="posts"></h2><form id="fForm" hidden><textarea id="pb" required maxlength="2000"></textarea><div class="row"><input id="pm" type="file" accept="image/*,video/*"><button class="primary" data-t="publish"></button></div></form><div id="feed"></div></section>
@@ -58,6 +76,8 @@ img.m,video{max-width:100%;border-radius:14px}
 </div>
 <dialog id="np"><form id="npForm"><label><span data-t="newPass"></span><input id="npv" type="password" minlength="8" required autocomplete="new-password"></label><p class="row"><button class="primary" data-t="save"></button></p></form></dialog>
 <dialog id="ask"><form method="dialog"><label><span data-t="price"></span><input id="qp" type="number" min="1" step="any" required></label><label id="qmBox"><span data-t="details"></span><textarea id="qm" maxlength="2000"></textarea></label><p class="row"><button class="primary" value="ok" data-t="send"></button><button value="no" formnovalidate data-t="close"></button></p></form></dialog>
+<dialog id="chat"><div id="chatLog"></div><form id="chForm"><textarea id="chText" required maxlength="2000"></textarea><p class="row"><button class="primary" data-t="send"></button><button type="button" id="chClose" data-t="close"></button></p></form></dialog>
+<nav id="nav"></nav>
 <div id="toast" role="status" hidden></div>
 <dialog id="auth"><form id="authForm"><h2 id="authTitle"></h2>
 <label><span data-t="email"></span><input id="email" type="email" required></label>
@@ -120,6 +140,10 @@ bid:["زايد","Bid","Enchérir"],top:["أعلى مزايدة","Highest bid","M
 contact:["راسلنا","Contact us","Contactez-nous"],yourMail:["إيميلك","Your email","Votre e-mail"],message:["رسالتك","Your message","Votre message"],sent:["وصلت رسالتك.","Message sent.","Message envoyé."],
 newPass:["كلمة السر الجديدة (8 أحرف على الأقل)","New password (8+ characters)","Nouveau mot de passe (8 caractères min.)"],
 eLink:["الرابط منتهي أو مستعمل. اطلب رابطاً جديداً من «دخول» ثم «نسيت كلمة السر».","This link expired or was already used. Request a new one.","Lien expiré ou déjà utilisé. Demandez-en un nouveau."],
+svc:["الخدمات","Services","Services"],cat:["التصنيف","Category","Catégorie"],anyPrice:["كل الأسعار","Any price","Tous les prix"],media:["صورة أو فيديو للعمل","Photo or video of your work","Photo ou vidéo"],
+interests:["اهتماماتي","My interests","Mes intérêts"],inbox:["الرسائل","Messages","Messages"],contactS:["راسل البائع","Message","Contacter"],
+h1:["مستقلون موثّقون لمشروعك","Verified freelancers for your project","Freelances vérifiés"],h2:["انشر مشروعك واستقبل العروض","Post a project, get proposals","Publiez, recevez des offres"],h3:["اعرض خدمتك وابدأ البيع","Offer your service and sell","Vendez vos services"],
+vHome:["الرئيسية","Home","Accueil"],vSvc:["الخدمات","Services","Services"],vJobs:["المشاريع","Projects","Projets"],vAuc:["المزادات","Auctions","Enchères"],vMe:["حسابي","Me","Moi"],
 empty:["لا يوجد شيء بعد.","Nothing here yet.","Rien pour le moment."],
 upDocs:["حسابك غير موثّق بعد. ارفع وثائقك ليتم مراجعتها.","Your account isn’t verified yet. Upload your documents for review.","Compte non vérifié. Envoyez vos documents."],
 eLogin:["البريد أو كلمة المرور غير صحيحة.","Wrong email or password.","E-mail ou mot de passe incorrect."],
@@ -168,13 +192,14 @@ async function load(){
   for(const id of ["jobs","alist","people","feed"])$(id).dataset.empty=t("empty");
   if(me){$("bio").value=me.bio||"";$("skills").value=me.skills||""}
   if(!db)return;
-  const people=await run(db.from("profiles").select().eq("role","seller").eq("status","approved").limit(50));
-  $("people").innerHTML=people.map(p=>`<div class="card"><h3>${esc(p.name)}${tick(p)}</h3><small>${esc(p.uni)}</small><p>${esc(p.bio)}</p><small>${esc(p.skills)}</small></div>`).join("");
-  const jobs=await run(db.from("jobs").select("*,proposals(price,message,profiles(name))").order("created_at",{ascending:false}).limit(50));
-  $("jobs").innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.details)}</p><span class="price">$${+j.budget}</span>${j.owner===me?.id?`<h4>${t("offers")}</h4>`+j.proposals.map(o=>`<p>${esc(o.profiles.name)}: $${+o.price} — ${esc(o.message)}</p>`).join(""):ok()&&me.role==="seller"?` <button data-apply="${j.id}">${t("apply")}</button>`:""}</div>`).join("");
+  const people=await run(db.from("profiles").select().eq("role","seller").eq("status","approved").order("rating",{ascending:false}).limit(50));
+  $("people").innerHTML=people.map(p=>`<div class="card"><h3>${esc(p.name)}${tick(p)}</h3><b>${p.rating_n?"★ "+(+p.rating).toFixed(1)+" ("+p.rating_n+")":""}</b><small>${esc(p.uni)}</small><p>${esc(p.bio)}</p><small>${esc(p.skills)}</small></div>`).join("");
+  const jobs=await run(db.from("jobs").select("*,proposals(seller,price,message,profiles(name))").order("created_at",{ascending:false}).limit(50));
+  $("jobs").innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.details)}</p><span class="price">$${+j.budget}</span>${j.owner===me?.id?`<h4>${t("offers")}</h4>`+j.proposals.map(o=>`<p>${esc(o.profiles.name)}: $${+o.price} — ${esc(o.message)}<br><button data-chat="${o.seller}">💬</button> ${[1,2,3,4,5].map(n=>`<button data-star="${o.seller}:${n}">${n}★</button>`).join("")}</p>`).join(""):ok()&&me.role==="seller"?` <button data-apply="${j.id}">${t("apply")}</button>`:""}</div>`).join("");
   const posts=await run(db.from("posts").select("*,profiles(name,status)").order("created_at",{ascending:false}).limit(20));
   $("feed").innerHTML=posts.map(p=>{let m="";if(p.media){const url=esc(db.storage.from("media").getPublicUrl(p.media).data.publicUrl);m=/\.(mp4|webm|mov)$/i.test(p.media)?`<video controls preload="none" src="${url}"></video>`:`<img class="m" loading="lazy" src="${url}">`}return `<div class="card"><b>${esc(p.profiles.name)}${tick(p.profiles)}</b><p>${esc(p.body)}</p>${m}</div>`}).join("");
   await auctions();
+  await market();
   if(isAdmin){
     const q=await run(db.from("profiles").select().eq("status","pending"));
     $("queue").innerHTML=q.map(p=>`<div class="card"><b>${esc(p.name)}</b> ${t(p.role)} ${esc(p.uni)}<div class="row"><button data-docs="${p.id}">📄</button><button data-review="${p.id}" data-ok="1">${t("approve")}</button><button data-review="${p.id}" data-ok="">${t("reject")}</button></div><div id="d${p.id}"></div></div>`).join("");
@@ -193,7 +218,7 @@ form("authForm",async()=>{
 });
 form("vForm",async()=>{for(const i of all("#vForm input:enabled"))await upload("docs",i.files[0],i.name);await run(db.rpc("resubmit"));$("vForm").reset();say(t("pending"));await load()});
 form("pForm",async()=>{await run(db.from("profiles").update({bio:$("bio").value,skills:$("skills").value}).eq("id",me.id));say(t("ok"));await load()});
-form("jForm",async()=>{await run(db.from("jobs").insert({title:$("jt").value,details:$("jd").value,budget:$("jb").value}));$("jForm").reset();await load()});
+form("jForm",async()=>{await run(db.from("jobs").insert({title:$("jt").value,details:$("jd").value,budget:$("jb").value,category:$("jc").value}));$("jForm").reset();await load()});
 form("fForm",async()=>{const f=$("pm").files[0];await run(db.from("posts").insert({body:$("pb").value,media:f?await upload("media",f,"post"):null}));$("fForm").reset();await load()});
 document.onclick=async e=>{
   const d=e.target.closest("button")?.dataset;if(!d)return;
@@ -230,5 +255,48 @@ document.addEventListener("click",async e=>{
   if(d.bid){const a=await ask(false);if(!a)return;await run(db.rpc("place_bid",{aid:d.bid,amount:a.price}));say(t("ok"));await load()}
   if(d.activate){await run(db.rpc("activate_auction",{aid:d.activate}));await load()}
 });
+const CATS={eng:["🏗️","هندسة","Engineering","Ingénierie"],design:["🎨","تصميم","Design","Design"],code:["💻","برمجة","Development","Code"],video:["🎬","فيديو","Video","Vidéo"],photo:["📷","تصوير","Photography","Photo"],write:["✍️","كتابة","Writing","Rédaction"],market:["📣","تسويق","Marketing","Marketing"],trans:["🌐","ترجمة","Translation","Traduction"]};
+const VIEWS=[["home","🏠","vHome"],["svc","🛍️","vSvc"],["jobs","📋","vJobs"],["auc","🔨","vAuc"],["me","👤","vMe"]];
+let view="home",services=[],peer,asked;
+const sec=id=>$(id).closest("section")||$(id);
+function show(v){view=v;const map={home:["home","people","feed"],svc:["svc"],jobs:["jobs"],auc:["alist"],me:["verify","admin","mine","cForm"]};
+  for(const[k,ids]of Object.entries(map))ids.forEach(i=>sec(i).classList.toggle("off",k!==v));
+  document.querySelector('[data-t="title"]').closest("section").classList.toggle("off",v!=="home");
+  document.querySelector('[data-t="rules"]').closest("section").classList.toggle("off",v!=="me");
+  $("nav").innerHTML=VIEWS.map(([k,i,l])=>`<button data-view="${k}" class="${k===v?"act":""}">${i}<br>${t(l)}</button>`).join("");scrollTo(0,0)}
+function draw(){const q=$("q").value.trim().toLowerCase(),mine=me?.interests||[],hit=x=>mine.includes(x.category)?1:0;
+  const list=services.filter(x=>(!$("fc").value||x.category===$("fc").value)&&+x.price<=+$("fp").value&&(x.title+x.details+x.profiles?.name).toLowerCase().includes(q))
+   .sort((a,b)=>hit(b)-hit(a)||(b.profiles?.rating||0)-(a.profiles?.rating||0));
+  $("slist").innerHTML=list.map(x=>{const u=esc(db.storage.from("media").getPublicUrl(x.media).data.publicUrl),p=x.profiles||{};
+  return `<div class="card">${/\.(mp4|webm|mov)$/i.test(x.media)?`<video controls preload="metadata" src="${u}"></video>`:`<img class="m" loading="lazy" src="${u}">`}<h3>${esc(x.title)}</h3><p>${esc(x.details)}</p><span class="price">$${+x.price}</span><p>⏱ ${+x.days} ${t("dur")}<br>${esc(p.name)} ${p.rating_n?"★ "+(+p.rating).toFixed(1):""}</p>${me&&me.id!==x.seller?`<button data-chat="${x.seller}">${t("contactS")}</button>`:""}</div>`}).join("")||`<p>${t("empty")}</p>`}
+async function market(){
+  const opts=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]} ${c[L+1]}</option>`).join("");
+  for(const id of ["sc","jc"])$(id).innerHTML=opts;
+  const f=$("fc").value;$("fc").innerHTML=`<option value="">${t("all")||"★"}</option>`+opts;$("fc").value=f;
+  $("cats").innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-go="${k}"><i>${c[0]}</i>${c[L+1]}</button>`).join("");
+  $("q").placeholder="🔍 "+t("svc");$("sForm").hidden=!(ok()&&me.role==="seller");
+  $("ints").innerHTML=Object.entries(CATS).map(([k,c])=>`<label><input type="checkbox" value="${k}" ${me?.interests?.includes(k)?"checked":""}> ${c[L+1]}</label>`).join("");
+  services=await run(db.from("services").select("*,profiles(name,rating,rating_n)").order("created_at",{ascending:false}).limit(100));draw();
+  if(me){const m=await run(db.from("dms").select("*,s:profiles!dms_sender_fkey(name),r:profiles!dms_receiver_fkey(name)").order("id",{ascending:false}).limit(100));
+    const seen=new Map(m.map(x=>x.sender===me.id?[x.receiver,x.r?.name]:[x.sender,x.s?.name]));
+    $("inbox").innerHTML=[...seen].map(([id,n])=>`<button data-chat="${id}">💬 ${esc(n)}</button>`).join("")}
+  if(me&&!me.interests?.length&&!asked){asked=true;show("me");say(t("interests"))}else show(view);
+}
+async function chat(id){peer=id;const m=await run(db.from("dms").select().or(`sender.eq.${id},receiver.eq.${id}`).order("id").limit(200));
+  $("chatLog").innerHTML=m.map(x=>`<p>${x.sender===me.id?"➤ ":""}${esc(x.body)}</p>`).join("");if(!$("chat").open)$("chat").showModal();$("chatLog").scrollTop=1e6}
+form("sForm",async()=>{const media=await upload("media",$("sm").files[0],"svc");await run(db.from("services").insert({category:$("sc").value,title:$("st").value,details:$("sd").value,price:$("sp").value,days:$("sdays").value,media}));$("sForm").reset();say(t("ok"));await load()});
+form("chForm",async()=>{await run(db.from("dms").insert({receiver:peer,body:$("chText").value}));$("chText").value="";await chat(peer)});
+$("pForm").addEventListener("change",async e=>{if(e.target.type!=="checkbox")return;const interests=all("#ints input:checked").map(i=>i.value);await run(db.from("profiles").update({interests}).eq("id",me.id));me.interests=interests;draw()});
+document.addEventListener("click",async e=>{const d=e.target.closest("button")?.dataset;if(!d)return;
+  if(d.view)show(d.view);
+  if(d.go){$("fc").value=d.go;show("svc");if(db)draw()}
+  if(d.chat)await chat(d.chat);
+  if(d.star){const[seller,stars]=d.star.split(":");await run(db.from("reviews").insert({seller,stars}));say(t("ok"));await load()}});
+$("chClose").onclick=()=>$("chat").close();
+$("menu").onclick=()=>show("me");
+$("q").oninput=()=>{if(view!=="svc")show("svc");if(db)draw()};$("fc").onchange=$("fp").onchange=()=>db&&draw();
+document.querySelector("header").after($("notice"));
+lang();show("home");
+
 load().then(()=>{if(/error_code|error=/.test(HASH))say(t("eLink"));else if(db&&HASH.includes("type=recovery"))recover()});
 </script></body></html>
