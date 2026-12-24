@@ -30,6 +30,8 @@ label input,label select{display:block;width:100%;margin-top:5px}
 [hidden]{display:none!important}
 textarea{font:inherit;width:100%;color:var(--text);background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px}
 img.m,video{max-width:100%;border-radius:14px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;z-index:20;background:var(--s2);border:1px solid var(--sky);border-radius:14px;padding:12px 16px;margin:auto;max-width:520px}
+#jobs:empty::after,#alist:empty::after,#people:empty::after,#feed:empty::after{content:attr(data-empty);color:var(--muted)}
 </style>
 </head>
 <body><div class="wrap">
@@ -54,6 +56,8 @@ img.m,video{max-width:100%;border-radius:14px}
 <section><h2 data-t="contact"></h2><form id="cForm"><label><span data-t="name"></span><input id="cn" required maxlength="80"></label><label><span data-t="yourMail"></span><input id="ce" type="email" required></label><label><span data-t="message"></span><textarea id="cm" required maxlength="2000"></textarea></label><p><button class="primary" data-t="send"></button></p></form></section>
 <section><h2 data-t="rules"></h2><ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ul></section>
 </div>
+<dialog id="ask"><form method="dialog"><label><span data-t="price"></span><input id="qp" type="number" min="1" step="any" required></label><label id="qmBox"><span data-t="details"></span><textarea id="qm" maxlength="2000"></textarea></label><p class="row"><button class="primary" value="ok" data-t="send"></button><button value="no" formnovalidate data-t="close"></button></p></form></dialog>
+<div id="toast" role="status" hidden></div>
 <dialog id="auth"><form id="authForm"><h2 id="authTitle"></h2>
 <label><span data-t="email"></span><input id="email" type="email" required></label>
 <label><span data-t="pass"></span><input id="pass" type="password" required minlength="8"></label>
@@ -112,7 +116,17 @@ rejected:["رُفض الطلب. أعد إرسال وثائق أوضح.","Rejecte
 auctions:["المزادات","Auctions","Enchères"],start:["سعر البداية ($)","Starting price ($)","Prix de départ ($)"],dur:["المدة بالأيام","Duration (days)","Durée (jours)"],
 fee20:["يظهر المزاد بعد دفع رسم 20$ وموافقة الإدارة.","It goes live after the $20 fee and admin approval.","Visible après les 20 $ et la validation."],
 bid:["زايد","Bid","Enchérir"],top:["أعلى مزايدة","Highest bid","Meilleure offre"],ends:["ينتهي","Ends","Fin"],activate:["تفعيل (تم دفع 20$)","Activate ($20 paid)","Activer (20 $ payés)"],
-contact:["راسلنا","Contact us","Contactez-nous"],yourMail:["إيميلك","Your email","Votre e-mail"],message:["رسالتك","Your message","Votre message"],sent:["وصلت رسالتك.","Message sent.","Message envoyé."]
+contact:["راسلنا","Contact us","Contactez-nous"],yourMail:["إيميلك","Your email","Votre e-mail"],message:["رسالتك","Your message","Votre message"],sent:["وصلت رسالتك.","Message sent.","Message envoyé."],
+empty:["لا يوجد شيء بعد.","Nothing here yet.","Rien pour le moment."],
+upDocs:["حسابك غير موثّق بعد. ارفع وثائقك ليتم مراجعتها.","Your account isn’t verified yet. Upload your documents for review.","Compte non vérifié. Envoyez vos documents."],
+eLogin:["البريد أو كلمة المرور غير صحيحة.","Wrong email or password.","E-mail ou mot de passe incorrect."],
+eConfirm:["أكّد بريدك أولاً من الرسالة التي وصلتك.","Confirm your email first.","Confirmez d’abord votre e-mail."],
+eExists:["هذا البريد مسجّل. سجّل الدخول.","This email is already registered.","E-mail déjà inscrit."],
+eRate:["محاولات كثيرة. انتظر قليلاً ثم حاول.","Too many attempts. Wait a bit.","Trop d’essais. Patientez."],
+eDup:["قدّمت عرضاً على هذا المشروع من قبل.","You already sent a proposal.","Vous avez déjà proposé."],
+eLow:["المبلغ أقل من المطلوب.","Your bid is too low.","Offre trop basse."],
+eBig:["الملف أكبر من 50 ميغا.","The file is over 50 MB.","Fichier de plus de 50 Mo."],
+eNet:["تعذّر الاتصال. تحقّق من الإنترنت.","Connection failed. Check your internet.","Connexion impossible."]
 };
 const CODES="LB961 SA966 AE971 EG20 JO962 IQ964 KW965 QA974 BH973 OM968 SY963 PS970 YE967 MA212 DZ213 TN216 LY218 SD249 MR222 SO252 DJ253 KM269 FR33 DE49 GB44 IT39 ES34 PT351 NL31 BE32 CH41 SE46 NO47 PL48 RU7 UA380 ZA27 NG234 KE254 ET251 GH233 TZ255 US1 CA1 BR55 AR54 MX52 CL56 IR98 TR90 CN86 JP81 IN91 AU61 NZ64".split(" ").map(s=>[s.slice(0,2),s.slice(2)]);
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
@@ -121,7 +135,11 @@ const db=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
 let L=0,me=null,isAdmin=false,mode="in",uniData;
 try{L=+localStorage.getItem("cr_lang")||0}catch{}
 const t=k=>T[k][L],ok=()=>me?.status==="approved",tick=p=>p.status==="approved"?' <span class="tick">✓</span>':"";
-const say=m=>alert(m),run=async q=>{const{data,error}=await q;if(error){say(t("err")+error.message);throw error}return data};
+let timer;
+const say=m=>{const b=$("toast"),d=document.querySelector("dialog[open]");(d||document.body).append(b);b.textContent=m;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,6000)};
+const ERRORS=[[/invalid login/i,"eLogin"],[/not confirmed/i,"eConfirm"],[/already registered/i,"eExists"],[/rate limit|too many|security purposes/i,"eRate"],[/proposals_job_id_seller/i,"eDup"],[/bid too low/i,"eLow"],[/maximum allowed size|too large/i,"eBig"],[/fetch|network|load failed/i,"eNet"]];
+const run=async q=>{const{data,error}=await q;if(error){const k=ERRORS.find(([r])=>r.test(error.message));say(k?t(k[1]):t("err")+error.message);throw error}return data};
+function ask(withMsg){$("qp").value=$("qm").value="";$("qmBox").hidden=!withMsg;$("qm").required=withMsg;const d=$("ask");d.returnValue="";d.showModal();return new Promise(r=>d.addEventListener("close",()=>r(d.returnValue==="ok"&&{price:$("qp").value,message:$("qm").value}),{once:true}))}
 
 function lang(){
   const code=["ar","en","fr"][L];
@@ -142,6 +160,8 @@ async function load(){
   all("#sDocs input").forEach(i=>i.disabled=me?.role!=="seller");
   $("notice").textContent=!db?t("offline"):me&&!ok()?t(me.status==="rejected"?"rejected":"pending"):"";
   $("jForm").hidden=!(ok()&&me.role==="buyer");$("fForm").hidden=!ok();$("admin").hidden=!isAdmin;
+  if(me&&me.status==="pending"){const{data}=await db.storage.from("docs").list(me.id);const sent=(data?.length||0)>=(me.role==="seller"?6:4);$("verify").hidden=sent;if(!sent)$("notice").textContent=t("upDocs")}
+  for(const id of ["jobs","alist","people","feed"])$(id).dataset.empty=t("empty");
   if(me){$("bio").value=me.bio||"";$("skills").value=me.skills||""}
   if(!db)return;
   const people=await run(db.from("profiles").select().eq("role","seller").eq("status","approved").limit(50));
@@ -157,14 +177,15 @@ async function load(){
   }
 }
 async function upload(bucket,file,name){
+  if(file.size>50*1024*1024){say(t("eBig"));throw new Error("big")}
   const path=`${me.id}/${name}-${Date.now()}.${file.name.split(".").pop().toLowerCase()}`;
   await run(db.storage.from(bucket).upload(path,file));return path;
 }
 function form(id,fn){$(id).onsubmit=async e=>{e.preventDefault();if(!db)return say(t("offline"));const b=e.submitter;b.disabled=true;try{await fn()}finally{b.disabled=false}}}
 form("authForm",async()=>{
   const email=$("email").value.trim(),password=$("pass").value;
-  const d=await run(mode==="up"?db.auth.signUp({email,password,options:{data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
-  $("auth").close();if(!d.session)return say(t("checkMail"));await load();
+  const d=await run(mode==="up"?db.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
+  if(mode==="up"&&d.user?.identities?.length===0)return say(t("eExists"));$("auth").close();if(!d.session)return say(t("checkMail"));await load();
 });
 form("vForm",async()=>{for(const i of all("#vForm input:enabled"))await upload("docs",i.files[0],i.name);await run(db.rpc("resubmit"));$("vForm").reset();say(t("pending"));await load()});
 form("pForm",async()=>{await run(db.from("profiles").update({bio:$("bio").value,skills:$("skills").value}).eq("id",me.id));say(t("ok"));await load()});
@@ -172,7 +193,7 @@ form("jForm",async()=>{await run(db.from("jobs").insert({title:$("jt").value,det
 form("fForm",async()=>{const f=$("pm").files[0];await run(db.from("posts").insert({body:$("pb").value,media:f?await upload("media",f,"post"):null}));$("fForm").reset();await load()});
 document.onclick=async e=>{
   const d=e.target.closest("button")?.dataset;if(!d)return;
-  if(d.apply){const price=prompt(t("price"));if(!price)return;const message=prompt(t("details"));if(!message)return;await run(db.from("proposals").insert({job_id:d.apply,price,message}));say(t("ok"))}
+  if(d.apply){const a=await ask(true);if(!a)return;await run(db.from("proposals").insert({job_id:d.apply,...a}));say(t("ok"));await load()}
   if(d.docs){const files=await run(db.storage.from("docs").list(d.docs));const links=await Promise.all(files.map(async f=>{const s=await run(db.storage.from("docs").createSignedUrl(`${d.docs}/${f.name}`,300));return `<p><a style="color:var(--sky)" target="_blank" rel="noopener" href="${esc(s.signedUrl)}">${esc(f.name)}</a></p>`}));$("d"+d.docs).innerHTML=links.join("")||"—"}
   if(d.review){await run(db.rpc("review",{target:d.review,approve:!!d.ok}));await load()}
 };
@@ -200,7 +221,7 @@ form("aForm",async()=>{await run(db.from("auctions").insert({title:$("at").value
 form("cForm",async()=>{await run(db.from("messages").insert({name:$("cn").value,reply_email:$("ce").value,body:$("cm").value}));$("cForm").reset();say(t("sent"))});
 document.addEventListener("click",async e=>{
   const d=e.target.closest("button")?.dataset;if(!d)return;
-  if(d.bid){const amount=prompt(t("price"));if(!amount)return;await run(db.rpc("place_bid",{aid:d.bid,amount}));await load()}
+  if(d.bid){const a=await ask(false);if(!a)return;await run(db.rpc("place_bid",{aid:d.bid,amount:a.price}));say(t("ok"));await load()}
   if(d.activate){await run(db.rpc("activate_auction",{aid:d.activate}));await load()}
 });
 load();
