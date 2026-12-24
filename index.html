@@ -1,149 +1,618 @@
-cle at 85% 0%, rgba(124,58,237,0.22), transparent 42%),
-        radial-gradient(circle at 12% 18%, rgba(34,211,238,0.10), transparent 36%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREOVA — البوابة العالمية المفتوحة</title>
+  <meta name="description" content="منصة CREOVA العالمية المفتوحة للمزادات والخدمات الهندسية والتصميم والبرمجيات مع تقسيم عادل للعمولة وربط مباشر عبر تليجرام." />
+  <link rel="canonical" href="https://www.creova.global/" />
+  <style>
+    :root {
+      --bg: #040712;
+      --surface: #0b1327;
+      --surface-2: #121f3d;
+      --text: #f8fafc;
+      --muted: #a4b5d3;
+      --line: rgba(148, 163, 184, 0.22);
+      --sky: #38bdf8;
+      --indigo: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --radius: 22px;
     }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.55rem; letter-spacing: 1px; }
-    .logo-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #090611; font-size: 1rem; }
-    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    select.lang { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
-    .btn { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border: none; padding: 11px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
-    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 11px 16px; border-radius: 12px; text-decoration: none; display: inline-block; }
-    .hero { padding: 52px 0 32px; text-align: center; }
-    .pill { display: inline-block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #a7f3d0; padding: 6px 14px; border-radius: 999px; font-size: 0.86rem; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(1.9rem, 4.3vw, 3rem); line-height: 1.22; max-width: 860px; margin: 0 auto 14px; }
-    .hero p { color: var(--muted); max-width: 740px; margin: 0 auto 24px; }
-    section { padding: 34px 0; }
-    .section-title { font-size: 1.55rem; margin-bottom: 8px; }
-    .section-sub { color: var(--muted); margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .card p { color: var(--muted); font-size: 0.93rem; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { background: rgba(124, 58, 237, 0.18); border: 1px solid var(--border); color: #ede9fe; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; }
-    .rules { background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(124,58,237,0.12)); border: 1px solid rgba(239,68,68,0.35); border-radius: var(--radius); padding: 22px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.88rem; color: #ede9fe; margin-bottom: 5px; }
-    .field input, .field select, .field textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; }
-    .field textarea { min-height: 96px; resize: vertical; }
-    .stars { color: var(--warn); letter-spacing: 2px; margin-bottom: 6px; }
-    .msg { margin-top: 10px; font-size: 0.9rem; display: none; }
-    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.85;
+      background:
+        radial-gradient(1100px 560px at 85% -6%, rgba(56,189,248,0.22), transparent 60%),
+        radial-gradient(900px 500px at 15% 8%, rgba(99,102,241,0.22), transparent 60%),
+        var(--bg);
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 20px 96px; }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.35), 0 12px 28px rgba(0,0,0,0.45); }
+      50% { box-shadow: 0 0 24px 4px rgba(99,102,241,0.35), 0 14px 32px rgba(0,0,0,0.55); }
+    }
+
+    header.topbar {
+      position: sticky; top: 12px; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 22px; border-radius: var(--radius);
+      background: rgba(11, 19, 39, 0.9); border: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .logo-anim { border-radius: 28px; animation: logoFloat 3.6s ease-in-out infinite, haloPulse 3.6s ease-in-out infinite; }
+    .brand-name {
+      font-size: 1.6rem; font-weight: 900; letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #ffffff, var(--sky), var(--emerald));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand-sub { font-size: 0.9rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    button, select, input, textarea {
+      font: inherit; color: var(--text); border-radius: 14px;
+      border: 1px solid var(--line); background: var(--surface-2);
+    }
+    button, select { padding: 11px 16px; cursor: pointer; font-weight: 700; }
+    button.primary, a.primary-link {
+      border: none; color: #041122; font-weight: 900; text-decoration: none;
+      background: linear-gradient(135deg, var(--sky), var(--indigo) 56%, var(--emerald));
+      padding: 11px 18px; border-radius: 14px; display: inline-flex; align-items: center;
+    }
+    a.ghost-link {
+      text-decoration: none; color: var(--text); font-weight: 700;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+      padding: 11px 16px; border-radius: 14px; display: inline-flex; align-items: center;
+    }
+
+    .nav {
+      margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;
+      padding: 10px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .nav a {
+      text-decoration: none; color: var(--muted); font-weight: 700;
+      padding: 9px 15px; border-radius: 12px;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-2); }
+
+    .hero {
+      margin-top: 22px; padding: 44px 34px; border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, rgba(18,31,61,0.94), rgba(11,19,39,0.98));
+    }
+    .hero-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    h1 { margin: 18px 0 12px; font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 900; line-height: 1.2; }
+    .lead { max-width: 900px; color: var(--muted); font-size: 1.15rem; margin: 0 0 24px; }
+
+    .section {
+      margin-top: 26px; padding: 28px; border-radius: 26px;
+      border: 1px solid var(--line); background: var(--surface);
+    }
+    .section h2 { margin: 0 0 6px; font-size: 1.7rem; font-weight: 900; }
+    .section p.sub { margin: 0 0 20px; color: var(--muted); }
+
+    .stepper { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .step-btn.active { border-color: var(--sky); background: rgba(56,189,248,0.16); }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .field label { display: block; font-weight: 700; margin-bottom: 7px; }
+    .field input, .field textarea, .field select { width: 100%; padding: 12px 14px; }
+    .phone-row { display: grid; grid-template-columns: 225px 1fr; gap: 10px; }
+    @media (max-width: 640px) { .phone-row { grid-template-columns: 1fr; } }
+
+    .calc-box {
+      margin-top: 18px; padding: 18px; border-radius: 18px;
+      background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .calc-result {
+      margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .kpi { padding: 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+    .kpi span { display: block; color: var(--muted); font-size: 0.9rem; }
+    .kpi strong { font-size: 1.25rem; color: var(--emerald); }
+
+    .portfolio-grid {
+      margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+    }
+    .portfolio-grid img { width: 100%; height: 120px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+
+    .policy-card {
+      padding: 20px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .policy-card ul { margin: 8px 0 0; padding-inline-start: 20px; color: var(--muted); }
+
+    .status { margin-top: 12px; font-weight: 700; color: var(--emerald); }
+    .status.err { color: var(--rose); }
+    .tg-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tg-inline input { flex: 1 1 260px; padding: 12px 14px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="nav">
-      <div class="logo"><span class="logo-mark">C</span>CREOVA</div>
-      <div class="nav-actions">
-        <select class="lang" aria-label="Language" onchange="setLocale(this.value)">
-          <option value="ar">العربية</option>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <svg class="logo-anim" width="54" height="54" viewBox="0 0 120 120" fill="none" aria-label="شعار CREOVA">
+          <defs>
+            <linearGradient id="cg" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="55%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="100" height="100" rx="28" fill="#0B1020" stroke="url(#cg)" stroke-width="4"/>
+          <path d="M76 39A27 27 0 1 0 76 81" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="76" cy="60" r="9" fill="url(#cg)"/>
+        </svg>
+        <div>
+          <div class="brand-name">CREOVA</div>
+          <div class="brand-sub" data-i18n="brandSub">بوابة عالمية مفتوحة • مزادات • ملفات مهنية</div>
+        </div>
+      </a>
+
+      <div class="controls">
+        <select id="langSelect" aria-label="اللغة">
+          <option value="ar">العربية الفصحى</option>
           <option value="en">English</option>
           <option value="fr">Français</option>
-          <option value="de">Deutsch</option>
-          <option value="es">Español</option>
-          <option value="pt">Português</option>
         </select>
-        <a class="btn-ghost" href="#rules">السياسة</a>
-        <a class="btn" href="#builder">ابدأ الآن</a>
+        <a class="ghost-link" href="#policies" data-i18n="navPolicies">السياسات والشروط</a>
+        <a class="primary-link" href="#onboarding" data-i18n="ctaComplete">إكمال الحساب</a>
       </div>
     </header>
 
-    <section class="hero">
-      <div class="pill">متاجر مجانية • إنتاج أصلي داخل المنصة • ضمان مالي 5–6 أيام</div>
-      <h1>بوابة عالمية للمحترفين: متجرك مجاني، والهوية والأصالة تحت الفحص</h1>
-      <p>هندسة، برمجة وتطبيقات، تصميم ورسم، كتب ومفكرات، كورسات وتدريس خصوصي، ومزادات مؤقتة (1–10 أيام) — مع استبعاد الطب بالكامل.</p>
-      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <a class="btn" href="#builder">افتح متجرك المجاني كبائع</a>
-        <a class="btn-ghost" href="#support">دخول / تواصل كمشتري</a>
+    <nav class="nav" aria-label="أقسام المنصة">
+      <a href="#onboarding" data-i18n="navOnboarding">إكمال الحساب</a>
+      <a href="#pricingCalc" data-i18n="navPricing">حاسبة العمولة (50/50)</a>
+      <a href="#telegramBox" data-i18n="navTg">تليجرام</a>
+      <a href="#policies" data-i18n="navPolicies">السياسات والشروط</a>
+    </nav>
+
+    <section class="hero" id="top">
+      <div class="hero-brand">
+        <svg class="logo-anim" width="76" height="76" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cg2" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="55%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="100" height="100" rx="28" fill="#0B1020" stroke="url(#cg2)" stroke-width="4"/>
+          <path d="M76 39A27 27 0 1 0 76 81" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="76" cy="60" r="9" fill="url(#cg2)"/>
+        </svg>
+        <div>
+          <div class="brand-name" style="font-size:2.25rem;">CREOVA</div>
+          <div class="brand-sub" data-i18n="heroTag">سوق عالمي مفتوح للهندسة والتصميم والبرمجيات والمزادات</div>
+        </div>
+      </div>
+
+      <h1 data-i18n="heroTitle">تصفّح بحرية، وتقاسم العمولة بعدالة بين البائع والمشتري</h1>
+      <p class="lead" data-i18n="heroLead">
+        تتيح بوابة CREOVA المعاينة المفتوحة للمزادات والخدمات، وتعتمد تقسيماً عادلاً للعمولة مناصفةً بين البائع والمشتري، مع قبول واسع للجنسيات ووثائق التحقق المتاحة (بطاقة الهوية، جواز السفر، أو إخراج القيد).
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="primary-link" href="#onboarding" data-i18n="ctaComplete">إكمال الحساب</a>
+        <a class="ghost-link" href="#pricingCalc" data-i18n="ctaCalc">احتساب العمولة</a>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">التخصصات والبرامج المعتمدة</h2>
-      <div class="pill-row">
-        <span class="tag">معماري ومدني وMEP (AutoCAD, Revit, ETABS)</span>
-        <span class="tag">تطبيقات وSaaS وذكاء اصطناعي</span>
-        <span class="tag">تصميم ورسم ومفكرات (Figma, Illustrator, Procreate)</span>
-        <span class="tag">كورسات وتدريس خصوصي وورش شركات</span>
-        <span class="tag">مزادات كتب وقصص (فتح 20$ • عمولة 10%)</span>
-        <span class="tag">خدمات (عمولة 25% • حد أدنى 30$)</span>
-        <span class="tag">Stock وسائط (من 1$ • SHA-256)</span>
-      </div>
-    </section>
+    <!-- Onboarding & Global KYC -->
+    <section class="section" id="onboarding">
+      <h2 data-i18n="onboardTitle">إكمال الحساب والتحقق العالمي</h2>
+      <p class="sub" data-i18n="onboardSub">أدخل بياناتك الدولية، واختر الوثيقة المتاحة للتحقق، وأضف معرض مشاريعك (حتى 100 صورة، وفيديو بحد أقصى 100 ميغابايت).</p>
 
-    <section id="builder">
-      <h2 class="section-title">بروفايل المختص ومعرض الخدمة (3 إلى 100 صورة + فيديو)</h2>
-      <p class="section-sub">البيانات البنكية اختيارية أثناء البدء؛ أي أرباح تبقى محفوظة لحين ربط وسيلة السحب.</p>
-      <form class="card" onsubmit="handleSubmit(event)">
-        <div class="grid">
-          <div class="field"><label>الدور</label><select><option>بائع / فتح متجر مجاني</option><option>مشتري</option></select></div>
-          <div class="field"><label>الاسم الكامل والبلد/المدينة</label><input type="text" required placeholder="الاسم كما في الهوية" /></div>
-          <div class="field"><label>صفة العمل</label><select><option>عمل حر مستقل</option><option>تابع لشركة</option><option>عمل حر + شركة</option></select></div>
-          <div class="field"><label>اسم الشركة والرقم المؤسسي (حسب البلد)</label><input type="text" placeholder="مثال: REG-LB-..." /></div>
-          <div class="field"><label>الجامعة وسنة التخرج</label><input type="text" placeholder="الجامعة — 2022" /></div>
-          <div class="field"><label>رقم الهاتف (مخفي عن المستخدمين)</label><input type="tel" required placeholder="+961 ..." /></div>
+      <div class="stepper" role="tablist">
+        <button class="step-btn active" type="button" data-step="1" data-i18n="step1">1. الهوية والاتصال العالمي</button>
+        <button class="step-btn" type="button" data-step="2" data-i18n="step2">2. الدراسة والخبرة</button>
+        <button class="step-btn" type="button" data-step="3" data-i18n="step3">3. معرض المشاريع والوسائط</button>
+      </div>
+
+      <form id="onboardingForm">
+        <div class="step-panel active" data-panel="1">
+          <div class="grid-2">
+            <div class="field">
+              <label for="pName" data-i18n="lblName">الاسم الكامل</label>
+              <input type="text" id="pName" required placeholder="الاسم الكامل" />
+            </div>
+            <div class="field">
+              <label for="pPhone" data-i18n="lblPhone">رقم الهاتف مع رمز الدولة (عالمي)</label>
+              <div class="phone-row">
+                <select id="pCode" aria-label="رمز الدولة">
+                  <optgroup label="الدول العربية">
+                    <option value="+961">لبنان (+961)</option>
+                    <option value="+966">السعودية (+966)</option>
+                    <option value="+971">الإمارات (+971)</option>
+                    <option value="+20">مصر (+20)</option>
+                    <option value="+962">الأردن (+962)</option>
+                    <option value="+964">العراق (+964)</option>
+                    <option value="+965">الكويت (+965)</option>
+                    <option value="+974">قطر (+974)</option>
+                    <option value="+973">البحرين (+973)</option>
+                    <option value="+968">عُمان (+968)</option>
+                    <option value="+963">سوريا (+963)</option>
+                    <option value="+970">فلسطين (+970)</option>
+                    <option value="+967">اليمن (+967)</option>
+                    <option value="+212">المغرب (+212)</option>
+                    <option value="+213">الجزائر (+213)</option>
+                    <option value="+216">تونس (+216)</option>
+                    <option value="+218">ليبيا (+218)</option>
+                    <option value="+249">السودان (+249)</option>
+                    <option value="+222">موريتانيا (+222)</option>
+                    <option value="+252">الصومال (+252)</option>
+                    <option value="+253">جيبوتي (+253)</option>
+                    <option value="+269">جزر القمر (+269)</option>
+                  </optgroup>
+                  <optgroup label="العالم (أوروبا، أمريكا، وآسيا)">
+                    <option value="+1">الولايات المتحدة / كندا (+1)</option>
+                    <option value="+44">المملكة المتحدة (+44)</option>
+                    <option value="+33">فرنسا (+33)</option>
+                    <option value="+49">ألمانيا (+49)</option>
+                    <option value="+39">إيطاليا (+39)</option>
+                    <option value="+34">إسبانيا (+34)</option>
+                    <option value="+7">روسيا (+7)</option>
+                    <option value="+98">إيران (+98)</option>
+                    <option value="+90">تركيا (+90)</option>
+                    <option value="+81">اليابان (+81)</option>
+                    <option value="+86">الصين (+86)</option>
+                  </optgroup>
+                </select>
+                <input type="tel" id="pPhone" placeholder="رقم الهاتف" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label for="docType" data-i18n="lblDocType">وثيقة التحقق المقبولة</label>
+              <select id="docType">
+                <option value="id">بطاقة الهوية الوطنية</option>
+                <option value="passport">جواز السفر</option>
+                <option value="civil_extract">إخراج قيد فردي / عائلي</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="docFile" data-i18n="lblDocFile">إرفاق صورة الوثيقة</label>
+              <input type="file" id="docFile" accept="image/*,.pdf" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label for="pBio" data-i18n="lblBio">النبذة التعريفية</label>
+              <textarea id="pBio" rows="3" placeholder="نبذة مختصرة عن التخصص..."></textarea>
+            </div>
+            <div class="field">
+              <label for="pCv" data-i18n="lblCv">السيرة الذاتية (CV)</label>
+              <textarea id="pCv" rows="3" placeholder="المؤهلات والخبرات المهنية..."></textarea>
+            </div>
+          </div>
         </div>
-        <div class="grid">
-          <div class="field"><label>فيديو حامل الشاشة مع السيلفي</label><input type="file" accept="video/*" /></div>
-          <div class="field"><label>صور الخدمة (الحد الأدنى 3 — الأقصى 100)</label><input id="photos" type="file" accept="image/*" multiple required /></div>
-          <div class="field"><label>فيديوهات العرض (اختياري)</label><input id="videos" type="file" accept="video/*" multiple /></div>
+
+        <div class="step-panel" data-panel="2">
+          <div class="grid-2">
+            <div class="field">
+              <label for="pUni" data-i18n="lblUni">الجامعة أو المؤسسة التعليمية</label>
+              <input type="text" id="pUni" placeholder="اسم الجامعة" />
+            </div>
+            <div class="field">
+              <label for="pExp" data-i18n="lblExp">سنوات الخبرة</label>
+              <input type="number" id="pExp" min="0" max="60" placeholder="مثال: 6" />
+            </div>
+            <div class="field">
+              <label for="pSpan" data-i18n="lblSpan">مدة العمل في المجال</label>
+              <input type="text" id="pSpan" placeholder="مثال: 2020 - 2026" />
+            </div>
+            <div class="field">
+              <label for="pPlaces" data-i18n="lblPlaces">أماكن العمل السابقة</label>
+              <input type="text" id="pPlaces" placeholder="الشركات أو المؤسسات" />
+            </div>
+          </div>
         </div>
-        <div class="field"><label>نبذة عن الأعمال والمشاريع السابقة</label><textarea required placeholder="اذكر خبراتك، البرامج، وإقرار الأصالة..."></textarea></div>
-        <button class="btn" type="submit">حفظ ومعاينة الطلب</button>
-        <div id="formMsg" class="msg"></div>
+
+        <div class="step-panel" data-panel="3">
+          <div class="grid-2">
+            <div class="field">
+              <label for="pProjects" data-i18n="lblProjects">صور المشاريع السابقة (حتى 100 صورة)</label>
+              <input type="file" id="pProjects" accept="image/*" multiple />
+            </div>
+            <div class="field">
+              <label for="pVideo" data-i18n="lblVideo">فيديو تعريفي (الحد الأقصى 100 MB)</label>
+              <input type="file" id="pVideo" accept="video/mp4,video/webm,video/quicktime" />
+            </div>
+          </div>
+          <div class="portfolio-grid" id="portfolioPreview"></div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <button class="primary" type="submit" data-i18n="saveBtn">حفظ الملف والطلب</button>
+          <span class="status" id="profileStatus"></span>
+        </div>
       </form>
     </section>
 
-    <section id="rules">
-      <div class="rules">
-        <h3 style="margin-bottom:8px;">السياسة والصرامة (الاحترام أولاً)</h3>
-        <p style="color:#f5f3ff;">التواصل داخل المنصة فقط (المشتري يبدأ). يُمنع السب أو الطائفية أو السياسة أو الملفات الخارجية؛ المخالفات الجسيمة تؤدي لتجميد المعاملات وحظر الحساب.</p>
+    <!-- 50/50 Commission Calculator -->
+    <section class="section" id="pricingCalc">
+      <h2 data-i18n="calcTitle">حاسبة العمولة العادلة (مناصفةً 50/50)</h2>
+      <p class="sub" data-i18n="calcSub">تُقسَم العمولة بالتساوي بين المشتري والبائع (في حال السعر 1$ تُعتمد عمولة إجمالية 1$ بواقع 0.50$ على كل طرف، وفي الشرائح الأعلى تُحتسب نسبة 20% أو 25% مقسّمة مناصفةً).</p>
+
+      <div class="calc-box">
+        <div class="field" style="max-width:340px;">
+          <label for="basePriceInput" data-i18n="lblBasePrice">السعر الأساسي للعمل أو الصورة (USD)</label>
+          <input type="number" id="basePriceInput" min="1" step="0.01" value="10" />
+        </div>
+        <div class="calc-result" id="calcResult"></div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">التقييمات والرسائل العلنية المتبادلة</h2>
-      <div class="grid">
-        <div class="card"><div class="stars">★★★★★</div><p>"تسليم هندسي دقيق وتواصل محترم داخل المنصة."</p></div>
-        <div class="card"><div class="stars">★★★★★</div><p>"مشتري واضح وجاد والتزام كامل بشروط الضمان."</p></div>
-      </div>
-    </section>
-
-    <section id="support">
-      <h2 class="section-title">تواصل مع الدعم (إيميل مخفي)</h2>
-      <form class="card" onsubmit="event.preventDefault(); document.getElementById('supMsg').style.display='block'; this.reset();">
-        <div class="field"><label>رسالتك أو شكواك</label><textarea required placeholder="اكتب رسالتك لفريق CREOVA..."></textarea></div>
-        <button class="btn" type="submit">إرسال</button>
-        <div id="supMsg" class="msg" style="color:#a7f3d0;">تم تسجيل الرسالة؛ ستظهر في Supabase وتُربط بإشعاراتك لاحقاً.</div>
+    <!-- Telegram Direct Link -->
+    <section class="section" id="telegramBox">
+      <h2>Telegram</h2>
+      <form class="tg-inline" id="tgForm">
+        <input type="text" id="tgInput" required placeholder="@username / code" />
+        <button class="primary" type="submit" data-i18n="tgConnect">ربط</button>
       </form>
+      <div class="status" id="tgStatus"></div>
     </section>
 
-    <footer>© 2026 CREOVA — جميع الحقوق محفوظة.</footer>
+    <!-- Policies & Terms in Classical Arabic -->
+    <section class="section" id="policies">
+      <h2 data-i18n="policiesTitle">السياسات والشروط والأحكام</h2>
+      <p class="sub" data-i18n="policiesSub">أحكام عامة ملزمة لتنظيم التصفح المفتوح، التحقق الدولي، وتقسيم العمولات.</p>
+      <div class="grid-3">
+        <article class="policy-card">
+          <h3 data-i18n="pol1Title">تقسيم العمولة (50/50)</h3>
+          <ul>
+            <li data-i18n="pol1a">تُقسَم العمولة مناصفةً بين البائع والمشتري لتحقيق التوازن المالي.</li>
+            <li data-i18n="pol1b">عند السعر الأساسي 1 دولار تُحتسب عمولة إجمالية 1 دولار (0.50 على المشتري و0.50 على البائع).</li>
+            <li data-i18n="pol1c">في الفئات الأعلى (20% دون 10 دولارات، و25% عند 10 دولارات فأكثر) يُقسَم النصف على كل طرف.</li>
+          </ul>
+        </article>
+        <article class="policy-card">
+          <h3 data-i18n="pol2Title">التحقق والوثائق المقبولة</h3>
+          <ul>
+            <li data-i18n="pol2a">تُقبل المشاركة من مختلف الدول (العربية، الأوروبية، الأمريكية، الروسية، الإيرانية، وغيرها).</li>
+            <li data-i18n="pol2b">يُعتدّ ببطاقة الهوية الوطنية، أو جواز السفر، أو إخراج القيد عند تعذّر غيرها.</li>
+            <li data-i18n="pol2c">تُحفظ الوثائق في مساحات تخزين خاصة محمية بصلاحيات الوصول.</li>
+          </ul>
+        </article>
+        <article class="policy-card">
+          <h3 data-i18n="pol3Title">الخصوصية ونطاق الخدمات</h3>
+          <ul>
+            <li data-i18n="pol3a">يُتاح التصفح المبدئي دون إلزام، وتُستبعد الخدمات الطبية من المنصة.</li>
+            <li data-i18n="pol3b">الحد الأقصى لملف الفيديو هو 100 ميغابايت، ومعارض الصور حتى 100 صورة.</li>
+            <li data-i18n="pol3c">يُعدّ الحساب النهائي للعمولات وتثبيت الطلبات عبر الخادم المعتمد.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </div>
+
   <script>
-    function setLocale(lang) {
-      const isRtl = lang === 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+    const I18N = {
+      ar: {
+        brandSub: "بوابة عالمية مفتوحة • مزادات • ملفات مهنية",
+        navPolicies: "السياسات والشروط", ctaComplete: "إكمال الحساب",
+        navOnboarding: "إكمال الحساب", navPricing: "حاسبة العمولة (50/50)", navTg: "تليجرام",
+        heroTag: "سوق عالمي مفتوح للهندسة والتصميم والبرمجيات والمزادات",
+        heroTitle: "تصفّح بحرية، وتقاسم العمولة بعدالة بين البائع والمشتري",
+        heroLead: "تتيح بوابة CREOVA المعاينة المفتوحة للمزادات والخدمات، وتعتمد تقسيماً عادلاً للعمولة مناصفةً بين البائع والمشتري، مع قبول واسع للجنسيات ووثائق التحقق المتاحة (بطاقة الهوية، جواز السفر، أو إخراج القيد).",
+        ctaCalc: "احتساب العمولة",
+        onboardTitle: "إكمال الحساب والتحقق العالمي",
+        onboardSub: "أدخل بياناتك الدولية، واختر الوثيقة المتاحة للتحقق، وأضف معرض مشاريعك (حتى 100 صورة، وفيديو بحد أقصى 100 ميغابايت).",
+        step1: "1. الهوية والاتصال العالمي", step2: "2. الدراسة والخبرة", step3: "3. معرض المشاريع والوسائط",
+        lblName: "الاسم الكامل", lblPhone: "رقم الهاتف مع رمز الدولة (عالمي)",
+        lblDocType: "وثيقة التحقق المقبولة", lblDocFile: "إرفاق صورة الوثيقة",
+        lblBio: "النبذة التعريفية", lblCv: "السيرة الذاتية (CV)",
+        lblUni: "الجامعة أو المؤسسة التعليمية", lblExp: "سنوات الخبرة", lblSpan: "مدة العمل في المجال", lblPlaces: "أماكن العمل السابقة",
+        lblProjects: "صور المشاريع السابقة (حتى 100 صورة)", lblVideo: "فيديو تعريفي (الحد الأقصى 100 MB)",
+        saveBtn: "حفظ الملف والطلب",
+        calcTitle: "حاسبة العمولة العادلة (مناصفةً 50/50)",
+        calcSub: "تُقسَم العمولة بالتساوي بين المشتري والبائع (في حال السعر 1$ تُعتمد عمولة إجمالية 1$ بواقع 0.50$ على كل طرف، وفي الشرائح الأعلى تُحتسب نسبة 20% أو 25% مقسّمة مناصفةً).",
+        lblBasePrice: "السعر الأساسي للعمل أو الصورة (USD)",
+        tgConnect: "ربط",
+        policiesTitle: "السياسات والشروط والأحكام",
+        policiesSub: "أحكام عامة ملزمة لتنظيم التصفح المفتوح، التحقق الدولي، وتقسيم العمولات.",
+        pol1Title: "تقسيم العمولة (50/50)", pol1a: "تُقسَم العمولة مناصفةً بين البائع والمشتري لتحقيق التوازن المالي.",
+        pol1b: "عند السعر الأساسي 1 دولار تُحتسب عمولة إجمالية 1 دولار (0.50 على المشتري و0.50 على البائع).",
+        pol1c: "في الفئات الأعلى (20% دون 10 دولارات، و25% عند 10 دولارات فأكثر) يُقسَم النصف على كل طرف.",
+        pol2Title: "التحقق والوثائق المقبولة", pol2a: "تُقبل المشاركة من مختلف الدول (العربية، الأوروبية، الأمريكية، الروسية، الإيرانية، وغيرها).",
+        pol2b: "يُعتدّ ببطاقة الهوية الوطنية، أو جواز السفر، أو إخراج القيد عند تعذّر غيرها.",
+        pol2c: "تُحفظ الوثائق في مساحات تخزين خاصة محمية بصلاحيات الوصول.",
+        pol3Title: "الخصوصية ونطاق الخدمات", pol3a: "يُتاح التصفح المبدئي دون إلزام، وتُستبعد الخدمات الطبية من المنصة.",
+        pol3b: "الحد الأقصى لملف الفيديو هو 100 ميغابايت، ومعارض الصور حتى 100 صورة.",
+        pol3c: "يُعدّ الحساب النهائي للعمولات وتثبيت الطلبات عبر الخادم المعتمد.",
+        savedOk: "تم حفظ بيانات الملف والوثيقة محلياً للمعاينة.",
+        imgLimitErr: "يتجاوز عدد الصور الحد الأقصى المسموح (100 صورة).",
+        vidLimitErr: "يتجاوز حجم الفيديو الحد الأقصى المسموح (100 MB).",
+        tgLinked: (v) => `Linked: ${v}`
+      },
+      en: {
+        brandSub: "Open Global Portal • Auctions • Profiles",
+        navPolicies: "Policies & Terms", ctaComplete: "Complete Account",
+        navOnboarding: "Onboarding", navPricing: "50/50 Calculator", navTg: "Telegram",
+        heroTag: "Open global gateway for engineering, design, SaaS & auctions",
+        heroTitle: "Browse freely, split fees fairly between buyer and seller",
+        heroLead: "CREOVA offers open previews, a 50/50 commission split, global dial codes, and flexible ID documents (national ID, passport, or civil extract).",
+        ctaCalc: "Calculate Fee",
+        onboardTitle: "Account & Global Verification",
+        onboardSub: "Enter global details, choose an accepted document, and add up to 100 images and a video up to 100 MB.",
+        step1: "1. Identity & Global Contact", step2: "2. Education & Experience", step3: "3. Projects & Media",
+        lblName: "Full Name", lblPhone: "Phone & Country Code (Global)",
+        lblDocType: "Accepted Verification Document", lblDocFile: "Attach Document",
+        lblBio: "Bio", lblCv: "CV",
+        lblUni: "University", lblExp: "Years of Experience", lblSpan: "Work Period", lblPlaces: "Previous Workplaces",
+        lblProjects: "Project Images (up to 100)", lblVideo: "Intro Video (Max 100 MB)",
+        saveBtn: "Save Profile & Request",
+        calcTitle: "Fair Commission Calculator (50/50 Split)",
+        calcSub: "Fees are split equally between buyer and seller ($1 base = $1 total fee / $0.50 each; 20% under $10, 25% at $10+, split 50/50).",
+        lblBasePrice: "Base Price (USD)",
+        tgConnect: "Link",
+        policiesTitle: "Policies & Terms",
+        policiesSub: "General terms governing open browsing, global verification, and fee splitting.",
+        pol1Title: "50/50 Fee Split", pol1a: "Commissions are split equally between buyer and seller.",
+        pol1b: "At a $1 base price, total fee is $1 ($0.50 buyer, $0.50 seller).",
+        pol1c: "Higher tiers (20% under $10, 25% at $10+) are split 50/50.",
+        pol2Title: "Global Verification", pol2a: "Open across Arab, European, US, Russian, Iranian, and other regions.",
+        pol2b: "National ID, passport, or civil extract are accepted.",
+        pol2c: "Documents belong in RLS-protected private storage.",
+        pol3Title: "Privacy & Scope", pol3a: "Open browsing; medical services excluded.",
+        pol3b: "Max video size: 100 MB; galleries up to 100 images.",
+        pol3c: "Final settlement runs on the backend.",
+        savedOk: "Profile and document preview saved.",
+        imgLimitErr: "Maximum 100 images allowed.",
+        vidLimitErr: "Video exceeds 100 MB limit.",
+        tgLinked: (v) => `Linked: ${v}`
+      },
+      fr: {
+        brandSub: "Portail mondial ouvert • Enchères • Profils",
+        navPolicies: "Politiques & Conditions", ctaComplete: "Compléter le compte",
+        navOnboarding: "Inscription", navPricing: "Calcul 50/50", navTg: "Telegram",
+        heroTag: "Portail mondial ouvert : ingénierie, design, SaaS & enchères",
+        heroTitle: "Explorez librement, partagez la commission équitablement",
+        heroLead: "Aperçus ouverts, commission partagée 50/50 entre acheteur et vendeur, indicatifs mondiaux et pièces acceptées (carte, passeport, extrait).",
+        ctaCalc: "Calculer la commission",
+        onboardTitle: "Compte & Vérification mondiale",
+        onboardSub: "Coordonnées mondiales, pièce justificative et galerie jusqu’à 100 images (vidéo max 100 Mo).",
+        step1: "1. Identité & Contact", step2: "2. Études & Expérience", step3: "3. Projets & Médias",
+        lblName: "Nom complet", lblPhone: "Téléphone & indicatif mondial",
+        lblDocType: "Pièce acceptée", lblDocFile: "Joindre la pièce",
+        lblBio: "Bio", lblCv: "CV",
+        lblUni: "Université", lblExp: "Années d’expérience", lblSpan: "Période", lblPlaces: "Anciens postes",
+        lblProjects: "Images de projets (max 100)", lblVideo: "Vidéo (max 100 Mo)",
+        saveBtn: "Enregistrer",
+        calcTitle: "Calculateur de commission (50/50)",
+        calcSub: "Partage égal entre acheteur et vendeur (base 1$ = 1$ total / 0,50$ chacun ; 20% < 10$, 25% ≥ 10$, partagés 50/50).",
+        lblBasePrice: "Prix de base (USD)",
+        tgConnect: "Lier",
+        policiesTitle: "Politiques & Conditions",
+        policiesSub: "Règles générales d’accès, de vérification et de commission.",
+        pol1Title: "Partage 50/50", pol1a: "Commission partagée à parts égales.",
+        pol1b: "À 1$ de base : 1$ total (0,50$ acheteur, 0,50$ vendeur).",
+        pol1c: "Paliers suivants (20% < 10$, 25% ≥ 10$) partagés 50/50.",
+        pol2Title: "Vérification mondiale", pol2a: "Ouvert aux régions arabes, européennes, américaines, russes, iraniennes, etc.",
+        pol2b: "Carte d’identité, passeport ou extrait acceptés.",
+        pol2c: "Stockage privé protégé par RLS.",
+        pol3Title: "Confidentialité & Périmètre", pol3a: "Accès ouvert ; services médicaux exclus.",
+        pol3b: "Vidéo max 100 Mo ; galeries jusqu’à 100 images.",
+        pol3c: "Calcul final côté serveur.",
+        savedOk: "Aperçu enregistré.",
+        imgLimitErr: "Maximum 100 images.",
+        vidLimitErr: "Vidéo supérieure à 100 Mo.",
+        tgLinked: (v) => `Lié : ${v}`
+      }
+    };
+
+    let currentLang = "ar";
+
+    function calcSplit(base) {
+      const price = Number(base);
+      if (!Number.isFinite(price) || price <= 0) return null;
+      const totalFee = price === 1 ? 1 : (price >= 10 ? price * 0.25 : price * 0.2);
+      const halfFee = totalFee / 2;
+      return {
+        buyerPays: (price + halfFee).toFixed(2),
+        sellerNet: (price - halfFee).toFixed(2),
+        eachFee: halfFee.toFixed(2),
+        totalFee: totalFee.toFixed(2)
+      };
     }
-    function handleSubmit(e) {
-      e.preventDefault();
-      const photos = document.getElementById('photos').files.length;
-      const videos = document.getElementById('videos').files.length;
-      const msg = document.getElementById('formMsg');
-      msg.style.display = 'block';
-      if (photos < 3 || photos > 100) {
-        msg.style.color = '#fca5a5';
-        msg.textContent = 'يجب اختيار عدد صور بين 3 و100 صورة.';
+
+    function renderCalc() {
+      const val = document.getElementById("basePriceInput").value;
+      const res = calcSplit(val);
+      const box = document.getElementById("calcResult");
+      if (!res) { box.innerHTML = ""; return; }
+      const isAr = currentLang === "ar";
+      box.innerHTML = `
+        <div class="kpi"><span>${isAr ? "إجمالي العمولة" : "Total Fee"}</span><strong>$${res.totalFee}</strong></div>
+        <div class="kpi"><span>${isAr ? "حصة كل طرف (50/50)" : "Each Side (50/50)"}</span><strong>$${res.eachFee}</strong></div>
+        <div class="kpi"><span>${isAr ? "يدفعه المشتري" : "Buyer Pays"}</span><strong>$${res.buyerPays}</strong></div>
+        <div class="kpi"><span>${isAr ? "صافي البائع" : "Seller Net"}</span><strong>$${res.sellerNet}</strong></div>
+      `;
+    }
+
+    document.getElementById("basePriceInput").addEventListener("input", renderCalc);
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      currentLang = e.target.value;
+      const d = I18N[currentLang] || I18N.ar;
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (d[k]) el.textContent = d[k];
+      });
+      renderCalc();
+    });
+
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".step-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".step-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelector(`.step-panel[data-panel="${btn.dataset.step}"]`).classList.add("active");
+      });
+    });
+
+    const pProjects = document.getElementById("pProjects");
+    const portfolioPreview = document.getElementById("portfolioPreview");
+    pProjects.addEventListener("change", () => {
+      portfolioPreview.innerHTML = "";
+      const files = Array.from(pProjects.files || []);
+      const st = document.getElementById("profileStatus");
+      if (files.length > 100) {
+        st.className = "status err";
+        st.textContent = I18N[currentLang].imgLimitErr;
         return;
       }
-      msg.style.color = '#a7f3d0';
-      msg.textContent = `تم التحقق بنجاح: ${photos} صورة و ${videos} فيديو جاهزة للرفع داخل CREOVA.`;
-    }
+      st.className = "status";
+      st.textContent = "";
+      files.slice(0, 24).forEach((f) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f);
+        portfolioPreview.appendChild(img);
+      });
+    });
+
+    document.getElementById("onboardingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const st = document.getElementById("profileStatus");
+      const vid = document.getElementById("pVideo").files[0];
+      if (vid && vid.size > 100 * 1024 * 1024) {
+        st.className = "status err";
+        st.textContent = I18N[currentLang].vidLimitErr;
+        return;
+      }
+      st.className = "status";
+      st.textContent = I18N[currentLang].savedOk;
+    });
+
+    document.getElementById("tgForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = document.getElementById("tgInput").value.trim();
+      const st = document.getElementById("tgStatus");
+      st.className = "status";
+      st.textContent = I18N[currentLang].tgLinked(v);
+    });
+
+    renderCalc();
   </script>
 </body>
 </html>
