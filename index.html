@@ -844,3 +844,65 @@
   </script>
 </body>
 </html>
+<div class="field" id="customUniBox" style="display:none;margin-top:10px;">
+  <label for="kCustomUniversity">اكتب اسم الجامعة أو المعهد المعتمد</label>
+  <input type="text" id="kCustomUniversity" placeholder="مثال: جامعة ... / Accredited Institute" />
+</div>
+const CUSTOM_UNI_VALUE = "__OTHER_UNIVERSITY__";
+
+function getSelectedUniversityName() {
+  const sel = document.getElementById("kUniversity");
+  const customInput = document.getElementById("kCustomUniversity");
+  if (sel.value === CUSTOM_UNI_VALUE) {
+    return customInput.value.trim() || "جامعة أخرى (بانتظار المراجعة)";
+  }
+  return sel.value || "جامعة معتمدة";
+}
+
+function syncCVPreview() {
+  const c = COUNTRIES.find(x => x.iso === document.getElementById("kCountry").value) || COUNTRIES[0];
+  const sel = document.getElementById("kUniversity");
+  const customBox = document.getElementById("customUniBox");
+  const isCustom = sel.value === CUSTOM_UNI_VALUE;
+
+  customBox.style.display = isCustom ? "block" : "none";
+
+  const uni = getSelectedUniversityName();
+  const deg = document.getElementById("kDegreeType").value;
+  const year = document.getElementById("kGradYear").value || "—";
+  const owner = document.getElementById("kFullName").value.trim() || getSession()?.email || "غير محدد";
+
+  document.getElementById("cvEmblem").textContent = makeEmblem(uni);
+  document.getElementById("cvCountryLabel").textContent =
+    `${c.flag} ${c.ar} (${c.dial}) • السيرة الذاتية (CV)` + (isCustom ? " • طلب مراجعة جامعة" : "");
+  document.getElementById("cvUniName").textContent = uni;
+  document.getElementById("cvMeta").textContent = `${deg} • التخرج: ${year} • المالك: ${owner}`;
+}
+
+async function refreshUniversities() {
+  const countryIso = document.getElementById("kCountry").value;
+  const c = COUNTRIES.find(x => x.iso === countryIso) || COUNTRIES[0];
+  const q = document.getElementById("kUniSearch").value.trim().toLowerCase();
+  const selectEl = document.getElementById("kUniversity");
+
+  document.getElementById("kFlag").textContent = c.flag;
+  selectEl.innerHTML = `<option value="">جاري جلب الجامعات...</option>`;
+
+  const allUnis = await fetchUniversitiesByCountry(c.en || c.ar, c.iso);
+  const filtered = q ? allUnis.filter(u => u.toLowerCase().includes(q)) : allUnis;
+  const finalList = filtered.length ? filtered : allUnis;
+
+  selectEl.innerHTML =
+    finalList.map(u => `<option value="${u}">${u}</option>`).join("") +
+    `<option value="${CUSTOM_UNI_VALUE}">جامعة أخرى / غير مدرجة (اكتب الاسم)</option>`;
+
+  // إذا كتب المستخدم في البحث ولم يجد تطابقاً، نفتح خيار الجامعة الأخرى تلقائياً لراحة الاستخدام
+  if (q && !filtered.length) {
+    selectEl.value = CUSTOM_UNI_VALUE;
+    document.getElementById("kCustomUniversity").value = document.getElementById("kUniSearch").value.trim();
+  }
+
+  syncCVPreview();
+}
+document.getElementById("kUniversity").addEventListener("change", syncCVPreview);
+document.getElementById("kCustomUniversity").addEventListener("input", syncCVPreview);
