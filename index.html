@@ -48,8 +48,10 @@ img.m,video{max-width:100%;border-radius:14px}
 <section id="admin" hidden><h2 data-t="review"></h2><div id="queue"></div></section>
 <section id="mine" hidden><h2 data-t="profile"></h2><form id="pForm"><textarea id="bio" maxlength="600"></textarea><label><span data-t="skills"></span><input id="skills" maxlength="200"></label><p><button class="primary" data-t="save"></button></p></form></section>
 <section><h2 data-t="jobs"></h2><form id="jForm" hidden><label><span data-t="jobTitle"></span><input id="jt" required maxlength="120"></label><label><span data-t="details"></span><textarea id="jd" required maxlength="3000"></textarea></label><label><span data-t="budget"></span><input id="jb" type="number" min="1" required></label><p><button class="primary" data-t="publish"></button></p></form><div class="grid" id="jobs"></div></section>
+<section><h2 data-t="auctions"></h2><form id="aForm" hidden><label><span data-t="jobTitle"></span><input id="at" required maxlength="120"></label><label><span data-t="details"></span><textarea id="ad" required maxlength="3000"></textarea></label><label><span data-t="start"></span><input id="as" type="number" min="1" required></label><label><span data-t="dur"></span><input id="adays" type="number" min="1" max="30" value="3" required></label><p data-t="fee20"></p><p><button class="primary" data-t="publish"></button></p></form><div class="grid" id="alist"></div></section>
 <section><h2 data-t="people"></h2><div class="grid" id="people"></div></section>
 <section><h2 data-t="posts"></h2><form id="fForm" hidden><textarea id="pb" required maxlength="2000"></textarea><div class="row"><input id="pm" type="file" accept="image/*,video/*"><button class="primary" data-t="publish"></button></div></form><div id="feed"></div></section>
+<section><h2 data-t="contact"></h2><form id="cForm"><label><span data-t="name"></span><input id="cn" required maxlength="80"></label><label><span data-t="yourMail"></span><input id="ce" type="email" required></label><label><span data-t="message"></span><textarea id="cm" required maxlength="2000"></textarea></label><p><button class="primary" data-t="send"></button></p></form></section>
 <section><h2 data-t="rules"></h2><ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ul></section>
 </div>
 <dialog id="auth"><form id="authForm"><h2 id="authTitle"></h2>
@@ -72,7 +74,7 @@ lead:["تصفّح الخدمات بحرية، وأنشئ حساباً عندما
 guestMsg:["أنت تتصفّح كزائر. لا حاجة لحساب.","You’re browsing as a guest. No account needed.","Vous visitez en invité, sans compte."],
 services:["الخدمات والمزادات","Services and auctions","Services et enchères"],orders:["طلباتي","My orders","Mes commandes"],
 rules:["السياسة والخطوط الحمر","Policy and red lines","Règles et interdits"],
-r1:["تُقسم العمولة مناصفةً بين المشتري والبائع.","The fee is split 50/50 between buyer and seller.","La commission est partagée à 50/50."],
+r1:["عمولة المشاريع 25%. المزاد: 20$ رسم فتح و10% من سعر البيع. يُحجز المبلغ 5 أيام قبل تحويله.","Project fee 25%. Auctions: $20 opening fee and 10% of the sale. Funds are held 5 days.","Commission projets 25 %. Enchères : 20 $ d’ouverture et 10 % de la vente. Fonds retenus 5 jours."],
 r2:["يُمنع خطاب الكراهية والمحتوى الطائفي أو التحريضي.","No hate speech, sectarian or inciting content.","Aucun discours haineux, sectaire ou incitatif."],
 r3:["يُمنع انتحال الهوية وتزوير الوثائق.","No identity theft or forged documents.","Aucune usurpation d’identité ni faux document."],
 r4:["الخدمات الطبية خارج نطاق المنصة.","Medical services are not offered.","Les services médicaux sont exclus."],
@@ -106,7 +108,11 @@ approve:["قبول","Approve","Accepter"],reject:["رفض","Reject","Refuser"],p
 jobs:["المشاريع المطروحة","Open projects","Projets ouverts"],jobTitle:["عنوان المشروع","Project title","Titre du projet"],details:["التفاصيل","Details","Détails"],budget:["الميزانية ($)","Budget ($)","Budget ($)"],publish:["نشر","Publish","Publier"],
 people:["المستقلون","Freelancers","Freelances"],posts:["المنشورات","Posts","Publications"],apply:["قدّم عرضاً","Send a proposal","Proposer"],price:["سعرك ($)","Your price ($)","Votre prix ($)"],offers:["العروض","Proposals","Offres"],
 ok:["تم.","Done.","Fait."],err:["حدث خطأ: ","Error: ","Erreur : "],offline:["السيرفر غير مربوط بعد.","The server isn’t connected yet.","Serveur non connecté."],checkMail:["افتح بريدك لتأكيد الحساب.","Check your email to confirm.","Confirmez via votre e-mail."],
-rejected:["رُفض الطلب. أعد إرسال وثائق أوضح.","Rejected. Send clearer documents.","Refusé. Renvoyez des documents plus nets."]
+rejected:["رُفض الطلب. أعد إرسال وثائق أوضح.","Rejected. Send clearer documents.","Refusé. Renvoyez des documents plus nets."],
+auctions:["المزادات","Auctions","Enchères"],start:["سعر البداية ($)","Starting price ($)","Prix de départ ($)"],dur:["المدة بالأيام","Duration (days)","Durée (jours)"],
+fee20:["يظهر المزاد بعد دفع رسم 20$ وموافقة الإدارة.","It goes live after the $20 fee and admin approval.","Visible après les 20 $ et la validation."],
+bid:["زايد","Bid","Enchérir"],top:["أعلى مزايدة","Highest bid","Meilleure offre"],ends:["ينتهي","Ends","Fin"],activate:["تفعيل (تم دفع 20$)","Activate ($20 paid)","Activer (20 $ payés)"],
+contact:["راسلنا","Contact us","Contactez-nous"],yourMail:["إيميلك","Your email","Votre e-mail"],message:["رسالتك","Your message","Votre message"],sent:["وصلت رسالتك.","Message sent.","Message envoyé."]
 };
 const CODES="LB961 SA966 AE971 EG20 JO962 IQ964 KW965 QA974 BH973 OM968 SY963 PS970 YE967 MA212 DZ213 TN216 LY218 SD249 MR222 SO252 DJ253 KM269 FR33 DE49 GB44 IT39 ES34 PT351 NL31 BE32 CH41 SE46 NO47 PL48 RU7 UA380 ZA27 NG234 KE254 ET251 GH233 TZ255 US1 CA1 BR55 AR54 MX52 CL56 IR98 TR90 CN86 JP81 IN91 AU61 NZ64".split(" ").map(s=>[s.slice(0,2),s.slice(2)]);
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
@@ -144,6 +150,7 @@ async function load(){
   $("jobs").innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.details)}</p><span class="price">$${+j.budget}</span>${j.owner===me?.id?`<h4>${t("offers")}</h4>`+j.proposals.map(o=>`<p>${esc(o.profiles.name)}: $${+o.price} — ${esc(o.message)}</p>`).join(""):ok()&&me.role==="seller"?` <button data-apply="${j.id}">${t("apply")}</button>`:""}</div>`).join("");
   const posts=await run(db.from("posts").select("*,profiles(name,status)").order("created_at",{ascending:false}).limit(20));
   $("feed").innerHTML=posts.map(p=>{let m="";if(p.media){const url=esc(db.storage.from("media").getPublicUrl(p.media).data.publicUrl);m=/\.(mp4|webm|mov)$/i.test(p.media)?`<video controls preload="none" src="${url}"></video>`:`<img class="m" loading="lazy" src="${url}">`}return `<div class="card"><b>${esc(p.profiles.name)}${tick(p.profiles)}</b><p>${esc(p.body)}</p>${m}</div>`}).join("");
+  await auctions();
   if(isAdmin){
     const q=await run(db.from("profiles").select().eq("status","pending"));
     $("queue").innerHTML=q.map(p=>`<div class="card"><b>${esc(p.name)}</b> ${t(p.role)} ${esc(p.uni)}<div class="row"><button data-docs="${p.id}">📄</button><button data-review="${p.id}" data-ok="1">${t("approve")}</button><button data-review="${p.id}" data-ok="">${t("reject")}</button></div><div id="d${p.id}"></div></div>`).join("");
@@ -183,5 +190,18 @@ $("forgot").onclick=async()=>{if(!db||!$("email").reportValidity())return;await 
 db?.auth.onAuthStateChange(async ev=>{if(ev==="PASSWORD_RECOVERY"){const password=prompt(t("pass"));if(password){await run(db.auth.updateUser({password}));say(t("ok"))}}});
 $("outBtn").onclick=async()=>{await db.auth.signOut();await load()};
 $("lang").value=L;$("lang").onchange=e=>{L=+e.target.value;try{localStorage.setItem("cr_lang",L)}catch{}load()};
+async function auctions(){
+  $("aForm").hidden=!(ok()&&me.role==="seller");
+  const list=await run(db.from("auctions").select().order("ends_at",{ascending:false}).limit(50));
+  $("alist").innerHTML=list.map(a=>{const live=a.active&&new Date(a.ends_at)>new Date();
+  return `<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.details)}</p><span class="price">$${+(a.top??a.start_price)}</span><p>${a.top?t("top"):t("start")}<br>${t("ends")}: ${new Date(a.ends_at).toLocaleString()}</p>${live&&ok()&&me.role==="buyer"?`<button data-bid="${a.id}">${t("bid")}</button>`:""}${isAdmin&&!a.active?`<button data-activate="${a.id}">${t("activate")}</button>`:""}</div>`}).join("");
+}
+form("aForm",async()=>{await run(db.from("auctions").insert({title:$("at").value,details:$("ad").value,start_price:$("as").value,ends_at:new Date(Date.now()+$("adays").value*864e5).toISOString()}));$("aForm").reset();say(t("fee20"));await load()});
+form("cForm",async()=>{await run(db.from("messages").insert({name:$("cn").value,reply_email:$("ce").value,body:$("cm").value}));$("cForm").reset();say(t("sent"))});
+document.addEventListener("click",async e=>{
+  const d=e.target.closest("button")?.dataset;if(!d)return;
+  if(d.bid){const amount=prompt(t("price"));if(!amount)return;await run(db.rpc("place_bid",{aid:d.bid,amount}));await load()}
+  if(d.activate){await run(db.rpc("activate_auction",{aid:d.activate}));await load()}
+});
 load();
 </script></body></html>
