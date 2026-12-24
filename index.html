@@ -56,6 +56,7 @@ img.m,video{max-width:100%;border-radius:14px}
 <section><h2 data-t="contact"></h2><form id="cForm"><label><span data-t="name"></span><input id="cn" required maxlength="80"></label><label><span data-t="yourMail"></span><input id="ce" type="email" required></label><label><span data-t="message"></span><textarea id="cm" required maxlength="2000"></textarea></label><p><button class="primary" data-t="send"></button></p></form></section>
 <section><h2 data-t="rules"></h2><ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ul></section>
 </div>
+<dialog id="np"><form id="npForm"><label><span data-t="newPass"></span><input id="npv" type="password" minlength="8" required autocomplete="new-password"></label><p class="row"><button class="primary" data-t="save"></button></p></form></dialog>
 <dialog id="ask"><form method="dialog"><label><span data-t="price"></span><input id="qp" type="number" min="1" step="any" required></label><label id="qmBox"><span data-t="details"></span><textarea id="qm" maxlength="2000"></textarea></label><p class="row"><button class="primary" value="ok" data-t="send"></button><button value="no" formnovalidate data-t="close"></button></p></form></dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="auth"><form id="authForm"><h2 id="authTitle"></h2>
@@ -117,6 +118,8 @@ auctions:["المزادات","Auctions","Enchères"],start:["سعر البداي
 fee20:["يظهر المزاد بعد دفع رسم 20$ وموافقة الإدارة.","It goes live after the $20 fee and admin approval.","Visible après les 20 $ et la validation."],
 bid:["زايد","Bid","Enchérir"],top:["أعلى مزايدة","Highest bid","Meilleure offre"],ends:["ينتهي","Ends","Fin"],activate:["تفعيل (تم دفع 20$)","Activate ($20 paid)","Activer (20 $ payés)"],
 contact:["راسلنا","Contact us","Contactez-nous"],yourMail:["إيميلك","Your email","Votre e-mail"],message:["رسالتك","Your message","Votre message"],sent:["وصلت رسالتك.","Message sent.","Message envoyé."],
+newPass:["كلمة السر الجديدة (8 أحرف على الأقل)","New password (8+ characters)","Nouveau mot de passe (8 caractères min.)"],
+eLink:["الرابط منتهي أو مستعمل. اطلب رابطاً جديداً من «دخول» ثم «نسيت كلمة السر».","This link expired or was already used. Request a new one.","Lien expiré ou déjà utilisé. Demandez-en un nouveau."],
 empty:["لا يوجد شيء بعد.","Nothing here yet.","Rien pour le moment."],
 upDocs:["حسابك غير موثّق بعد. ارفع وثائقك ليتم مراجعتها.","Your account isn’t verified yet. Upload your documents for review.","Compte non vérifié. Envoyez vos documents."],
 eLogin:["البريد أو كلمة المرور غير صحيحة.","Wrong email or password.","E-mail ou mot de passe incorrect."],
@@ -131,6 +134,7 @@ eNet:["تعذّر الاتصال. تحقّق من الإنترنت.","Connection
 const CODES="LB961 SA966 AE971 EG20 JO962 IQ964 KW965 QA974 BH973 OM968 SY963 PS970 YE967 MA212 DZ213 TN216 LY218 SD249 MR222 SO252 DJ253 KM269 FR33 DE49 GB44 IT39 ES34 PT351 NL31 BE32 CH41 SE46 NO47 PL48 RU7 UA380 ZA27 NG234 KE254 ET251 GH233 TZ255 US1 CA1 BR55 AR54 MX52 CL56 IR98 TR90 CN86 JP81 IN91 AU61 NZ64".split(" ").map(s=>[s.slice(0,2),s.slice(2)]);
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const HASH=location.hash;
 const db=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
 let L=0,me=null,isAdmin=false,mode="in",uniData;
 try{L=+localStorage.getItem("cr_lang")||0}catch{}
@@ -207,8 +211,10 @@ async function unis(){
 function open_(m){mode=m;$("authForm").reset();$("forgot").hidden=m==="up";lang();unis();$("auth").showModal()}
 $("inBtn").onclick=()=>open_("in");$("upBtn").onclick=()=>open_("up");$("closeAuth").onclick=()=>$("auth").close();
 $("role").onchange=$("country").onchange=unis;
-$("forgot").onclick=async()=>{if(!db||!$("email").reportValidity())return;await run(db.auth.resetPasswordForEmail($("email").value));say(t("ok"))};
-db?.auth.onAuthStateChange(async ev=>{if(ev==="PASSWORD_RECOVERY"){const password=prompt(t("pass"));if(password){await run(db.auth.updateUser({password}));say(t("ok"))}}});
+$("forgot").onclick=async()=>{if(!db||!$("email").reportValidity())return;await run(db.auth.resetPasswordForEmail($("email").value,{redirectTo:location.origin}));say(t("ok"))};
+const recover=()=>{lang();if(!$("np").open)$("np").showModal()};
+db?.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")setTimeout(recover,0)});
+form("npForm",async()=>{await run(db.auth.updateUser({password:$("npv").value}));$("np").close();history.replaceState(null,"",location.pathname);say(t("ok"));await load()});
 $("outBtn").onclick=async()=>{await db.auth.signOut();await load()};
 $("lang").value=L;$("lang").onchange=e=>{L=+e.target.value;try{localStorage.setItem("cr_lang",L)}catch{}load()};
 async function auctions(){
@@ -224,5 +230,5 @@ document.addEventListener("click",async e=>{
   if(d.bid){const a=await ask(false);if(!a)return;await run(db.rpc("place_bid",{aid:d.bid,amount:a.price}));say(t("ok"));await load()}
   if(d.activate){await run(db.rpc("activate_auction",{aid:d.activate}));await load()}
 });
-load();
+load().then(()=>{if(/error_code|error=/.test(HASH))say(t("eLink"));else if(db&&HASH.includes("type=recovery"))recover()});
 </script></body></html>
