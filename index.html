@@ -1,65 +1,187 @@
--- الصقه كاملاً في Supabase > SQL Editor ثم Run
-create table profiles(id uuid primary key references auth.users on delete cascade,
- name text not null, role text not null check(role in('buyer','seller')), country text, uni text,
- bio text check(length(bio)<=600), skills text check(length(skills)<=200),
- status text not null default 'pending' check(status in('pending','approved','rejected')));
-create table private_info(id uuid primary key references profiles on delete cascade, phone text);
-create table admins(id uuid primary key references auth.users on delete cascade);
-create table jobs(id bigint generated always as identity primary key,
- owner uuid not null default auth.uid() references profiles on delete cascade,
- title text not null, details text not null, budget numeric not null check(budget>0), created_at timestamptz default now());
-create table proposals(id bigint generated always as identity primary key,
- job_id bigint not null references jobs on delete cascade,
- seller uuid not null default auth.uid() references profiles on delete cascade,
- price numeric not null check(price>0), message text not null, unique(job_id,seller));
-create table posts(id bigint generated always as identity primary key,
- author uuid not null default auth.uid() references profiles on delete cascade,
- body text not null check(length(body)<=2000),
- media text check(media ~ '^[a-z0-9/._-]+$'), created_at timestamptz default now());
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CREOVA</title>
+<style>
+:root{--bg:#040712;--surface:#0b1327;--s2:#121f3d;--text:#f8fafc;--muted:#a4b5d3;--line:#94a3b838;--sky:#38bdf8;--indigo:#6366f1;--em:#10b981;--amber:#f59e0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;color:var(--text);line-height:1.8;background:radial-gradient(1100px 560px at 85% -6%,#38bdf838,transparent 60%),radial-gradient(900px 500px at 15% 8%,#6366f138,transparent 60%),var(--bg)}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+header,section,footer{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:20px}
+header{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 20px}
+.brand{font-size:1.7rem;font-weight:900;letter-spacing:.14em;background:linear-gradient(90deg,#fff,var(--sky),var(--em));-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select,input{font:inherit;color:var(--text);background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 15px}
+button{cursor:pointer;font-weight:700}
+.primary,.on{border:0;color:#041122;font-weight:900;background:linear-gradient(135deg,var(--sky),var(--indigo) 56%,var(--em))}
+h1{font-size:clamp(1.8rem,4.5vw,3.1rem);line-height:1.3;margin:0 0 12px}
+p,small,li{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.price{font-size:1.35rem;font-weight:900;color:var(--em)}
+dialog{width:min(640px,94vw);max-height:90vh;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:22px}
+dialog::backdrop{background:#020612d9}
+label{display:block;font-weight:700;margin-top:12px}
+label input,label select{display:block;width:100%;margin-top:5px}
+.msg{color:var(--amber);font-weight:700}
+.tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12px}
+[hidden]{display:none!important}
+textarea{font:inherit;width:100%;color:var(--text);background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px}
+img.m,video{max-width:100%;border-radius:14px}
+</style>
+</head>
+<body><div class="wrap">
+<header><span class="brand">CREOVA</span><div class="row">
+<select id="lang" aria-label="Language"><option value="0">العربية</option><option value="1">English</option><option value="2">Français</option></select>
+<span id="who"></span><button id="inBtn" data-t="login"></button><button id="upBtn" class="primary" data-t="signup"></button><button id="outBtn" data-t="logout"></button></div></header>
+<section><h1 data-t="title"></h1><p data-t="lead"></p><p class="msg" id="notice"></p></section>
+<section id="verify" hidden><h2 data-t="verify"></h2><form id="vForm">
+<label><span data-t="idF"></span><input name="id_front" type="file" accept="image/*" required></label>
+<label><span data-t="idB"></span><input name="id_back" type="file" accept="image/*" required></label>
+<label><span data-t="selfie"></span><input name="selfie" type="file" accept="image/*" capture="user" required></label>
+<label><span data-t="video"></span><input name="video" type="file" accept="video/*" capture="user" required></label>
+<div id="sDocs"><label><span data-t="degree"></span><input name="degree" type="file" accept="image/*,.pdf" required></label>
+<label><span data-t="degSelfie"></span><input name="degree_selfie" type="file" accept="image/*" capture="user" required></label></div>
+<p><button class="primary" data-t="send"></button></p></form></section>
+<section id="admin" hidden><h2 data-t="review"></h2><div id="queue"></div></section>
+<section id="mine" hidden><h2 data-t="profile"></h2><form id="pForm"><textarea id="bio" maxlength="600"></textarea><label><span data-t="skills"></span><input id="skills" maxlength="200"></label><p><button class="primary" data-t="save"></button></p></form></section>
+<section><h2 data-t="jobs"></h2><form id="jForm" hidden><label><span data-t="jobTitle"></span><input id="jt" required maxlength="120"></label><label><span data-t="details"></span><textarea id="jd" required maxlength="3000"></textarea></label><label><span data-t="budget"></span><input id="jb" type="number" min="1" required></label><p><button class="primary" data-t="publish"></button></p></form><div class="grid" id="jobs"></div></section>
+<section><h2 data-t="people"></h2><div class="grid" id="people"></div></section>
+<section><h2 data-t="posts"></h2><form id="fForm" hidden><textarea id="pb" required maxlength="2000"></textarea><div class="row"><input id="pm" type="file" accept="image/*,video/*"><button class="primary" data-t="publish"></button></div></form><div id="feed"></div></section>
+<section><h2 data-t="rules"></h2><ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ul></section>
+</div>
+<dialog id="auth"><form id="authForm"><h2 id="authTitle"></h2>
+<label><span data-t="email"></span><input id="email" type="email" required></label>
+<label><span data-t="pass"></span><input id="pass" type="password" required minlength="8"></label>
+<div id="up"><label><span data-t="role"></span><select id="role"><option value="buyer" data-t="buyer"></option><option value="seller" data-t="seller"></option></select></label>
+<label><span data-t="name"></span><input id="name" required></label><label><span data-t="country"></span><select id="country"></select></label>
+<label><span data-t="phone"></span><input id="phone" type="tel" required></label>
+<div id="uniBox"><label><span data-t="uni"></span><input id="uni" list="unis" required></label><datalist id="unis"></datalist></div></div>
+<p class="msg" id="authMsg"></p><div class="row"><button class="primary" data-t="go"></button><button type="button" id="closeAuth" data-t="close"></button><button type="button" id="forgot" data-t="forgot"></button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ضع هنا بيانات مشروعك من Supabase (مفتاح anon فقط، وليس service_role)
+const SB_URL="", SB_KEY="";
+const T={
+login:["دخول","Log in","Connexion"],signup:["إنشاء حساب","Sign up","Créer un compte"],logout:["خروج","Log out","Déconnexion"],
+guest:["تصفّح كزائر","Browse as guest","Visiter en invité"],
+title:["سوق العمل الحر للمهندسين والمصممين والمبرمجين","The freelance marketplace for engineers, designers and developers","La place de marché freelance des ingénieurs, designers et développeurs"],
+lead:["تصفّح الخدمات بحرية، وأنشئ حساباً عندما تريد الشراء أو البيع.","Browse freely. Create an account when you want to buy or sell.","Explorez librement. Créez un compte pour acheter ou vendre."],
+guestMsg:["أنت تتصفّح كزائر. لا حاجة لحساب.","You’re browsing as a guest. No account needed.","Vous visitez en invité, sans compte."],
+services:["الخدمات والمزادات","Services and auctions","Services et enchères"],orders:["طلباتي","My orders","Mes commandes"],
+rules:["السياسة والخطوط الحمر","Policy and red lines","Règles et interdits"],
+r1:["تُقسم العمولة مناصفةً بين المشتري والبائع.","The fee is split 50/50 between buyer and seller.","La commission est partagée à 50/50."],
+r2:["يُمنع خطاب الكراهية والمحتوى الطائفي أو التحريضي.","No hate speech, sectarian or inciting content.","Aucun discours haineux, sectaire ou incitatif."],
+r3:["يُمنع انتحال الهوية وتزوير الوثائق.","No identity theft or forged documents.","Aucune usurpation d’identité ni faux document."],
+r4:["الخدمات الطبية خارج نطاق المنصة.","Medical services are not offered.","Les services médicaux sont exclus."],
+email:["البريد الإلكتروني","Email","E-mail"],pass:["كلمة المرور (8 أحرف على الأقل)","Password (8+ characters)","Mot de passe (8 caractères min.)"],
+role:["نوع الحساب","Account type","Type de compte"],buyer:["مشتري","Buyer","Acheteur"],seller:["بائع","Seller","Vendeur"],
+name:["الاسم الكامل","Full name","Nom complet"],country:["البلد","Country","Pays"],phone:["رقم الهاتف","Phone number","Téléphone"],
+idF:["الهوية: الوجه الأمامي","ID card: front","Carte d’identité : recto"],idB:["الهوية: الوجه الخلفي","ID card: back","Carte d’identité : verso"],
+selfie:["صورتك وأنت تحمل الهوية","Photo of you holding your ID","Photo de vous tenant la carte"],
+video:["فيديو: احمل الهوية وأدر وجهك يميناً ثم يساراً","Video: hold your ID and turn your head right, then left","Vidéo : tenez la carte et tournez la tête à droite puis à gauche"],
+uni:["الجامعة (اختر أو اكتب الاسم)","University (pick or type)","Université (choisir ou saisir)"],
+degree:["الشهادة الجامعية الأصلية","Original university degree","Diplôme universitaire original"],
+degSelfie:["صورتك وأنت تحمل الشهادة","Photo of you holding the degree","Photo de vous tenant le diplôme"],
+gallery:["معرض أعمالك (اختياري)","Portfolio (optional)","Portfolio (facultatif)"],
+payOpt:["طريقة الدفع (اختياري)","Payment method (optional)","Moyen de paiement (facultatif)"],later:["لاحقاً","Later","Plus tard"],
+demo:["نسخة تجريبية: الملفات لا تُرفع ولا تُحفظ. لا تستعمل وثائق حقيقية.","Demo: files are not uploaded or saved. Don’t use real documents.","Démo : les fichiers ne sont ni envoyés ni conservés. N’utilisez pas de vrais documents."],
+go:["متابعة","Continue","Continuer"],close:["إغلاق","Close","Fermer"],forgot:["نسيت كلمة السر؟","Forgot password?","Mot de passe oublié ?"],
+forgotMsg:["استعادة كلمة السر تحتاج إلى خادم، وهي غير مفعّلة بعد.","Password reset needs a server and isn’t active yet.","La réinitialisation exige un serveur, pas encore actif."],
+exists:["هذا البريد مسجّل. سجّل الدخول.","This email is registered. Log in.","E-mail déjà inscrit. Connectez-vous."],
+bad:["البريد أو كلمة المرور غير صحيحة.","Wrong email or password.","E-mail ou mot de passe incorrect."],
+pending:["طلبك قيد المراجعة اليدوية (24 إلى 48 ساعة). لا يمكنك الشراء أو البيع قبل الموافقة.","Your request is under manual review (24–48 hours). You can’t buy or sell until approved.","Votre demande est en vérification manuelle (24 à 48 h). Achat et vente bloqués jusqu’à validation."],
+verified:["حساب موثّق","Verified account","Compte vérifié"],
+need:["أنشئ حساباً أو سجّل الدخول للطلب.","Sign up or log in to order.","Inscrivez-vous ou connectez-vous pour commander."],
+loading:["جاري جلب الجامعات…","Loading universities…","Chargement des universités…"],
+manual:["تعذّر جلب القائمة. اكتب اسم جامعتك.","Couldn’t load the list. Type your university.","Liste indisponible. Saisissez votre université."],
+all:["الكل","All","Tout"],engineering:["الهندسة","Engineering","Ingénierie"],design:["التصميم","Design","Design"],saas:["البرمجيات","Software","Logiciels"],auction:["المزادات","Auctions","Enchères"],
+order:["اطلب","Order","Commander"],bid:["زايد","Bid","Enchérir"],days:["أيام","days","jours"],instant:["فوري","Instant","Immédiat"],
+none:["لا توجد طلبات بعد.","No orders yet.","Aucune commande."],confirm:["تأكيد الطلب","Confirm order","Confirmer"],done:["تم تسجيل الطلب.","Order recorded.","Commande enregistrée."],
+base:["السعر","Price","Prix"],fee:["العمولة","Fee","Commission"],half:["حصة كل طرف","Each side’s share","Part de chacun"],pays:["يدفع المشتري","Buyer pays","L’acheteur paie"],gets:["يستلم البائع","Seller receives","Le vendeur reçoit"],
+verify:["وثّق حسابك","Verify your account","Vérifiez votre compte"],send:["إرسال للمراجعة","Send for review","Envoyer"],review:["طلبات التوثيق","Verification requests","Demandes de vérification"],
+approve:["قبول","Approve","Accepter"],reject:["رفض","Reject","Refuser"],profile:["سيرتي الذاتية","My CV","Mon CV"],skills:["المهارات","Skills","Compétences"],save:["حفظ","Save","Enregistrer"],
+jobs:["المشاريع المطروحة","Open projects","Projets ouverts"],jobTitle:["عنوان المشروع","Project title","Titre du projet"],details:["التفاصيل","Details","Détails"],budget:["الميزانية ($)","Budget ($)","Budget ($)"],publish:["نشر","Publish","Publier"],
+people:["المستقلون","Freelancers","Freelances"],posts:["المنشورات","Posts","Publications"],apply:["قدّم عرضاً","Send a proposal","Proposer"],price:["سعرك ($)","Your price ($)","Votre prix ($)"],offers:["العروض","Proposals","Offres"],
+ok:["تم.","Done.","Fait."],err:["حدث خطأ: ","Error: ","Erreur : "],offline:["السيرفر غير مربوط بعد.","The server isn’t connected yet.","Serveur non connecté."],checkMail:["افتح بريدك لتأكيد الحساب.","Check your email to confirm.","Confirmez via votre e-mail."],
+rejected:["رُفض الطلب. أعد إرسال وثائق أوضح.","Rejected. Send clearer documents.","Refusé. Renvoyez des documents plus nets."]
+};
+const CODES="LB961 SA966 AE971 EG20 JO962 IQ964 KW965 QA974 BH973 OM968 SY963 PS970 YE967 MA212 DZ213 TN216 LY218 SD249 MR222 SO252 DJ253 KM269 FR33 DE49 GB44 IT39 ES34 PT351 NL31 BE32 CH41 SE46 NO47 PL48 RU7 UA380 ZA27 NG234 KE254 ET251 GH233 TZ255 US1 CA1 BR55 AR54 MX52 CL56 IR98 TR90 CN86 JP81 IN91 AU61 NZ64".split(" ").map(s=>[s.slice(0,2),s.slice(2)]);
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const db=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
+let L=0,me=null,isAdmin=false,mode="in",uniData;
+try{L=+localStorage.getItem("cr_lang")||0}catch{}
+const t=k=>T[k][L],ok=()=>me?.status==="approved",tick=p=>p.status==="approved"?' <span class="tick">✓</span>':"";
+const say=m=>alert(m),run=async q=>{const{data,error}=await q;if(error){say(t("err")+error.message);throw error}return data};
 
-create function is_admin() returns boolean language sql security definer set search_path=public as
-$$ select exists(select 1 from admins where id=auth.uid()) $$;
-create function approved(r text default null) returns boolean language sql security definer set search_path=public as
-$$ select exists(select 1 from profiles where id=auth.uid() and status='approved' and (r is null or role=r)) $$;
-create function new_user() returns trigger language plpgsql security definer set search_path=public as $$
-begin
- insert into profiles(id,name,role,country,uni) values(new.id,new.raw_user_meta_data->>'name',
-  new.raw_user_meta_data->>'role',new.raw_user_meta_data->>'country',new.raw_user_meta_data->>'uni');
- insert into private_info values(new.id,new.raw_user_meta_data->>'phone');
- return new;
-end $$;
-create trigger on_signup after insert on auth.users for each row execute function new_user();
-create function review(target uuid, approve boolean) returns void language plpgsql security definer set search_path=public as $$
-begin
- if not is_admin() then raise exception 'not allowed'; end if;
- update profiles set status=case when approve then 'approved' else 'rejected' end where id=target;
-end $$;
-create function resubmit() returns void language sql security definer set search_path=public as
-$$ update profiles set status='pending' where id=auth.uid() and status='rejected' $$;
-
-alter table profiles enable row level security;
-alter table private_info enable row level security;
-alter table admins enable row level security;
-alter table jobs enable row level security;
-alter table proposals enable row level security;
-alter table posts enable row level security;
-create policy p_read on profiles for select using(status='approved' or id=auth.uid() or is_admin());
-create policy p_edit on profiles for update using(id=auth.uid());
-revoke insert,update,delete on profiles from anon,authenticated;
-grant update(bio,skills) on profiles to authenticated;
-create policy pi_read on private_info for select using(id=auth.uid() or is_admin());
-create policy j_read on jobs for select using(true);
-create policy j_add on jobs for insert with check(owner=auth.uid() and approved('buyer'));
-create policy o_read on proposals for select using(seller=auth.uid() or exists(select 1 from jobs where jobs.id=job_id and owner=auth.uid()));
-create policy o_add on proposals for insert with check(seller=auth.uid() and approved('seller'));
-create policy f_read on posts for select using(true);
-create policy f_add on posts for insert with check(author=auth.uid() and approved());
-
-insert into storage.buckets(id,name,public) values('docs','docs',false),('media','media',true);
-create policy d_add on storage.objects for insert to authenticated with check(bucket_id='docs' and (storage.foldername(name))[1]=auth.uid()::text);
-create policy d_read on storage.objects for select to authenticated using(bucket_id='docs' and ((storage.foldername(name))[1]=auth.uid()::text or public.is_admin()));
-create policy m_add on storage.objects for insert to authenticated with check(bucket_id='media' and (storage.foldername(name))[1]=auth.uid()::text and public.approved());
-
--- بعد إنشاء حسابك من الموقع، اجعله أدمن (ضع إيميلك):
--- insert into admins select id from auth.users where email='you@example.com';
--- update profiles set status='approved' where id in (select id from admins);
+function lang(){
+  const code=["ar","en","fr"][L];
+  document.documentElement.lang=code;document.documentElement.dir=L?"ltr":"rtl";
+  all("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  const n=new Intl.DisplayNames([code],{type:"region"}),v=$("country").value||"LB";
+  $("country").innerHTML=CODES.map(([c,d])=>`<option value="${c}">${n.of(c)} (+${d})</option>`).join("");$("country").value=v;
+  $("authTitle").textContent=t(mode==="up"?"signup":"login");
+}
+async function load(){
+  lang();
+  const u=db&&(await db.auth.getUser()).data.user;
+  me=u?await run(db.from("profiles").select().eq("id",u.id).single()):null;
+  isAdmin=me?await run(db.rpc("is_admin")):false;
+  $("who").innerHTML=me?esc(me.name)+tick(me):"";
+  $("inBtn").hidden=$("upBtn").hidden=!!me;$("outBtn").hidden=$("mine").hidden=!me;
+  $("verify").hidden=!me||ok();$("sDocs").hidden=me?.role!=="seller";
+  all("#sDocs input").forEach(i=>i.disabled=me?.role!=="seller");
+  $("notice").textContent=!db?t("offline"):me&&!ok()?t(me.status==="rejected"?"rejected":"pending"):"";
+  $("jForm").hidden=!(ok()&&me.role==="buyer");$("fForm").hidden=!ok();$("admin").hidden=!isAdmin;
+  if(me){$("bio").value=me.bio||"";$("skills").value=me.skills||""}
+  if(!db)return;
+  const people=await run(db.from("profiles").select().eq("role","seller").eq("status","approved").limit(50));
+  $("people").innerHTML=people.map(p=>`<div class="card"><h3>${esc(p.name)}${tick(p)}</h3><small>${esc(p.uni)}</small><p>${esc(p.bio)}</p><small>${esc(p.skills)}</small></div>`).join("");
+  const jobs=await run(db.from("jobs").select("*,proposals(price,message,profiles(name))").order("created_at",{ascending:false}).limit(50));
+  $("jobs").innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.details)}</p><span class="price">$${+j.budget}</span>${j.owner===me?.id?`<h4>${t("offers")}</h4>`+j.proposals.map(o=>`<p>${esc(o.profiles.name)}: $${+o.price} — ${esc(o.message)}</p>`).join(""):ok()&&me.role==="seller"?` <button data-apply="${j.id}">${t("apply")}</button>`:""}</div>`).join("");
+  const posts=await run(db.from("posts").select("*,profiles(name,status)").order("created_at",{ascending:false}).limit(20));
+  $("feed").innerHTML=posts.map(p=>{let m="";if(p.media){const url=esc(db.storage.from("media").getPublicUrl(p.media).data.publicUrl);m=/\.(mp4|webm|mov)$/i.test(p.media)?`<video controls preload="none" src="${url}"></video>`:`<img class="m" loading="lazy" src="${url}">`}return `<div class="card"><b>${esc(p.profiles.name)}${tick(p.profiles)}</b><p>${esc(p.body)}</p>${m}</div>`}).join("");
+  if(isAdmin){
+    const q=await run(db.from("profiles").select().eq("status","pending"));
+    $("queue").innerHTML=q.map(p=>`<div class="card"><b>${esc(p.name)}</b> ${t(p.role)} ${esc(p.uni)}<div class="row"><button data-docs="${p.id}">📄</button><button data-review="${p.id}" data-ok="1">${t("approve")}</button><button data-review="${p.id}" data-ok="">${t("reject")}</button></div><div id="d${p.id}"></div></div>`).join("");
+  }
+}
+async function upload(bucket,file,name){
+  const path=`${me.id}/${name}-${Date.now()}.${file.name.split(".").pop().toLowerCase()}`;
+  await run(db.storage.from(bucket).upload(path,file));return path;
+}
+function form(id,fn){$(id).onsubmit=async e=>{e.preventDefault();if(!db)return say(t("offline"));const b=e.submitter;b.disabled=true;try{await fn()}finally{b.disabled=false}}}
+form("authForm",async()=>{
+  const email=$("email").value.trim(),password=$("pass").value;
+  const d=await run(mode==="up"?db.auth.signUp({email,password,options:{data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
+  $("auth").close();if(!d.session)return say(t("checkMail"));await load();
+});
+form("vForm",async()=>{for(const i of all("#vForm input:enabled"))await upload("docs",i.files[0],i.name);await run(db.rpc("resubmit"));$("vForm").reset();say(t("pending"));await load()});
+form("pForm",async()=>{await run(db.from("profiles").update({bio:$("bio").value,skills:$("skills").value}).eq("id",me.id));say(t("ok"));await load()});
+form("jForm",async()=>{await run(db.from("jobs").insert({title:$("jt").value,details:$("jd").value,budget:$("jb").value}));$("jForm").reset();await load()});
+form("fForm",async()=>{const f=$("pm").files[0];await run(db.from("posts").insert({body:$("pb").value,media:f?await upload("media",f,"post"):null}));$("fForm").reset();await load()});
+document.onclick=async e=>{
+  const d=e.target.closest("button")?.dataset;if(!d)return;
+  if(d.apply){const price=prompt(t("price"));if(!price)return;const message=prompt(t("details"));if(!message)return;await run(db.from("proposals").insert({job_id:d.apply,price,message}));say(t("ok"))}
+  if(d.docs){const files=await run(db.storage.from("docs").list(d.docs));const links=await Promise.all(files.map(async f=>{const s=await run(db.storage.from("docs").createSignedUrl(`${d.docs}/${f.name}`,300));return `<p><a style="color:var(--sky)" target="_blank" rel="noopener" href="${esc(s.signedUrl)}">${esc(f.name)}</a></p>`}));$("d"+d.docs).innerHTML=links.join("")||"—"}
+  if(d.review){await run(db.rpc("review",{target:d.review,approve:!!d.ok}));await load()}
+};
+async function unis(){
+  const s=$("role").value==="seller",up=mode==="up";$("up").hidden=!up;$("uniBox").hidden=!s;
+  $("name").disabled=$("phone").disabled=!up;$("uni").disabled=!up||!s;
+  if(!up||!s)return;
+  try{uniData??=await(await fetch("https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json")).json();
+  $("unis").innerHTML=uniData.filter(u=>u.alpha_two_code===$("country").value).map(u=>`<option value="${esc(u.name)}">`).join("")}catch{}
+}
+function open_(m){mode=m;$("authForm").reset();$("forgot").hidden=m==="up";lang();unis();$("auth").showModal()}
+$("inBtn").onclick=()=>open_("in");$("upBtn").onclick=()=>open_("up");$("closeAuth").onclick=()=>$("auth").close();
+$("role").onchange=$("country").onchange=unis;
+$("forgot").onclick=async()=>{if(!db||!$("email").reportValidity())return;await run(db.auth.resetPasswordForEmail($("email").value));say(t("ok"))};
+db?.auth.onAuthStateChange(async ev=>{if(ev==="PASSWORD_RECOVERY"){const password=prompt(t("pass"));if(password){await run(db.auth.updateUser({password}));say(t("ok"))}}});
+$("outBtn").onclick=async()=>{await db.auth.signOut();await load()};
+$("lang").value=L;$("lang").onchange=e=>{L=+e.target.value;try{localStorage.setItem("cr_lang",L)}catch{}load()};
+load();
+</script></body></html>
