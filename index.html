@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: https://*.supabase.co; media-src https://*.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CREOVA</title>
 <style>
@@ -199,8 +200,8 @@ async function load(){
   if(!db)return;
   const people=await run(db.from("profiles").select().eq("role","seller").eq("status","approved").order("rating",{ascending:false}).limit(50));
   $("people").innerHTML=people.map(p=>`<div class="card"><h3>${esc(p.name)}${tick(p)}</h3><b>${p.rating_n?"★ "+(+p.rating).toFixed(1)+" ("+p.rating_n+")":""}</b><small>${esc(p.uni)}</small><p>${esc(p.bio)}</p><small>${esc(p.skills)}</small></div>`).join("");
-  const jobs=await run(db.from("jobs").select("*,proposals(seller,price,message,profiles(name))").order("created_at",{ascending:false}).limit(50));
-  $("jobs").innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.details)}</p><span class="price">$${+j.budget}</span>${j.owner===me?.id?`<h4>${t("offers")}</h4>`+j.proposals.map(o=>`<p>${esc(o.profiles.name)}: $${+o.price} — ${esc(o.message)}<br><button data-chat="${o.seller}">💬</button> ${[1,2,3,4,5].map(n=>`<button data-star="${o.seller}:${n}">${n}★</button>`).join("")}</p>`).join(""):ok()&&me.role==="seller"?` <button data-apply="${j.id}">${t("apply")}</button>`:""}</div>`).join("");
+  const jobs=await run(db.from("jobs").select("*,proposals(id,seller,price,message,profiles(name))").order("created_at",{ascending:false}).limit(50));
+  $("jobs").innerHTML=jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><p>${esc(j.details)}</p><span class="price">$${+j.budget}</span>${j.owner===me?.id?`<h4>${t("offers")}</h4>`+j.proposals.map(o=>`<p>${esc(o.profiles.name)}: $${+o.price} — ${esc(o.message)}<br><button data-chat="${o.seller}">💬</button> <button data-accept="${o.id}">${t("confirm")}</button></p>`).join(""):ok()&&me.role==="seller"?` <button data-apply="${j.id}">${t("apply")}</button>`:""}</div>`).join("");
   const posts=await run(db.from("posts").select("*,profiles(name,status)").order("created_at",{ascending:false}).limit(20));
   $("feed").innerHTML=posts.map(p=>{let m="";if(p.media){const url=esc(db.storage.from("media").getPublicUrl(p.media).data.publicUrl);m=/\.(mp4|webm|mov)$/i.test(p.media)?`<video controls preload="none" src="${url}"></video>`:`<img class="m" loading="lazy" src="${url}">`}return `<div class="card"><b>${esc(p.profiles.name)}${tick(p.profiles)}</b><p>${esc(p.body)}</p>${m}</div>`}).join("");
   await auctions();
@@ -273,7 +274,7 @@ function draw(){const q=$("q").value.trim().toLowerCase(),mine=me?.interests||[]
   const list=services.filter(x=>(!$("fc").value||x.category===$("fc").value)&&+x.price<=+$("fp").value&&(x.title+x.details+x.profiles?.name).toLowerCase().includes(q))
    .sort((a,b)=>hit(b)-hit(a)||(b.profiles?.rating||0)-(a.profiles?.rating||0));
   $("slist").innerHTML=list.map(x=>{const u=esc(db.storage.from("media").getPublicUrl(x.media).data.publicUrl),p=x.profiles||{};
-  return `<div class="card">${/\.(mp4|webm|mov)$/i.test(x.media)?`<video controls preload="metadata" src="${u}"></video>`:`<img class="m" loading="lazy" src="${u}">`}<h3>${esc(x.title)}</h3><p>${esc(x.details)}</p><span class="price">$${+x.price}</span><p>⏱ ${+x.days} ${t("dur")}<br>${esc(p.name)} ${p.rating_n?"★ "+(+p.rating).toFixed(1):""}</p>${me&&me.id!==x.seller?`<button data-chat="${x.seller}">${t("contactS")}</button>`:""}</div>`}).join("")||`<p>${t("empty")}</p>`}
+  return `<div class="card">${/\.(mp4|webm|mov)$/i.test(x.media)?`<video controls preload="metadata" src="${u}"></video>`:`<img class="m" loading="lazy" src="${u}">`}<h3>${esc(x.title)}</h3><p>${esc(x.details)}</p><span class="price">$${+x.price}</span><p>⏱ ${+x.days} ${t("dur")}<br>${esc(p.name)} ${p.rating_n?"★ "+(+p.rating).toFixed(1):""}</p>${me&&me.role==="buyer"&&ok()?`<button class="primary" data-buy="${x.id}">${t("order")}</button> `:""}${me&&me.id!==x.seller?`<button data-chat="${x.seller}">${t("contactS")}</button>`:""}</div>`}).join("")||`<p>${t("empty")}</p>`}
 async function market(){
   const opts=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]} ${c[L+1]}</option>`).join("");
   for(const id of ["sc","jc"])$(id).innerHTML=opts;
@@ -380,6 +381,143 @@ const oldMarket=market;market=async()=>{
 };
 const oldDraw=draw;draw=()=>{oldDraw();all("#slist .price+p").forEach(p=>p.firstChild.textContent=p.firstChild.textContent.replace(t("dur"),t("days")))};
 $("outBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
+lang();show(view);
+</script>
+<script>
+// الطلبات
+$("mine").insertAdjacentHTML("beforebegin",'<section id="orders" class="off"><h2></h2><div class="grid" id="olist"></div></section>');
+const S={pending_payment:["بانتظار الدفع","Awaiting payment","En attente de paiement"],active:["قيد التنفيذ","In progress","En cours"],delivered:["تم التسليم","Delivered","Livré"],completed:["مكتمل","Completed","Terminé"],disputed:["نزاع","Disputed","Litige"],refunded:["مسترجع","Refunded","Remboursé"],cancelled:["ملغى","Cancelled","Annulé"]};
+const A={paid:["تأكيد استلام الدفع","Confirm payment","Confirmer le paiement"],cancel:["إلغاء","Cancel","Annuler"],deliver:["تسليم العمل","Deliver","Livrer"],complete:["استلمت العمل","Accept work","Accepter"],dispute:["فتح نزاع","Open dispute","Ouvrir un litige"],release:["حكم للبائع","Release to seller","Payer le vendeur"],refund:["إرجاع للمشتري","Refund buyer","Rembourser"],payout:["تم تحويل المبلغ","Mark paid out","Versement fait"]};
+async function orders(){
+  $("orders").querySelector("h2").textContent=t("orders");
+  if(!me){$("olist").innerHTML="";return}
+  const list=await run(db.from("orders").select().order("id",{ascending:false}).limit(100));
+  $("olist").innerHTML=list.map(o=>{const b=o.buyer===me.id,s=o.seller===me.id,a=[];
+    if(o.status==="pending_payment"){if(isAdmin)a.push("paid");if(b||s)a.push("cancel")}
+    if(o.status==="active"&&s)a.push("deliver");
+    if(o.status==="delivered"&&b)a.push("complete");
+    if(["active","delivered"].includes(o.status)&&(b||s))a.push("dispute");
+    if(o.status==="disputed"&&isAdmin)a.push("release","refund");
+    if(o.status==="completed"&&isAdmin&&!o.paid_out&&Date.now()-new Date(o.completed_at)>432e6)a.push("payout");
+    return `<div class="card"><h3>#${o.id} ${esc(o.title)}</h3><span class="price">$${+o.price}</span><p>${S[o.status][L]} · ${t("fee")}: $${+o.fee}</p><p>${esc(o.note)}</p><div class="row">${a.map(k=>`<button data-act="${o.id}:${k}">${A[k][L]}</button>`).join("")}${b&&o.status==="completed"&&!o.rated?[1,2,3,4,5].map(n=>`<button data-rate="${o.id}:${n}">${n}★</button>`).join(""):""}${b||s?`<button data-chat="${b?o.seller:o.buyer}">💬</button>`:""}</div></div>`}).join("")||`<p>${t("none")}</p>`;
+}
+const show2=show;show=v=>{show2(v);$("orders").classList.toggle("off",v!=="me")};
+const market2=market;market=async()=>{await market2();await orders()};
+document.addEventListener("click",async e=>{const d=e.target.closest("button")?.dataset;if(!d||!(d.buy||d.accept||d.act||d.rate))return;
+  if(d.buy||d.accept){if(!confirm(t("confirm")))return;await run(d.buy?db.rpc("order_service",{sid:d.buy}):db.rpc("accept_proposal",{pid:d.accept}));say(t("done"))}
+  if(d.act){const[oid,act]=d.act.split(":");let info=null;if(act==="deliver"||act==="dispute"){info=prompt(t("details"));if(!info)return}else if(!confirm(A[act][L]))return;await run(db.rpc("order_action",{oid,act,info}))}
+  if(d.rate){const[oid,stars]=d.rate.split(":");await run(db.rpc("rate_order",{oid,stars}))}
+  await load();show("me")});
+lang();show(view);
+</script>
+<script>
+// عرض سبب الرفض لصاحب الحساب
+const market3=market;market=async()=>{await market3();if(me?.status==="rejected"){const{data}=await db.from("private_info").select("reject_reason").eq("id",me.id).maybeSingle();if(data?.reject_reason)$("notice").textContent=t("rejected")+" — "+data.reject_reason}};
+</script>
+<script>
+Object.assign(T,{aiT:["المساعد الذكي: احكيلي شو بدك","Smart assistant: describe what you need","Assistant : décrivez votre besoin"],aiB:["جهّز مشروعي","Draft my project","Préparer mon projet"],
+banned:["انحظر حسابك لمشاركة وسيلة تواصل خارج المنصة.","Account blocked for sharing outside contact.","Compte bloqué : contact externe."],abuse:["الرسالة فيها كلام مسيء أو طائفي.","Offensive or sectarian language.","Langage injurieux ou sectaire."],
+mention:["التواصل بيكون داخل المنصة فقط.","Keep communication on the platform.","Restez sur la plateforme."],same_role:["التواصل بس بين بائع ومشتري.","Only buyers and sellers can message.","Messages entre acheteur et vendeur seulement."],not_allowed:["لازم يكون حسابك موثّق.","Your account must be verified.","Compte vérifié requis."],
+exT:["أمثلة توضيحية (مش زبائن حقيقيين)","Illustrative examples (not real customers)","Exemples illustratifs (clients fictifs)"],
+ex1:["صاحب مطعم بينشر طلب شعار وقائمة طعام، بيقارن العروض وبيستلم خلال أسبوع.","A restaurant owner posts a logo and menu project, compares offers and receives it in a week.","Un restaurateur publie un projet logo et menu, compare les offres et reçoit en une semaine."],
+ex2:["مهندسة مدنية بتعرض خدمة رسم مخططات، وبتبني تقييمها طلب بعد طلب.","A civil engineer offers drafting services and builds her rating order by order.","Une ingénieure propose des plans et construit sa note commande après commande."],
+ex3:["متجر صغير بيطلب موقع، وبيتابع كل شي بالمحادثة لحد الاستلام.","A small shop orders a website and follows it in chat until delivery.","Une petite boutique commande un site et suit tout dans la messagerie."]});
+$("home").insertAdjacentHTML("beforeend",'<section><h2 data-t="aiT"></h2><textarea id="aiQ" maxlength="1000" rows="3"></textarea><p><button class="primary" id="aiBtn" data-t="aiB"></button></p></section><section><h2 data-t="exT"></h2><div class="grid"><div class="card" data-t="ex1"></div><div class="card" data-t="ex2"></div><div class="card" data-t="ex3"></div></div></section>');
+$("aiBtn").onclick=async()=>{const q=$("aiQ").value.trim();if(!q)return;if(!me||me.role!=="buyer"||!ok())return say(t("need"));
+  $("aiBtn").disabled=true;const{data,error}=await db.functions.invoke("bot",{body:{ai:q}});$("aiBtn").disabled=false;
+  if(error||!data?.title)return say(t("eNet"));
+  show("jobs");$("jt").value=String(data.title).slice(0,120);$("jd").value=String(data.details).slice(0,3000);$("jb").value=+data.budget||"";if(CATS[data.category])$("jc").value=data.category};
+form("chForm",async()=>{const msg=$("chText").value.trim();if(!msg)return;const r=await run(db.rpc("send_dm",{other:peer,msg}));if(r!=="ok")return say(t(r));$("chText").value="";await thread()});
+// البائع ما بيراسل بائع
+const hideSame=()=>{if(me?.role==="seller")all("#slist [data-chat],#people [data-chat]").forEach(b=>b.remove())};
+const draw3=draw;draw=()=>{draw3();hideSame()};
+const market4=market;market=async()=>{await market4();hideSame()};
+lang();show(view);
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend",`<style>#nav{grid-template-columns:repeat(7,minmax(0,1fr))}#nav button{font-size:.62rem}
+#nav .orb{display:grid;place-items:center;width:54px;height:54px;margin-top:-26px;border-radius:50%;border:4px solid var(--bg);color:#041122;font-weight:900;font-size:1.1rem;background:conic-gradient(var(--sky),var(--indigo),var(--em),var(--sky))}
+#aiLog{height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px}#aiLog p{margin:0;background:var(--s2);color:var(--text);border-radius:16px;padding:8px 12px;max-width:85%;align-self:flex-start;white-space:pre-wrap}#aiLog p.mine{align-self:flex-end;background:#1e4f8f}
+#aiForm{display:flex;gap:8px;margin-top:10px}#aiText{flex:1;min-width:0}</style>`);
+Object.assign(T,{vAi:["المساعد","Assistant","Assistant"],aiH:["اسألني عن أي شي","Ask me anything","Demandez-moi"],aiP:["مساعد ذكاء اصطناعي، وممكن يغلط. ما تكتب كلمات سر أو أرقام وثائق. الصوت بيعالجه متصفحك أو جهازك.","AI assistant, it can be wrong. Don't share passwords or ID numbers. Voice is processed by your browser or device.","Assistant IA, il peut se tromper. Ne partagez ni mot de passe ni numéro d'identité. La voix est traitée par votre navigateur."],
+noMic:["الصوت مش مدعوم بهالمتصفح، اكتب سؤالك.","Voice isn't supported here, type instead.","Voix non prise en charge, écrivez."]});
+$("mine").insertAdjacentHTML("beforebegin",'<section id="assist" class="off"><h2 data-t="aiH"></h2><small data-t="aiP"></small><div id="aiLog"></div><form id="aiForm"><button type="button" id="mic" aria-label="voice">🎤</button><input id="aiText" maxlength="1000" autocomplete="off"><button class="primary" data-t="send"></button></form></section>');
+const nav6=nav;nav=()=>{nav6();$("nav").children[2].insertAdjacentHTML("afterend",`<button data-view="ai" class="${view==="ai"?"act":""}"><span class="orb">AI</span>${t("vAi")}</button>`)};
+const show4=show;show=v=>{show4(v);$("assist").classList.toggle("off",v!=="ai")};
+const hist=[],LANG=()=>["ar-LB","en-US","fr-FR"][L];
+function bubble(text,mine){const p=document.createElement("p");p.textContent=text;p.dir="auto";if(mine)p.className="mine";$("aiLog").append(p);$("aiLog").scrollTop=1e9}
+let busy=false;
+async function askAI(q,voice){
+  if(busy||!q)return;if(!me)return open_("in");busy=true;$("aiText").value="";bubble(q,true);hist.push({role:"user",content:q});
+  const{data,error}=await db.functions.invoke("bot",{body:{chat:hist.slice(-9)}});busy=false;
+  if(error||!data?.text){hist.pop();return say(t("eNet"))}
+  hist.push({role:"assistant",content:data.text});bubble(data.text);
+  if(voice&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(data.text);u.lang=/[\u0600-\u06ff]/.test(data.text)?"ar-SA":LANG();speechSynthesis.speak(u)}
+}
+$("aiForm").onsubmit=e=>{e.preventDefault();if(db)askAI($("aiText").value.trim())};
+$("mic").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||!db)return say(t("noMic"));
+  const r=new R();r.lang=LANG();r.onresult=e=>askAI(e.results[0][0].transcript.trim(),true);r.onerror=()=>say(t("noMic"));r.onend=()=>$("mic").textContent="🎤";$("mic").textContent="⏺";r.start()};
+$("outBtn").addEventListener("click",()=>{hist.length=0;$("aiLog").innerHTML=""});
+lang();show(view);
+</script>
+<script>
+Object.assign(T,{dob:["تاريخ الميلاد (18 وما فوق)","Date of birth (18+)","Date de naissance (18+)"],eReg:["ما انعمل الحساب: الرقم مستعمل من قبل أو العمر أقل من 18.","Sign-up refused: phone already used or under 18.","Refusé : numéro déjà utilisé ou moins de 18 ans."],
+consent:["بوافق إنه وثائقي تنفحص بالذكاء الاصطناعي للتحقق","I agree to AI analysis of my documents","J'accepte l'analyse de mes documents par IA"],
+top:["أعلى مزايدة","Highest bid","Meilleure offre"],star:["⭐ بائع مميز","⭐ Top seller","⭐ Vendeur star"],prof:["الصفحة","Profile","Profil"],work:["طلبات مكتملة","Completed orders","Commandes terminées"],
+payout:["وين بدك تقبض؟ (Whish / OMT / بنك)","Payout account (Whish / OMT / bank)","Compte de retrait"],ref:["رقم عملية الدفع","Payment reference","Référence de paiement"],story:["شاركنا تجربتك (بوافق على نشرها)","Share your story (I agree to publish it)","Partagez votre avis (publication acceptée)"],real:["قصص نجاح من الزبائن","Customer stories","Avis clients"],uniQ:["قصدك","Did you mean","Vouliez-vous dire"]});
+ERRORS.unshift([/database error/i,"eReg"]);
+$("phone").closest("label").insertAdjacentHTML("afterend",'<label><span data-t="dob"></span><input id="dob" type="date"></label>');
+$("dob").max=new Date(Date.now()-18*365.25*864e5).toISOString().slice(0,10);
+const unis2=unis;unis=async()=>{$("dob").required=mode==="up";$("dob").disabled=mode!=="up";await unis2()};$("role").onchange=$("country").onchange=unis;
+form("authForm",async()=>{const email=$("email").value.trim(),password=$("pass").value;
+  const d=await run(mode==="up"?db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,dob:$("dob").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
+  if(mode==="up"&&d.user?.identities?.length===0)return say(t("eExists"));$("auth").close();if(!d.session)return say(t("checkMail"));await load()});
+$("vForm").querySelector("p").insertAdjacentHTML("beforebegin",'<label><input type="checkbox" required style="display:inline;width:auto"> <span data-t="consent"></span></label>');
+// تصحيح اسم الجامعة
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+$("uni").onchange=()=>{const v=$("uni").value.trim().toLowerCase();if(!v||!uniData)return;
+  const best=uniData.filter(u=>u.alpha_two_code===$("country").value).map(u=>[dist(v,u.name.toLowerCase()),u.name]).sort((a,b)=>a[0]-b[0])[0];
+  if(best&&best[0]>0&&best[0]<=4&&confirm(t("uniQ")+": "+best[1]))$("uni").value=best[1]};
+// اقتراحات أثناء الكتابة
+$("jt").insertAdjacentHTML("afterend",'<div id="sug" class="row"></div>');
+$("jt").oninput=()=>{const w=$("jt").value.toLowerCase().split(/\s+/).filter(x=>x.length>2);
+  const m=services.filter(s=>w.some(k=>s.title.toLowerCase().includes(k))).slice(0,3);
+  if(m[0])$("jc").value=m[0].category;
+  $("sug").innerHTML=m.map(s=>`<button type="button" data-prof="${s.seller}">${esc(s.title)} · $${+s.price}</button>`).join("")};
+// ستوري + قصص + صفحة البائع
+document.body.insertAdjacentHTML("beforeend",'<dialog id="pd"><div id="pdB"></div><p><button data-x="1">✕</button></p></dialog>');
+$("home").insertAdjacentHTML("afterbegin",'<div id="stories" class="row"></div>');
+$("home").insertAdjacentHTML("beforeend",'<section id="realS" hidden><h2 data-t="real"></h2><div class="grid" id="realL"></div></section>');
+const media=m=>{const u=esc(db.storage.from("media").getPublicUrl(m).data.publicUrl);return /\.(mp4|webm|mov)$/i.test(m)?`<video controls src="${u}"></video>`:`<img class="m" src="${u}">`};
+let day=[];
+async function extras(){
+  day=(await run(db.from("posts").select("*,profiles(name,role)").not("media","is",null).gte("created_at",new Date(Date.now()-864e5).toISOString()).order("id",{ascending:false}).limit(30))).filter(p=>p.profiles.role==="seller");
+  $("stories").innerHTML=day.map(p=>`<button data-story="${p.id}">⭕ ${esc(p.profiles.name)}</button>`).join("");
+  const r=await run(db.from("testimonials").select().limit(30));$("realS").hidden=!r.length;
+  $("realL").innerHTML=r.map(x=>`<div class="card"><p>${esc(x.body)}</p>${isAdmin&&!x.approved?`<button data-ok-story="${x.order_id}">${t("approve")}</button>`:""}</div>`).join("");
+  all("#people [data-chat]").forEach(b=>b.insertAdjacentHTML("beforebegin",`<button data-prof="${b.dataset.chat}">${t("prof")}</button> `));
+  if(me?.role==="seller"&&!$("payBtn"))$("pForm").insertAdjacentHTML("afterend",`<p><button id="payBtn" data-payout="1">${t("payout")}</button></p>`);
+}
+async function profile(id){
+  const[p,s,w,n]=await Promise.all([db.from("profiles").select("name,status,uni,bio,skills,rating,rating_n").eq("id",id).single(),db.from("services").select().eq("seller",id),db.from("posts").select().eq("author",id).not("media","is",null).limit(12),db.rpc("done_count",{sid:id})].map(run));
+  $("pdB").innerHTML=`<h2>${esc(p.name)}${tick(p)}</h2>${n>=5&&p.rating>=4.5?`<b>${t("star")}</b>`:""}<p>${esc(p.uni)}<br>★ ${(+p.rating).toFixed(1)} (${+p.rating_n}) · ${t("work")}: ${+n}</p><p>${esc(p.bio)}</p>${s.map(x=>`<p>${esc(x.title)} · $${+x.price}</p>`).join("")}<div class="grid">${w.map(x=>media(x.media)).join("")}</div>`;$("pd").showModal()}
+const market5=market;market=async()=>{await market5();await extras()};
+const orders2=orders;orders=async()=>{await orders2();if(!me)return;const info=await run(db.rpc("pay_info"));
+  const list=await run(db.from("orders").select("id,buyer,seller,status").limit(100));
+  for(const o of list){const c=all("#olist .card").find(c=>c.querySelector("h3").textContent.startsWith(`#${o.id} `));if(!c)continue;
+    if(o.buyer===me.id&&o.status==="pending_payment")c.insertAdjacentHTML("beforeend",`<p>${esc(info)}</p><button data-ref="${o.id}">${t("ref")}</button>`);
+    if(o.buyer===me.id&&o.status==="completed")c.insertAdjacentHTML("beforeend",`<button data-tell="${o.id}">${t("story")}</button>`);
+    if(isAdmin&&o.status==="completed"){const{data}=await db.from("private_info").select("payout").eq("id",o.seller).maybeSingle();c.insertAdjacentHTML("beforeend",`<p>${esc(data?.payout)}</p>`)}}};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.x)$("pd").close();
+  if(d.prof)await profile(d.prof);
+  if(d.story){const p=day.find(x=>String(x.id)===d.story);$("pdB").innerHTML=`<h3>${esc(p.profiles.name)}</h3>${media(p.media)}<p>${esc(p.body)}</p>`;$("pd").showModal()}
+  if(d.payout){const v=prompt(t("payout"));if(v){await run(db.rpc("set_payout",{v}));say(t("ok"))}}
+  if(d.ref){const ref=prompt(t("ref"));if(ref){await run(db.rpc("pay_ref",{oid:d.ref,ref}));await orders()}}
+  if(d.tell){const txt=prompt(t("story"));if(txt){await run(db.rpc("add_story",{oid:d.tell,txt}));say(t("ok"))}}
+  if(d.okStory){await run(db.from("testimonials").update({approved:true}).eq("order_id",d.okStory));await extras()}});
+// أفضل صوت متوفر بالجهاز
+if(window.speechSynthesis){const sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=>{const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(u.lang.slice(0,2)));u.voice=v.find(x=>/natural|enhanced|premium|neural/i.test(x.name))||v[0]||null;u.rate=.97;sp(u)}}
 lang();show(view);
 </script>
 </body></html>
