@@ -218,7 +218,7 @@ async function upload(bucket,file,name){
 function form(id,fn){$(id).onsubmit=async e=>{e.preventDefault();if(!db)return say(t("offline"));const b=e.submitter;b.disabled=true;try{await fn()}finally{b.disabled=false}}}
 form("authForm",async()=>{
   const email=$("email").value.trim(),password=$("pass").value;
-  const d=await run(mode==="up"?db.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
+  const d=await run(mode==="up"?db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
   if(mode==="up"&&d.user?.identities?.length===0)return say(t("eExists"));$("auth").close();if(!d.session)return say(t("checkMail"));await load();
 });
 form("vForm",async()=>{for(const i of all("#vForm input:enabled"))await upload("docs",i.files[0],i.name);await run(db.rpc("resubmit"));$("vForm").reset();say(t("pending"));await load()});
@@ -241,7 +241,7 @@ async function unis(){
 function open_(m){mode=m;$("authForm").reset();$("forgot").hidden=m==="up";lang();unis();$("auth").showModal()}
 $("inBtn").onclick=()=>open_("in");$("upBtn").onclick=()=>open_("up");$("closeAuth").onclick=()=>$("auth").close();
 $("role").onchange=$("country").onchange=unis;
-$("forgot").onclick=async()=>{if(!db||!$("email").reportValidity())return;await run(db.auth.resetPasswordForEmail($("email").value,{redirectTo:location.origin}));say(t("ok"))};
+$("forgot").onclick=async()=>{if(!db||!$("email").reportValidity())return;await run(db.auth.resetPasswordForEmail($("email").value,{redirectTo:location.origin+location.pathname}));say(t("ok"))};
 const recover=()=>{lang();if(!$("np").open)$("np").showModal()};
 db?.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")setTimeout(recover,0)});
 form("npForm",async()=>{await run(db.auth.updateUser({password:$("npv").value}));$("np").close();history.replaceState(null,"",location.pathname);say(t("ok"));await load()});
@@ -304,18 +304,7 @@ document.querySelector("header").after($("notice"));
 lang();show("home");
 
 load().then(()=>{if(/error_code|error=/.test(HASH))say(t("eLink"));else if(db&&HASH.includes("type=recovery"))recover()});
-</script></body></html>
-<!-- الرئيسية -->
-<svg class="nav-ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
-<!-- الخدمات -->
-<svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
-<!-- المشاريع -->
-<svg class="nav-ico" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg>
-<!-- المزادات -->
-<svg class="nav-ico" viewBox="0 0 24 24"><path d="M14 3l7 7M11 6l7 7M16 5l-5 5M13 12l-9 9M3 21h9"/></svg>
-<!-- حسابي -->
-<svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-<script>
+</script><script>
 document.head.insertAdjacentHTML("beforeend",`<style>
 .ico{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #nav{grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -393,3 +382,4 @@ const oldDraw=draw;draw=()=>{oldDraw();all("#slist .price+p").forEach(p=>p.first
 $("outBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
 lang();show(view);
 </script>
+</body></html>
