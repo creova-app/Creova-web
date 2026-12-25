@@ -315,3 +315,81 @@ load().then(()=>{if(/error_code|error=/.test(HASH))say(t("eLink"));else if(db&&H
 <svg class="nav-ico" viewBox="0 0 24 24"><path d="M14 3l7 7M11 6l7 7M16 5l-5 5M13 12l-9 9M3 21h9"/></svg>
 <!-- حسابي -->
 <svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+<script>
+document.head.insertAdjacentHTML("beforeend",`<style>
+.ico{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#nav{grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#nav button{position:relative;display:flex;flex-direction:column;align-items:center;padding:2px 0;font-size:.7rem}
+#nav .pill{display:grid;place-items:center;width:44px;height:30px;border-radius:15px}
+#nav .act .pill{background:#38bdf82e}
+.badge{position:absolute;top:0;inset-inline-end:6px;min-width:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px}
+#msgs{padding:0;overflow:hidden}.mbox{display:grid;grid-template-columns:280px minmax(0,1fr);height:min(68vh,640px)}
+#convs{overflow:auto;border-inline-end:1px solid var(--line)}
+#convs button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:start}
+#convs .sel{background:var(--s2)}#convs small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#convs em{color:#f87171;font-style:normal}
+#pane{display:flex;flex-direction:column;min-height:0}#pHead{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+#chatLog{flex:1;max-height:none;display:flex;flex-direction:column;gap:8px;padding:12px}
+#chatLog p{margin:0;max-width:80%;align-self:flex-start;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+#chatLog p.mine{align-self:flex-end;background:#1e4f8f}#chatLog small{display:block;font-size:.7rem}
+#chForm{display:flex;gap:8px;padding:10px}#back{display:none}
+@media(max-width:700px){.mbox{grid-template-columns:minmax(0,1fr)}.mbox:not(.open) #pane,.mbox.open #convs{display:none}#back{display:block}}
+</style>`);
+document.querySelectorAll("body>svg").forEach(s=>s.remove());
+addEventListener("DOMContentLoaded",()=>document.querySelectorAll("body>svg").forEach(s=>s.remove()));
+Object.assign(T,{vMsg:["الرسائل","Messages","Messages"],back:["رجوع","Back","Retour"],
+pick:["اضغط «راسل» على خدمة أو مشروع لتبدأ محادثة.","Press Message on a service or project to start.","Contactez depuis un service ou un projet."],
+noShare:["ممنوع تبادل أرقام الهواتف أو الإيميلات داخل المحادثة.","Sharing phone numbers or emails is not allowed.","Partage de numéros ou d’e-mails interdit."]});
+
+$("mine").insertAdjacentHTML("beforebegin",'<section id="msgs" class="off"><div class="mbox" id="mbox"><div id="convs"></div><div id="pane"><div id="pHead"><button id="back" data-t="back"></button><b id="peerName"></b></div></div></div></section>');
+$("pane").append($("chatLog"),$("chForm"));$("chat").remove();$("chForm").hidden=true;
+$("inbox").hidden=$("inbox").previousElementSibling.hidden=true;
+
+const ICO={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",svc:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",jobs:"M4 8h16v12H4zM9 8V4h6v4M4 13h16",auc:"M13 3l8 8M10 6l8 8M15 5l-6 6M12 12l-9 9",msg:"M4 4h16v12H9l-5 4zM8 9h8M8 12h5",me:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"};
+let unread=0,channel;
+function nav(){$("nav").innerHTML=[["home","vHome"],["svc","vSvc"],["jobs","vJobs"],["auc","vAuc"],["msg","vMsg"],["me","vMe"]].map(([k,l])=>`<button data-view="${k}" class="${k===view?"act":""}"><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg></span>${t(l)}${k==="msg"&&unread?`<b class="badge">${unread}</b>`:""}</button>`).join("")}
+const oldShow=show;show=v=>{oldShow(v);$("msgs").classList.toggle("off",v!=="msg");nav()};
+
+async function inbox(){
+  if(!me){$("convs").innerHTML=`<p>${t("need")}</p>`;return}
+  const m=await run(db.from("dms").select("*,s:profiles!dms_sender_fkey(name),r:profiles!dms_receiver_fkey(name)").order("id",{ascending:false}).limit(500));
+  const map=new Map();
+  for(const x of m){const out=x.sender===me.id,id=out?x.receiver:x.sender;
+    if(!map.has(id))map.set(id,{name:(out?x.r:x.s)?.name||"—",last:x.body,n:0});
+    if(!out&&!x.read_at)map.get(id).n++}
+  unread=[...map.values()].reduce((a,c)=>a+c.n,0);nav();
+  $("convs").innerHTML=[...map].map(([id,c])=>`<button data-chat="${id}" class="${id===peer?"sel":""}">${esc(c.name)} ${c.n?`<em>(${c.n})</em>`:""}<small>${esc(c.last)}</small></button>`).join("")||`<p>${t("pick")}</p>`;
+}
+async function thread(){
+  const id=peer;if(!id)return;
+  const m=await run(db.from("dms").select().or(`and(sender.eq.${me.id},receiver.eq.${id}),and(sender.eq.${id},receiver.eq.${me.id})`).order("id",{ascending:false}).limit(200));
+  if(id!==peer)return;
+  $("chatLog").innerHTML=m.reverse().map(x=>`<p class="${x.sender===me.id?"mine":""}">${esc(x.body)}<small>${x.created_at?new Date(x.created_at).toLocaleString():""}</small></p>`).join("");
+  $("chatLog").scrollTop=1e9;
+  await db.rpc("mark_read",{other:id});await inbox();
+}
+chat=async id=>{
+  if(!me)return open_("in");
+  if(peer!==id){$("chatLog").innerHTML="";$("chText").value=""}
+  peer=id;show("msg");$("mbox").classList.add("open");$("chForm").hidden=false;
+  const{data}=await db.from("profiles").select("name").eq("id",id).maybeSingle();$("peerName").textContent=data?.name||"";
+  await thread();
+};
+form("chForm",async()=>{const body=$("chText").value.trim();if(!body)return;
+  if(/[\w.+-]+@[\w-]+\.\w+|\d[\d -]{7,}\d/.test(body))return say(t("noShare"));
+  await run(db.from("dms").insert({receiver:peer,body}));$("chText").value="";await thread()});
+$("back").onclick=()=>{$("mbox").classList.remove("open");peer=null;$("chForm").hidden=true;$("chatLog").innerHTML=$("peerName").textContent=""};
+
+const btn=id=>me&&me.id!==id?`<button data-chat="${id}">💬 ${t("contactS")}</button>`:"";
+const oldMarket=market;market=async()=>{
+  await oldMarket();await inbox();
+  const applies=all("#jobs [data-apply]");
+  if(applies.length){const rows=await run(db.from("jobs").select("id,owner").in("id",applies.map(b=>b.dataset.apply)));
+    applies.forEach(b=>{const j=rows.find(r=>String(r.id)===b.dataset.apply);if(j)b.insertAdjacentHTML("afterend"," "+btn(j.owner))})}
+  const ppl=await run(db.from("profiles").select("id,name,status,uni,bio,skills,rating,rating_n").eq("role","seller").eq("status","approved").order("rating",{ascending:false}).limit(50));
+  $("people").innerHTML=ppl.map(p=>`<div class="card"><h3>${esc(p.name)}${tick(p)}</h3><b>${p.rating_n?"★ "+(+p.rating).toFixed(1):""}</b> <small>${esc(p.uni)}</small><p>${esc(p.bio)}</p><small>${esc(p.skills)}</small><p>${btn(p.id)}</p></div>`).join("");
+  if(me&&!channel)channel=db.channel("dms").on("postgres_changes",{event:"INSERT",schema:"public",table:"dms",filter:`receiver=eq.${me.id}`},p=>view==="msg"&&p.new.sender===peer?thread():inbox()).subscribe();
+};
+const oldDraw=draw;draw=()=>{oldDraw();all("#slist .price+p").forEach(p=>p.firstChild.textContent=p.firstChild.textContent.replace(t("dur"),t("days")))};
+$("outBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
+lang();show(view);
+</script>
