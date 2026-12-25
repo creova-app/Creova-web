@@ -95,6 +95,7 @@ img.m,video{max-width:100%;border-radius:14px}
 <p class="msg" id="authMsg"></p><div class="row"><button class="primary" data-t="go"></button><button type="button" id="closeAuth" data-t="close"></button><button type="button" id="forgot" data-t="forgot"></button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
+// ضع هنا بيانات مشروعك من Supabase (مفتاح anon فقط، وليس service_role)
 const SB_URL="https://ujwgbhxkzxsyprjzhbqg.supabase.co", SB_KEY="sb_publishable_HMyAa6gMrVlG-F2ghmThMA_SOK3NYUp";
 const T={
 login:["دخول","Log in","Connexion"],signup:["إنشاء حساب","Sign up","Créer un compte"],logout:["خروج","Log out","Déconnexion"],
@@ -383,6 +384,7 @@ $("outBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
 lang();show(view);
 </script>
 <script>
+// الطلبات
 $("mine").insertAdjacentHTML("beforebegin",'<section id="orders" class="off"><h2></h2><div class="grid" id="olist"></div></section>');
 const S={pending_payment:["بانتظار الدفع","Awaiting payment","En attente de paiement"],active:["قيد التنفيذ","In progress","En cours"],delivered:["تم التسليم","Delivered","Livré"],completed:["مكتمل","Completed","Terminé"],disputed:["نزاع","Disputed","Litige"],refunded:["مسترجع","Refunded","Remboursé"],cancelled:["ملغى","Cancelled","Annulé"]};
 const A={paid:["تأكيد استلام الدفع","Confirm payment","Confirmer le paiement"],cancel:["إلغاء","Cancel","Annuler"],deliver:["تسليم العمل","Deliver","Livrer"],complete:["استلمت العمل","Accept work","Accepter"],dispute:["فتح نزاع","Open dispute","Ouvrir un litige"],release:["حكم للبائع","Release to seller","Payer le vendeur"],refund:["إرجاع للمشتري","Refund buyer","Rembourser"],payout:["تم تحويل المبلغ","Mark paid out","Versement fait"]};
@@ -409,6 +411,7 @@ document.addEventListener("click",async e=>{const d=e.target.closest("button")?.
 lang();show(view);
 </script>
 <script>
+// عرض سبب الرفض لصاحب الحساب
 const market3=market;market=async()=>{await market3();if(me?.status==="rejected"){const{data}=await db.from("private_info").select("reject_reason").eq("id",me.id).maybeSingle();if(data?.reject_reason)$("notice").textContent=t("rejected")+" — "+data.reject_reason}};
 </script>
 <script>
@@ -422,10 +425,10 @@ ex3:["متجر صغير بيطلب موقع، وبيتابع كل شي بالم�
 $("home").insertAdjacentHTML("beforeend",'<section><h2 data-t="aiT"></h2><textarea id="aiQ" maxlength="1000" rows="3"></textarea><p><button class="primary" id="aiBtn" data-t="aiB"></button></p></section><section><h2 data-t="exT"></h2><div class="grid"><div class="card" data-t="ex1"></div><div class="card" data-t="ex2"></div><div class="card" data-t="ex3"></div></div></section>');
 $("aiBtn").onclick=async()=>{const q=$("aiQ").value.trim();if(!q)return;if(!me||me.role!=="buyer"||!ok())return say(t("need"));
   $("aiBtn").disabled=true;const{data,error}=await db.functions.invoke("bot",{body:{ai:q}});$("aiBtn").disabled=false;
-  if(error){console.error("bot ai error:",error);return say(`${t("err")}${error.message||error.status||t("eNet")}`)}
-  if(!data?.title)return say(t("eNet"));
+  if(error||!data?.title)return say(t("eNet"));
   show("jobs");$("jt").value=String(data.title).slice(0,120);$("jd").value=String(data.details).slice(0,3000);$("jb").value=+data.budget||"";if(CATS[data.category])$("jc").value=data.category};
 form("chForm",async()=>{const msg=$("chText").value.trim();if(!msg)return;const r=await run(db.rpc("send_dm",{other:peer,msg}));if(r!=="ok")return say(t(r));$("chText").value="";await thread()});
+// البائع ما بيراسل بائع
 const hideSame=()=>{if(me?.role==="seller")all("#slist [data-chat],#people [data-chat]").forEach(b=>b.remove())};
 const draw3=draw;draw=()=>{draw3();hideSame()};
 const market4=market;market=async()=>{await market4();hideSame()};
@@ -447,9 +450,7 @@ let busy=false;
 async function askAI(q,voice){
   if(busy||!q)return;if(!me)return open_("in");busy=true;$("aiText").value="";bubble(q,true);hist.push({role:"user",content:q});
   const{data,error}=await db.functions.invoke("bot",{body:{chat:hist.slice(-9)}});busy=false;
-  if(error){console.error("bot chat error:",error);hist.pop();return say(`${t("err")}${error.message||error.status||t("eNet")}`)}
-  if(!data?.text){hist.pop();return say(t("eNet"))}
-  db.from("ai_use").insert({user_id:me.id}).then(()=>{}).catch(()=>{});
+  if(error||!data?.text){hist.pop();return say(t("eNet"))}
   hist.push({role:"assistant",content:data.text});bubble(data.text);
   if(voice&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(data.text);u.lang=/[\u0600-\u06ff]/.test(data.text)?"ar-SA":LANG();speechSynthesis.speak(u)}
 }
@@ -461,7 +462,7 @@ lang();show(view);
 </script>
 <script>
 Object.assign(T,{dob:["تاريخ الميلاد (18 وما فوق)","Date of birth (18+)","Date de naissance (18+)"],eReg:["ما انعمل الحساب: الرقم مستعمل من قبل أو العمر أقل من 18.","Sign-up refused: phone already used or under 18.","Refusé : numéro déjà utilisé ou moins de 18 ans."],
-consent:["بوافق إنه وثائقي تنفحص بالذكاء الاصطناعي للتحقق","I agree to AI analysis of my documents","J'accepte l'analyse de mes documents par IA"],
+consent:["بإرسال الوثائق، بتنفحص تلقائياً (ومنها بالذكاء الاصطناعي) لمنع التزوير.","Documents you send are checked automatically, including by AI, to prevent fraud.","Vos documents sont vérifiés automatiquement, y compris par IA, contre la fraude."],
 top:["أعلى مزايدة","Highest bid","Meilleure offre"],star:["⭐ بائع مميز","⭐ Top seller","⭐ Vendeur star"],prof:["الصفحة","Profile","Profil"],work:["طلبات مكتملة","Completed orders","Commandes terminées"],
 payout:["وين بدك تقبض؟ (Whish / OMT / بنك)","Payout account (Whish / OMT / bank)","Compte de retrait"],ref:["رقم عملية الدفع","Payment reference","Référence de paiement"],story:["شاركنا تجربتك (بوافق على نشرها)","Share your story (I agree to publish it)","Partagez votre avis (publication acceptée)"],real:["قصص نجاح من الزبائن","Customer stories","Avis clients"],uniQ:["قصدك","Did you mean","Vouliez-vous dire"]});
 ERRORS.unshift([/database error/i,"eReg"]);
@@ -471,16 +472,19 @@ const unis2=unis;unis=async()=>{$("dob").required=mode==="up";$("dob").disabled=
 form("authForm",async()=>{const email=$("email").value.trim(),password=$("pass").value;
   const d=await run(mode==="up"?db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{name:$("name").value,role:$("role").value,country:$("country").value,phone:$("phone").value,dob:$("dob").value,uni:$("role").value==="seller"?$("uni").value:""}}}):db.auth.signInWithPassword({email,password}));
   if(mode==="up"&&d.user?.identities?.length===0)return say(t("eExists"));$("auth").close();if(!d.session)return say(t("checkMail"));await load()});
-$("vForm").querySelector("p").insertAdjacentHTML("beforebegin",'<label><input type="checkbox" required style="display:inline;width:auto"> <span data-t="consent"></span></label>');
+$("vForm").querySelector("p").insertAdjacentHTML("beforebegin",'<p><small data-t="consent"></small></p>');
+// تصحيح اسم الجامعة
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
 $("uni").onchange=()=>{const v=$("uni").value.trim().toLowerCase();if(!v||!uniData)return;
   const best=uniData.filter(u=>u.alpha_two_code===$("country").value).map(u=>[dist(v,u.name.toLowerCase()),u.name]).sort((a,b)=>a[0]-b[0])[0];
   if(best&&best[0]>0&&best[0]<=4&&confirm(t("uniQ")+": "+best[1]))$("uni").value=best[1]};
+// اقتراحات أثناء الكتابة
 $("jt").insertAdjacentHTML("afterend",'<div id="sug" class="row"></div>');
 $("jt").oninput=()=>{const w=$("jt").value.toLowerCase().split(/\s+/).filter(x=>x.length>2);
   const m=services.filter(s=>w.some(k=>s.title.toLowerCase().includes(k))).slice(0,3);
   if(m[0])$("jc").value=m[0].category;
   $("sug").innerHTML=m.map(s=>`<button type="button" data-prof="${s.seller}">${esc(s.title)} · $${+s.price}</button>`).join("")};
+// ستوري + قصص + صفحة البائع
 document.body.insertAdjacentHTML("beforeend",'<dialog id="pd"><div id="pdB"></div><p><button data-x="1">✕</button></p></dialog>');
 $("home").insertAdjacentHTML("afterbegin",'<div id="stories" class="row"></div>');
 $("home").insertAdjacentHTML("beforeend",'<section id="realS" hidden><h2 data-t="real"></h2><div class="grid" id="realL"></div></section>');
@@ -512,7 +516,21 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   if(d.ref){const ref=prompt(t("ref"));if(ref){await run(db.rpc("pay_ref",{oid:d.ref,ref}));await orders()}}
   if(d.tell){const txt=prompt(t("story"));if(txt){await run(db.rpc("add_story",{oid:d.tell,txt}));say(t("ok"))}}
   if(d.okStory){await run(db.from("testimonials").update({approved:true}).eq("order_id",d.okStory));await extras()}});
+// أفضل صوت متوفر بالجهاز
 if(window.speechSynthesis){const sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=>{const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(u.lang.slice(0,2)));u.voice=v.find(x=>/natural|enhanced|premium|neural/i.test(x.name))||v[0]||null;u.rate=.97;sp(u)}}
 lang();show(view);
+</script>
+<script>
+// تذكّر الإيميل، والسماح للجوال بحفظ كلمة السر
+$("email").name="email";$("email").autocomplete="username";$("pass").name="password";
+const open2=open_;open_=m=>{open2(m);$("pass").autocomplete=m==="up"?"new-password":"current-password";try{$("email").value=localStorage.getItem("cr_mail")||""}catch{}};
+$("authForm").addEventListener("submit",()=>{try{localStorage.setItem("cr_mail",$("email").value.trim())}catch{}});
+$("inBtn").onclick=()=>open_("in");$("upBtn").onclick=()=>open_("up");
+</script>
+<script>
+// زر التبليغ عن احتيال
+Object.assign(T,{rep:["🚩 بلّغ عن احتيال","🚩 Report fraud","🚩 Signaler une fraude"]});
+const profile2=profile;profile=async id=>{await profile2(id);if(me&&me.id!==id)$("pdB").insertAdjacentHTML("beforeend",`<button data-report="${id}">${t("rep")}</button>`)};
+document.addEventListener("click",async e=>{const id=e.target.closest("button")?.dataset.report;if(!id)return;const why=prompt(t("details"));if(why){await run(db.rpc("report_user",{target:id,why}));say(t("ok"))}});
 </script>
 </body></html>
