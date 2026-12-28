@@ -670,4 +670,71 @@ const mk=market;market=async()=>{await mk();await wallet()};
 if(me)wallet();
 })();
 </script>
+  <script>
+// ===== صفحة البروفايل + معرض الأعمال + القصص + بيانات القبض =====
+(()=>{
+document.head.insertAdjacentHTML("beforeend",`<style>
+#pd{width:min(640px,100vw);max-height:92vh}
+.ph{text-align:center}.ph .face{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--sky);display:inline-grid;place-items:center;background:var(--s2);font-size:2.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chips span{background:var(--s2);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:8px}.works img,.works video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#stories{flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px}#stories button{flex:none;border-radius:999px;border:2px solid var(--sky)}
+</style>`);
+const pic=m=>esc(db.storage.from("media").getPublicUrl(m).data.publicUrl);
+
+profile=async id=>{
+  const[p,s,w,f,n]=await Promise.all([
+    db.from("profiles").select("name,role,status,uni,bio,skills,headline,avatar,interests,rating,rating_n").eq("id",id).single(),
+    db.from("services").select().eq("seller",id).order("id",{ascending:false}),
+    db.from("works").select().eq("seller",id).order("id",{ascending:false}),
+    db.from("posts").select().eq("author",id).order("id",{ascending:false}).limit(10),
+    db.rpc("done_count",{sid:id})].map(run));
+  const own=me?.id===id, buy=me?.role==="buyer"&&ok();
+  const cats=(p.interests||[]).filter(k=>CATS[k]).map(k=>`<span>${CATS[k][0]} ${CATS[k][L+1]}</span>`).join("");
+  $("pdB").innerHTML=`<div class="ph">${p.avatar?`<img class="face" src="${pic(p.avatar)}" alt="">`:`<span class="face">${esc(p.name[0])}</span>`}
+    <h2>${esc(p.name)}${tick(p)}</h2><p>${esc(p.headline)}<br>${esc(p.uni)}<br>★ ${(+p.rating).toFixed(1)} (${+p.rating_n}) · طلبات مكتملة: ${+n}</p>
+    <div class="chips">${cats}</div>
+    ${!own&&me&&me.role!==p.role?`<p><button class="primary" data-chat="${id}">💬 راسل</button> <button data-report="${id}">🚩 تبليغ</button></p>`:""}</div>
+    ${p.bio?`<h3>نبذة وسيرة</h3><p style="white-space:pre-wrap">${esc(p.bio)}</p>`:""}
+    ${p.skills?`<h3>المهارات</h3><p>${esc(p.skills)}</p>`:""}
+    ${s.length?`<h3>الخدمات</h3>${s.map(x=>`<div class="card"><b>${esc(x.title)}</b> <span class="price">$${+x.price}</span><p>${esc(x.details)}</p>${buy?`<button class="primary" data-buy="${x.id}">اطلب</button>`:""}</div>`).join("")}`:""}
+    <h3>معرض الأعمال</h3><div class="works">${w.map(x=>`<div>${media(x.media)}<small>${esc(x.title)}</small>${own?`<button data-delwork="${x.id}">🗑️</button>`:""}</div>`).join("")}</div>${w.length?"":"<p>لسا ما في أعمال.</p>"}
+    ${own&&ok()?`<div class="card"><label>عنوان العمل<input id="wt" maxlength="100"></label><label>صورة أو فيديو<input id="wf" type="file" accept="image/*,video/*"></label><p><button class="primary" id="wadd">➕ أضف للمعرض</button></p></div>`:""}
+    ${f.length?`<h3>المنشورات</h3>${f.map(x=>`<div class="card"><p>${esc(x.body)}</p>${x.media?media(x.media):""}</div>`).join("")}`:""}`;
+  if(!$("pd").open)$("pd").showModal();
+  if($("wadd"))$("wadd").onclick=async()=>{const file=$("wf").files[0],title=$("wt").value.trim();
+    if(!file||!title)return say("اكتب عنوان واختار ملف.");$("wadd").disabled=true;
+    await run(db.from("works").insert({title,media:await upload("media",file,"work")}));await profile(id)};
+};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if((d.chat||d.buy)&&$("pd").open)$("pd").close();
+  if(d.delwork&&confirm("تمحي هالعمل؟")){await run(db.from("works").delete().eq("id",d.delwork));await profile(me.id)}
+});
+
+async function mine(){
+  $("myBox")?.remove();if(!me)return;
+  let pay="";
+  if(me.role==="seller"){const{data}=await db.from("private_info").select("payout").eq("id",me.id).maybeSingle();pay=data?.payout||""}
+  $("myBox")?.remove();
+  $("pForm").insertAdjacentHTML("beforebegin",`<div id="myBox"><p><button class="primary" data-prof="${me.id}">👤 صفحتي ومعرض أعمالي</button></p>
+  <label>سطر تعريفي (مثلاً: مصمم غرافيك)<input id="hl" maxlength="80" value="${esc(me.headline)}"></label>
+  ${me.role==="seller"?`<label>🏦 بيانات القبض (البنك أو Whish، الاسم الكامل، رقم الحساب)<input id="po" maxlength="200" value="${esc(pay)}"></label>`:""}
+  <p><button id="mySave">حفظ</button></p></div>`);
+  $("mySave").onclick=async()=>{const headline=$("hl").value.trim();
+    await run(db.from("profiles").update({headline}).eq("id",me.id));me.headline=headline;
+    if($("po"))await run(db.rpc("set_payout",{v:$("po").value.trim()}));say("انحفظ ✓")};
+}
+function storyBtn(){
+  $("myStory")?.remove();$("storyF")?.remove();
+  if(me?.role!=="seller"||!ok())return;
+  $("stories").insertAdjacentHTML("afterbegin",'<button id="myStory">➕ قصتي</button><input id="storyF" type="file" accept="image/*,video/*" hidden>');
+  $("myStory").onclick=()=>$("storyF").click();
+  $("storyF").onchange=async e=>{const f=e.target.files[0];if(!f)return;say("عم تنرفع…");
+    await run(db.from("posts").insert({body:"✨",media:await upload("media",f,"story")}));say("انتشرت قصتك ✓");await load()};
+}
+const mk=market;market=async()=>{await mk();storyBtn();await mine()};
+if(me){storyBtn();mine()}
+})();
+</script>
+
 </body></html>
