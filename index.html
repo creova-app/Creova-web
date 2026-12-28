@@ -650,4 +650,24 @@ thread=async()=>{
 };
 })();
 </script>
+  <script>
+// ===== محفظة البائع =====
+(()=>{
+const ST={pending:"قيد التحويل",paid:"تم التحويل",rejected:"مرفوض"};
+async function wallet(){
+  $("wallet")?.remove();
+  if(me?.role!=="seller")return;
+  const w=await run(db.rpc("my_wallet"));
+  $("wallet")?.remove();
+  $("pForm").insertAdjacentHTML("beforebegin",`<div id="wallet" class="card"><h3>💰 محفظتي</h3>
+  <p>المتاح للسحب<br><span class="price">$${(+w.available).toFixed(2)}</span></p><small>محجوز: $${(+w.held).toFixed(2)} (بيتحرر بعد 5 أيام من استلام المشتري)</small>
+  ${+w.available>0?`<label>طريقة الاستلام<select id="wm"><option>Whish</option><option>OMT</option><option>تحويل بنكي</option><option>Western Union</option><option>غيرها</option></select></label><label>رقم الحساب أو الهاتف، والاسم الكامل والبلد<input id="wa" maxlength="200"></label><p><button class="primary" id="wgo">سحب الرصيد</button></p>`:""}
+  ${w.history.map(h=>`<p>#${h.id} · $${(+h.amount).toFixed(2)} · ${esc(h.method)} · ${ST[h.status]}</p>`).join("")}</div>`);
+  if($("wgo"))$("wgo").onclick=async()=>{const b=$("wgo"),acc=$("wa").value.trim();if(acc.length<4)return say("اكتب بيانات الاستلام.");
+    b.disabled=true;try{await run(db.rpc("request_payout",{m:$("wm").value,acc}));say("انبعت طلب السحب ✓");await wallet()}finally{b.disabled=false}};
+}
+const mk=market;market=async()=>{await mk();await wallet()};
+if(me)wallet();
+})();
+</script>
 </body></html>
