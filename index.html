@@ -575,4 +575,79 @@ let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(paint,2
 paint();
 })();
 </script>
+  <script>
+// ===== مرفقات وصوت + تصميم =====
+(()=>{
+document.head.insertAdjacentHTML("beforeend",`<link rel="preconnect" href="https://ujwgbhxkzxsyprjzhbqg.supabase.co"><style>
+body{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{padding:12px}header,section,footer{border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #0003}
+header{position:static;padding:10px 14px}header .row{gap:8px}header button,header select{padding:7px 12px}
+.brand{font-size:1.35rem}h2{font-size:1.2rem;margin:0 0 12px}
+input,select,textarea{font-size:16px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+button{transition:transform .15s,opacity .15s}button:disabled{opacity:.5}
+.card{border-radius:18px;padding:14px;animation:none}section{animation:none}
+.card img.m,.card video{width:100%;aspect-ratio:4/3;object-fit:cover}
+.grid{gap:12px}.top input{border-radius:999px}#hero{height:130px}#hero div{font-size:1.2rem}
+#chForm{align-items:flex-end;gap:6px;padding:8px;border-top:1px solid var(--line)}
+#chForm textarea{flex:1;min-width:0;height:46px;resize:none;border-radius:23px;padding:9px 14px}
+#chForm .row{margin:0;flex-wrap:nowrap}#chClose{display:none}
+#chForm button{width:46px;height:46px;padding:0;border-radius:50%;flex:none}
+#chForm .rec{background:#ef4444}
+#chatLog p{border-radius:18px;padding:8px 12px}#chatLog img{display:block;max-width:220px;border-radius:12px}
+#chatLog audio{display:block;width:230px;max-width:100%}#chatLog a{color:var(--sky);font-weight:700}
+</style>`);
+const send=$("chForm").querySelector("button.primary");
+send.removeAttribute("data-t");send.textContent="➤";send.setAttribute("aria-label","send");
+$("chText").rows=1;
+$("chForm").insertAdjacentHTML("afterbegin",'<button type="button" id="att" aria-label="attach">📎</button><button type="button" id="rec" aria-label="voice">🎙️</button><input id="attF" type="file" hidden>');
+
+async function sendFile(to,blob,name,kind){
+  const ext=(name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,8)||"bin";
+  if(/^(exe|apk|bat|cmd|msi|scr|js|html?|svg|sh)$/.test(ext))return say("هالنوع من الملفات ممنوع.");
+  if(blob.size>20*1024*1024)return say("الملف أكبر من 20 ميغا.");
+  const path=`${me.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  say("عم ينبعت…");
+  await run(db.storage.from("chat").upload(path,blob,{contentType:blob.type||"application/octet-stream"}));
+  const r=await run(db.rpc("send_file",{other:to,path,fname:name,fkind:kind}));
+  if(r!=="ok")return say(t(r));
+  say("انبعت ✓");await thread();
+}
+$("att").onclick=()=>$("attF").click();
+$("attF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!peer)return;
+  await sendFile(peer,f,f.name,/^image\/(jpeg|png|webp|gif)$/.test(f.type)?"image":"file")};
+
+let recorder;
+$("rec").onclick=async()=>{
+  if(recorder){recorder.stop();return}
+  const to=peer;if(!to)return;
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{return say("ما قدرت افتح المايك. اسمح للموقع يستعمله.")}
+  const parts=[];recorder=new MediaRecorder(stream);
+  const stopper=setTimeout(()=>recorder?.stop(),120000);
+  recorder.ondataavailable=e=>parts.push(e.data);
+  recorder.onstop=async()=>{clearTimeout(stopper);stream.getTracks().forEach(x=>x.stop());
+    const type=recorder.mimeType.split(";")[0]||"audio/mp4";recorder=null;
+    $("rec").textContent="🎙️";$("rec").classList.remove("rec");
+    await sendFile(to,new Blob(parts,{type}),"رسالة صوتية."+(type.includes("webm")?"webm":"m4a"),"audio")};
+  recorder.start();$("rec").textContent="⏹";$("rec").classList.add("rec");
+};
+
+thread=async()=>{
+  const id=peer;if(!id)return;
+  const m=await run(db.from("dms").select().or(`and(sender.eq.${me.id},receiver.eq.${id}),and(sender.eq.${id},receiver.eq.${me.id})`).order("id",{ascending:false}).limit(100));
+  const urls={};
+  await Promise.all(m.filter(x=>x.file).map(async x=>{
+    const{data}=await db.storage.from("chat").createSignedUrl(x.file,3600,x.kind==="file"?{download:x.body}:undefined);
+    urls[x.id]=data?.signedUrl}));
+  if(id!==peer)return;
+  const view_=x=>{const u=urls[x.id];if(!x.file||!u)return esc(x.body);
+    if(x.kind==="image")return `<a href="${esc(u)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(u)}" alt=""></a>`;
+    if(x.kind==="audio")return `<audio controls preload="metadata" src="${esc(u)}"></audio>`;
+    return `<a href="${esc(u)}" target="_blank" rel="noopener">📄 ${esc(x.body)}</a>`};
+  $("chatLog").innerHTML=m.reverse().map(x=>`<p class="${x.sender===me.id?"mine":""}">${view_(x)}<small>${new Date(x.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</small></p>`).join("");
+  $("chatLog").scrollTop=1e9;
+  await db.rpc("mark_read",{other:id});await inbox();
+};
+})();
+</script>
 </body></html>
