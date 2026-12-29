@@ -2,290 +2,261 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob: https://*.supabase.co; media-src blob: https://*.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://*.supabase.co; media-src blob: https://*.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ثِقَة — TRUST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== FACEBOOK-LIKE LIGHT THEME + TRUST GOLD ===== */
 :root{
-  --bg:#f0f2f5;
+  --bg:#f5f4f0;
   --card:#ffffff;
-  --surface:#f7f8fa;
-  --text:#050505;
-  --muted:#65676b;
-  --line:#ced0d4;
-  --line-soft:#e4e6eb;
-  --trust:#d97706;       /* Trust Gold/Amber */
-  --trust-bright:#f5c518;
-  --trust-dark:#92400e;
-  --trust-navy:#0f172a;
-  --trust-grad:linear-gradient(135deg,#f5c518,#d97706);
-  --red:#e41e3f;
-  --green:#31a24c;
-  --shadow:0 1px 2px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.06);
-  --shadow-lg:0 12px 28px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.08);
-  --r:12px;
+  --surface:#eceae4;
+  --text:#111827;
+  --muted:#5b6472;
+  --line:#dedbd2;
+  --line-soft:#eae7e0;
+  --navy:#0f172a;
+  --trust:#0f766e;
+  --trust-light:#e6f4f1;
+  --trust-accent:#115e59;
+  --gold:#b45309;
+  --red:#dc2626;
+  --green:#15803d;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.05);
+  --shadow-lg:0 20px 45px rgba(15,23,42,.18);
+  --r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
-  margin:0;color:var(--text);line-height:1.55;font-size:15px;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,"Cairo",sans-serif;
-  background:var(--bg);
-  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+  margin:0;color:var(--text);line-height:1.6;font-size:15px;
+  font-family:"Cairo","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  background:radial-gradient(circle at top right,#e8efe9 0%,transparent 36%),var(--bg);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
-.wrap{max-width:680px;margin:auto;padding:0 0 24px}
+.wrap{max-width:740px;margin:0 auto;padding:12px 14px 32px}
 a{color:var(--trust);text-decoration:none}
 p{margin:0 0 8px}
 small{color:var(--muted)}
-h1,h2,h3,h4{margin:0 0 10px;line-height:1.3}
+h1,h2,h3,h4{margin:0 0 10px;line-height:1.28;letter-spacing:-.01em}
 [hidden]{display:none!important}
 .off{display:none!important}
 
-/* ===== TOP BAR (FB STYLE) ===== */
-header.fbTop{
+/* TOP BAR */
+header.topBar{
   position:sticky;top:0;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;padding:8px 12px;height:56px;
-  background:var(--card);border-bottom:1px solid var(--line-soft);
-  box-shadow:0 1px 2px rgba(0,0,0,.05);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 16px;min-height:64px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
 }
-.topIcons{display:flex;align-items:center;gap:6px}
+.topGroup{display:flex;align-items:center;gap:8px}
 .iconBtn{
-  width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);
-  display:grid;place-items:center;cursor:pointer;color:var(--text);
-  position:relative;transition:background .15s;
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--line-soft);
+  background:var(--card);display:grid;place-items:center;cursor:pointer;
+  color:var(--navy);position:relative;transition:.15s ease;
 }
-.iconBtn:active{transform:scale(.94)}
-.iconBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.brandWrap{display:flex;align-items:center;gap:6px;cursor:pointer}
-.brandLogo{
-  font-weight:900;font-size:1.35rem;letter-spacing:.02em;line-height:1;
-  background:linear-gradient(180deg,#b45309,#d97706 55%,#f5c518);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  font-family:"Cairo","Segoe UI",sans-serif;
+.iconBtn:hover{border-color:var(--trust);color:var(--trust)}
+.iconBtn:active{transform:scale(.96)}
+.iconBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brandWrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brandMark{
+  width:38px;height:38px;border-radius:12px;
+  background:var(--navy);color:#fff;display:grid;place-items:center;
+  font-weight:900;font-size:1.05rem;box-shadow:0 6px 16px rgba(15,23,42,.16);
 }
-.brandLogo::after{
-  content:"TRUST";display:block;font-size:.48rem;font-weight:700;
-  letter-spacing:.34em;color:var(--trust);margin-top:2px;padding-inline-start:.1em;
-  -webkit-text-fill-color:var(--trust);
+.brandText{display:flex;flex-direction:column;line-height:1.05}
+.brandText strong{font-weight:900;font-size:1.22rem;color:var(--navy)}
+.brandText span{font-size:.62rem;font-weight:800;letter-spacing:.26em;color:var(--trust)}
+.langSel{
+  height:36px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--navy);font:inherit;font-size:.8rem;font-weight:700;padding:0 8px;
 }
-.topSearch{
-  flex:1;max-width:240px;display:flex;align-items:center;gap:6px;
-  background:var(--surface);border-radius:999px;padding:7px 12px;
-}
-.topSearch input{border:0;background:none;outline:none;width:100%;font:inherit;color:var(--text)}
 .badgeDot{
-  position:absolute;top:2px;inset-inline-end:2px;min-width:18px;height:18px;
-  border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;
-  display:grid;place-items:center;padding:0 5px;border:2px solid var(--card);
+  position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;
+  border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:800;
+  display:grid;place-items:center;padding:0 5px;border:2px solid #fff;
 }
+.searchBar{
+  display:flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.searchBar input{border:0;background:none;outline:none;width:100%;font:inherit;color:var(--text)}
 
-/* ===== STORIES ROW (FB EXACT) ===== */
+/* STORIES */
 #storiesBar{
-  display:flex;gap:8px;overflow-x:auto;padding:10px 12px;
-  scrollbar-width:none;background:var(--card);
+  display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;
 }
 #storiesBar::-webkit-scrollbar{display:none}
 .storyCard{
-  position:relative;flex:none;width:112px;height:190px;border-radius:var(--r);
-  overflow:hidden;background:#222;box-shadow:var(--shadow);cursor:pointer;
-  border:0;padding:0;text-align:start;
+  position:relative;flex:none;width:116px;height:188px;border-radius:16px;
+  overflow:hidden;background:var(--navy);border:1px solid var(--line-soft);
+  padding:0;text-align:start;cursor:pointer;box-shadow:var(--shadow);
 }
 .storyCard img,.storyCard video{width:100%;height:100%;object-fit:cover;display:block}
-.storyCard .storyGrad{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78));
+.storyGrad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(15,23,42,.85))}
+.storyName{position:absolute;bottom:10px;inset-inline:10px;color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.storyAv{
+  position:absolute;top:10px;inset-inline-start:10px;width:34px;height:34px;
+  border-radius:50%;border:2px solid #fff;background:var(--trust);color:#fff;
+  display:grid;place-items:center;font-weight:800;overflow:hidden;
 }
-.storyCard .storyName{
-  position:absolute;bottom:8px;inset-inline:8px;color:#fff;font-size:.78rem;
-  font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  text-shadow:0 1px 3px #000;
-}
-.storyCard .storyAv{
-  position:absolute;top:8px;inset-inline-start:8px;width:34px;height:34px;
-  border-radius:50%;border:2px solid var(--trust-bright);object-fit:cover;
-  background:var(--card);display:grid;place-items:center;font-weight:800;color:var(--trust);
-}
-.storyCard .storyAv img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.storyCreate{background:var(--card);border:1px solid var(--line-soft)}
-.storyCreate .scTop{height:130px;background:linear-gradient(135deg,#fff7e6,#fde68a);display:grid;place-items:center;font-size:2rem}
+.storyAv img{width:100%;height:100%;object-fit:cover}
+.storyCreate{background:var(--card)}
+.storyCreate .scTop{height:128px;background:linear-gradient(135deg,#e6f4f1,#f5f4f0);display:grid;place-items:center;font-size:1.8rem;color:var(--trust)}
 .storyCreate .scPlus{
-  position:absolute;bottom:40px;inset-inline-start:50%;transform:translateX(50%);
-  width:36px;height:36px;border-radius:50%;background:var(--trust);
-  color:#fff;font-size:1.4rem;font-weight:900;display:grid;place-items:center;
-  border:3px solid var(--card);
+  position:absolute;bottom:42px;inset-inline-start:50%;transform:translateX(50%);
+  width:34px;height:34px;border-radius:50%;background:var(--trust);color:#fff;
+  font-size:1.3rem;font-weight:900;display:grid;place-items:center;border:3px solid #fff;
 }
-.storyCreate .scLabel{position:absolute;bottom:8px;inset-inline:0;text-align:center;font-size:.76rem;font-weight:700;color:var(--text)}
+.storyCreate .scLabel{position:absolute;bottom:10px;inset-inline:0;text-align:center;font-size:.78rem;font-weight:800;color:var(--navy)}
 
-/* ===== CARDS & FEED ===== */
+/* CARDS & SECTIONS */
 .card{
-  background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
-  margin:8px 12px;padding:14px;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:16px;margin-bottom:12px;
 }
+.heroCard{
+  background:linear-gradient(135deg,var(--navy) 0%,#1e293b 65%,var(--trust-accent) 100%);
+  color:#fff;border:0;padding:22px;
+}
+.heroCard small{color:rgba(255,255,255,.78);font-weight:700;display:block;margin-bottom:6px}
+.heroCard h1{font-size:1.45rem;margin-bottom:6px}
+.heroCard p{color:rgba(255,255,255,.86);margin:0;font-size:.94rem}
 .composer{
-  display:flex;align-items:center;gap:10px;padding:12px;background:var(--card);
-  border-radius:var(--r);margin:8px 12px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);
+  box-shadow:var(--shadow);margin-bottom:12px;
 }
 .composer input{
-  flex:1;border:1px solid var(--line-soft);border-radius:999px;padding:9px 14px;
+  flex:1;border:1px solid var(--line-soft);border-radius:999px;padding:10px 14px;
   background:var(--surface);font:inherit;outline:none;cursor:pointer;
 }
 .secTitle{
   display:flex;align-items:center;justify-content:space-between;
-  padding:12px 16px 6px;font-weight:800;font-size:1.02rem;
-}
-.secTitle button{
-  border:0;background:none;color:var(--trust);font-weight:700;font-size:.86rem;cursor:pointer;
+  margin:18px 2px 10px;font-weight:800;font-size:1.05rem;color:var(--navy);
 }
 
-/* ===== GRID & MARKET CARDS ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0 12px 12px}
+/* GRID & MARKET */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .svcCard{
-  background:var(--card);border-radius:var(--r);overflow:hidden;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
 }
-.svcCard .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd;display:block}
-.svcCard .body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.svcCard h3{font-size:.98rem;margin:0}
-.svcCard .desc{font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.price{font-weight:900;color:var(--trust-dark);font-size:1.1rem}
-.priceTag{background:#fff7e6;color:var(--trust-dark);padding:2px 8px;border-radius:8px;font-weight:800;font-size:.9rem;display:inline-block}
+.svcCard .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--surface);display:block}
+.svcCard .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.svcCard h3{font-size:1rem;margin:0}
+.svcCard .desc{font-size:.86rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.priceTag{
+  background:var(--trust-light);color:var(--trust-accent);
+  padding:3px 10px;border-radius:999px;font-weight:800;font-size:.88rem;display:inline-block;
+}
+.price{font-weight:900;color:var(--navy);font-size:1.35rem}
 
-/* ===== BUTTONS ===== */
+/* BUTTONS */
 button{font:inherit;cursor:pointer}
 .btn{
-  border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:.88rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  transition:filter .15s,transform .1s;
+  border:0;border-radius:12px;padding:10px 15px;font-weight:800;font-size:.88rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s ease;
 }
-.btn:active{transform:scale(.96)}
-.btn-primary{background:var(--trust-grad);color:#1a1205;box-shadow:0 2px 8px rgba(217,119,6,.3)}
-.btn-navy{background:var(--trust-navy);color:#fff}
-.btn-soft{background:var(--surface);color:var(--text);border:1px solid var(--line-soft)}
-.btn-danger{background:#fee2e2;color:#b91c1c}
-.btn-sm{padding:6px 11px;font-size:.8rem;border-radius:8px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--trust);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.22)}
+.btn-primary:hover{background:var(--trust-accent)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-soft{background:var(--surface);color:var(--navy);border:1px solid var(--line-soft)}
+.btn-danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.btn-sm{padding:7px 12px;font-size:.8rem;border-radius:10px}
 .btn-block{width:100%}
 
-/* ===== CATEGORIES PILLS/ICONS ===== */
-#catsRow{
-  display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none;
-}
+/* CATEGORIES */
+#catsRow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 #catsRow::-webkit-scrollbar{display:none}
 .catChip{
   flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;
-  background:var(--card);border:1px solid var(--line-soft);border-radius:999px;
-  font-weight:700;font-size:.84rem;color:var(--text);box-shadow:var(--shadow);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  font-weight:700;font-size:.84rem;color:var(--navy);
 }
-.catChip.on{background:#fff7e6;border-color:var(--trust);color:var(--trust-dark)}
+.catChip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
-/* ===== TRUST BADGE (INSTAGRAM/VERIFIED STYLE) ===== */
+/* BADGES & AVATAR */
 .tick{
   display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;
-  background:linear-gradient(180deg,#f5c518,#d97706);color:#1a1205;
-  font-size:11px;font-weight:900;vertical-align:middle;margin-inline-start:4px;
-  box-shadow:0 1px 3px rgba(217,119,6,.4);
+  background:var(--trust);color:#fff;font-size:11px;font-weight:900;
+  vertical-align:middle;margin-inline-start:4px;
 }
-.tick::after{content:""}
-.tickBadge{
-  display:inline-flex;align-items:center;gap:3px;background:#fff7e6;
-  color:var(--trust-dark);border:1px solid #fcd34d;border-radius:999px;
-  padding:1px 7px;font-size:.7rem;font-weight:800;vertical-align:middle;margin-inline-start:4px;
-}
-
-/* ===== AVATAR ===== */
 .av{
   position:relative;display:inline-grid;place-items:center;flex:none;
-  width:40px;height:40px;border-radius:50%;background:#fde68a;color:var(--trust-dark);
-  font-weight:900;overflow:visible;border:2px solid #fff;box-shadow:var(--shadow);
+  width:42px;height:42px;border-radius:50%;background:var(--trust-light);
+  color:var(--trust-accent);font-weight:900;border:2px solid #fff;box-shadow:var(--shadow);
 }
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.av.big{width:96px;height:96px;font-size:2rem}
-.av.sm{width:32px;height:32px;font-size:.85rem}
+.av.big{width:88px;height:88px;font-size:1.8rem}
+.av.sm{width:32px;height:32px;font-size:.84rem}
 .av i{
-  position:absolute;bottom:-2px;inset-inline-end:-2px;width:15px;height:15px;
+  position:absolute;bottom:-2px;inset-inline-end:-2px;width:16px;height:16px;
   border-radius:50%;background:var(--trust);color:#fff;font-style:normal;
   font-size:9px;font-weight:900;display:grid;place-items:center;border:2px solid #fff;
 }
 
-/* ===== BOTTOM NAV (FB STYLE) ===== */
+/* BOTTOM NAV */
 #nav{
   position:fixed;bottom:0;inset-inline:0;z-index:40;
   display:grid;grid-template-columns:repeat(7,1fr);align-items:center;
-  background:var(--card);border-top:1px solid var(--line-soft);
-  padding:4px 2px calc(4px + env(safe-area-inset-bottom));
-  box-shadow:0 -2px 10px rgba(0,0,0,.06);
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line-soft);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
 }
 #nav button{
   border:0;background:none;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:2px;padding:4px 0;color:var(--muted);
-  font-size:.6rem;font-weight:700;position:relative;
+  font-size:.62rem;font-weight:700;position:relative;
 }
-#nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#nav button.act{color:var(--trust-dark)}
-#nav .navPill{
-  display:grid;place-items:center;width:44px;height:30px;border-radius:15px;
-  transition:background .15s;
-}
-#nav button.act .navPill{background:#fff3d6}
+#nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#nav button.act{color:var(--trust)}
+#nav .navPill{display:grid;place-items:center;width:42px;height:28px;border-radius:12px}
+#nav button.act .navPill{background:var(--trust-light)}
 #nav .navBadge{
-  position:absolute;top:2px;inset-inline-end:12px;min-width:17px;height:17px;
-  background:var(--red);color:#fff;border-radius:9px;font-size:10px;
-  font-weight:800;display:grid;place-items:center;padding:0 4px;border:1.5px solid #fff;
+  position:absolute;top:1px;inset-inline-end:10px;min-width:17px;height:17px;
+  background:var(--red);color:#fff;border-radius:999px;font-size:10px;font-weight:800;
+  display:grid;place-items:center;padding:0 4px;border:1.5px solid #fff;
 }
 #nav .aiOrb{
   width:46px;height:46px;border-radius:50%;margin-top:-18px;
-  background:var(--trust-grad);color:#1a1205;font-weight:900;font-size:.95rem;
-  display:grid;place-items:center;border:3px solid var(--card);
-  box-shadow:0 4px 12px rgba(217,119,6,.45);
+  background:var(--navy);color:#fff;font-weight:900;font-size:.9rem;
+  display:grid;place-items:center;border:3px solid #fff;box-shadow:0 8px 18px rgba(15,23,42,.24);
 }
 
-/* ===== MESSENGER ===== */
+/* MESSENGER */
 #msgs{position:fixed;inset:0;z-index:50;background:var(--card);display:flex;flex-direction:column}
 #msgs.off{display:none!important}
-.msgTop{
-  display:flex;align-items:center;gap:10px;padding:10px 14px;
-  border-bottom:1px solid var(--line-soft);background:var(--card);
-}
+.msgTop{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
 .msgTop h3{margin:0;font-size:1.05rem}
-.mbox{display:grid;grid-template-columns:260px 1fr;flex:1;min-height:0}
-#convs{overflow:auto;border-inline-end:1px solid var(--line-soft);padding:6px}
+.mbox{display:grid;grid-template-columns:280px 1fr;flex:1;min-height:0}
+#convs{overflow:auto;border-inline-end:1px solid var(--line-soft);padding:8px}
 .convItem{
-  display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;
-  background:none;border-radius:10px;text-align:start;color:var(--text);
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;
+  background:none;border-radius:12px;text-align:start;color:var(--text);
 }
 .convItem:hover,.convItem.sel{background:var(--surface)}
 .convItem b{display:block;font-size:.9rem}
-.convItem small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.convItem small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
 .convItem em{color:var(--trust);font-style:normal;font-weight:800;font-size:.78rem}
-#pane{display:flex;flex-direction:column;min-height:0;background:#fff}
-#pHead{
-  display:flex;align-items:center;gap:8px;padding:8px 12px;
-  border-bottom:1px solid var(--line-soft);
-}
-#chatLog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:#fff}
-.bubble{
-  max-width:78%;padding:8px 12px;border-radius:18px;font-size:.92rem;
-  white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;
-}
-.bubble.them{background:#f0f2f5;color:var(--text);align-self:flex-start;border-bottom-start-radius:4px}
-.bubble.me{background:var(--trust-grad);color:#1a1205;align-self:flex-end;border-bottom-end-radius:4px;font-weight:500}
-.bubble small{display:block;font-size:.66rem;opacity:.7;margin-top:3px}
-.bubble img{max-width:220px;border-radius:10px;display:block}
-.bubble audio{width:220px;max-width:100%}
-#chForm{
-  display:flex;gap:6px;align-items:flex-end;padding:8px 10px;
-  border-top:1px solid var(--line-soft);background:var(--card);
-}
-#chForm textarea{
-  flex:1;min-width:0;height:42px;resize:none;border-radius:21px;
-  border:1px solid var(--line);padding:9px 14px;font:inherit;outline:none;background:var(--surface);
-}
-.roundBtn{
-  width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);
-  display:grid;place-items:center;flex:none;font-size:1.05rem;color:var(--text);
-}
-.roundBtn.send{background:var(--trust-grad);color:#1a1205}
+#pane{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+#pHead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line-soft)}
+#chatLog{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:78%;padding:10px 14px;border-radius:18px;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.them{background:var(--card);color:var(--text);align-self:flex-start;border:1px solid var(--line-soft);border-bottom-start-radius:4px}
+.bubble.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-end-radius:4px}
+.bubble small{display:block;font-size:.66rem;opacity:.7;margin-top:4px}
+.bubble img{max-width:230px;border-radius:12px;display:block}
+.bubble audio{width:230px;max-width:100%}
+#chForm{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line-soft);background:var(--card)}
+#chForm textarea{flex:1;min-width:0;height:42px;resize:none;border-radius:21px;border:1px solid var(--line);padding:9px 14px;font:inherit;outline:none;background:var(--surface)}
+.roundBtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);display:grid;place-items:center;flex:none;color:var(--navy)}
+.roundBtn.send{background:var(--trust);color:#fff}
 .roundBtn.rec{background:var(--red);color:#fff}
 #backBtn{display:none}
 @media(max-width:700px){
@@ -295,67 +266,59 @@ button{font:inherit;cursor:pointer}
   #backBtn{display:grid}
 }
 
-/* ===== DIALOGS / MODALS ===== */
-dialog{
-  width:min(560px,94vw);max-height:90vh;overflow:auto;
-  background:var(--card);color:var(--text);border:0;border-radius:16px;
-  padding:20px;box-shadow:var(--shadow-lg);
-}
-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
-label{display:block;font-weight:700;font-size:.86rem;margin-top:10px;color:var(--text)}
+/* DIALOGS & FORMS */
+dialog{width:min(560px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line-soft);border-radius:20px;padding:22px;box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(15,23,42,.58);backdrop-filter:blur(4px)}
+label{display:block;font-weight:700;font-size:.86rem;margin-top:10px;color:var(--navy)}
 label input,label select,label textarea{
-  display:block;width:100%;margin-top:4px;padding:9px 12px;
-  border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--surface);color:var(--text);
+  display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:11px;font:inherit;background:var(--surface);color:var(--text);
 }
 input:focus,select:focus,textarea:focus{outline:2px solid var(--trust);outline-offset:1px;background:#fff}
-textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface)}
+textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--surface)}
 
-/* ===== PROFILE DIALOG ===== */
-.phHead{text-align:center;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
-.phHead .face{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--trust);display:inline-grid;place-items:center;background:#fde68a;font-size:2.2rem;font-weight:900;color:var(--trust-dark)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-.chips span{background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:600}
-.worksGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.worksGrid>div{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#eee}
+/* PROFILE DIALOG */
+.phHead{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.phHead .face{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--trust);display:inline-grid;place-items:center;background:var(--trust-light);font-size:2rem;font-weight:900;color:var(--trust-accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chips span{background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700}
+.worksGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.worksGrid>div{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--surface)}
 .worksGrid img,.worksGrid video{width:100%;height:100%;object-fit:cover;display:block}
-.worksGrid .del{position:absolute;top:4px;inset-inline-end:4px;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:50%;width:26px;height:26px;font-size:.8rem}
+.worksGrid .del{position:absolute;top:6px;inset-inline-end:6px;background:rgba(15,23,42,.8);color:#fff;border:0;border-radius:50%;width:28px;height:28px}
 
-/* ===== TOAST ===== */
-#toast{
-  position:fixed;bottom:82px;inset-inline:16px;z-index:99;margin:auto;max-width:440px;
-  background:var(--trust-navy);color:#fff;padding:11px 16px;border-radius:12px;
-  font-weight:700;font-size:.9rem;box-shadow:var(--shadow-lg);text-align:center;
-}
-
-/* ===== AI ASSISTANT ===== */
-#aiLog{display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:46vh;overflow:auto;padding:10px;background:var(--surface);border-radius:12px;margin-bottom:8px}
-.aiMsg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap;line-height:1.5}
+/* TOAST & AI */
+#toast{position:fixed;bottom:86px;inset-inline:16px;z-index:99;margin:auto;max-width:440px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:14px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow-lg);text-align:center}
+#aiLog{display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:46vh;overflow:auto;padding:12px;background:var(--surface);border-radius:14px;margin-bottom:10px}
+.aiMsg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.9rem;white-space:pre-wrap;line-height:1.5}
 .aiMsg.them{background:var(--card);border:1px solid var(--line-soft);align-self:flex-start}
-.aiMsg.me{background:var(--trust-grad);color:#1a1205;align-self:flex-end;font-weight:600}
-#aiForm{display:flex;gap:6px}
-
-/* ===== EMPTY STATES ===== */
+.aiMsg.me{background:var(--navy);color:#fff;align-self:flex-end;font-weight:600}
+#aiForm{display:flex;gap:8px}
 .emptyBox{padding:26px 14px;text-align:center;color:var(--muted);font-size:.9rem}
-#jobs:empty::after,#alist:empty::after,#people:empty::after,#feed:empty::after,#slist:empty::after{
+#jobs:empty::after,#alist:empty::after,#people:empty::after,#feed:empty::after,#slist:empty::after,#olist:empty::after{
   content:attr(data-empty);display:block;padding:24px;text-align:center;color:var(--muted);
 }
-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ===== TOP BAR ===== -->
-<header class="fbTop">
-  <div class="topIcons">
+<header class="topBar">
+  <div class="topGroup">
     <button class="iconBtn" id="menuBtn" aria-label="menu">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
+    <div class="brandWrap" id="brandHome" title="ثِقَة">
+      <span class="brandMark">ث</span>
+      <span class="brandText"><strong>ثِقَة</strong><span>TRUST</span></span>
+    </div>
   </div>
-  <div class="brandWrap" id="brandHome" title="ثِقَة">
-    <span class="brandLogo">ثِقَة</span>
-  </div>
-  <div class="topIcons">
+  <div class="topGroup">
+    <select class="langSel" id="lang" aria-label="language">
+      <option value="0">العربية</option>
+      <option value="1">EN</option>
+      <option value="2">FR</option>
+    </select>
     <button class="iconBtn" id="searchToggle" aria-label="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     </button>
@@ -369,67 +332,59 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
   </div>
 </header>
 
-<div class="topSearch" id="searchBar" hidden style="margin:8px 12px 0;max-width:none">
-  <input id="q" type="search" placeholder="ابحث في الخدمات والمشاريع...">
-</div>
-
 <div class="wrap">
+  <div class="searchBar" id="searchBar" hidden>
+    <input id="q" type="search" placeholder="ابحث في الخدمات والمشاريع...">
+  </div>
 
-  <!-- ===== HOME / FEED VIEW ===== -->
+  <!-- HOME -->
   <div id="view-home">
-    <!-- Stories Row (Facebook Style) -->
     <div id="storiesBar"></div>
 
-    <!-- Composer -->
     <div class="composer" id="composerBox">
       <span class="av sm" id="composerAv">؟</span>
       <input id="composerInput" readonly placeholder="بماذا تفكر؟ / انشر خدمة أو مشروعاً...">
       <button class="btn btn-soft btn-sm" id="composerAiBtn" title="AI">✨</button>
     </div>
 
-    <!-- Notification / Status Notice -->
-    <p class="msg" id="notice" style="margin:4px 16px;color:#b45309;font-weight:700"></p>
+    <p id="notice" style="margin:0 4px 12px;color:var(--gold);font-weight:700"></p>
 
-    <!-- Create Post Form -->
-    <form id="fForm" class="card" hidden style="display:none">
+    <form id="fForm" class="card" hidden>
       <textarea id="pb" required maxlength="2000" placeholder="اكتب منشوراً..."></textarea>
-      <div class="row" style="display:flex;gap:8px;align-items:center;margin-top:8px">
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
         <input id="pm" type="file" accept="image/*,video/*" style="flex:1">
         <button class="btn btn-primary btn-sm" type="submit" data-t="publish"></button>
       </div>
     </form>
 
-    <!-- Hero Banner -->
-    <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d">
-      <h1 style="font-size:1.35rem;margin-bottom:4px" data-t="title"></h1>
-      <p style="color:#78350f;font-size:.9rem" data-t="lead"></p>
+    <div class="card heroCard">
+      <small>VERIFIED FREELANCE ATELIER</small>
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
     </div>
 
-    <!-- AI Quick Project -->
     <div class="card" id="aiQuickSec">
-      <div class="secTitle" style="padding:0 0 8px"><span data-t="aiT"></span></div>
+      <div class="secTitle" style="margin:0 0 8px"><span data-t="aiT"></span></div>
       <textarea id="aiQ" maxlength="1000" rows="2" placeholder="مثال: بدي لوجو لمقهى بهوية كاملة..."></textarea>
       <div style="margin-top:8px;display:flex;justify-content:flex-end">
         <button class="btn btn-primary btn-sm" id="aiBtn" data-t="aiB"></button>
       </div>
     </div>
 
-    <!-- Feed Posts -->
     <div class="secTitle"><span data-t="posts"></span></div>
     <div id="feed" data-empty=""></div>
 
-    <!-- Top Freelancers -->
     <div class="secTitle"><span data-t="people"></span></div>
     <div class="grid" id="people" data-empty=""></div>
   </div>
 
-  <!-- ===== SERVICES VIEW ===== -->
+  <!-- SERVICES -->
   <section id="view-svc" class="off">
     <div class="secTitle"><h2 data-t="svc" style="margin:0"></h2></div>
     <div id="catsRow"></div>
-    <div style="display:flex;gap:8px;padding:0 12px 8px;align-items:center">
-      <select id="fc" style="flex:1"></select>
-      <select id="fp" style="flex:1">
+    <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+      <select id="fc" style="flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--card)"></select>
+      <select id="fp" style="flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--card)">
         <option value="1e9" data-t="anyPrice"></option>
         <option value="50">≤ $50</option>
         <option value="200">≤ $200</option>
@@ -448,7 +403,7 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
         <select id="sdays"><option>1</option><option>3</option><option>7</option><option>14</option><option>30</option><option>60</option><option>90</option><option>180</option></select>
       </label>
       <label><span data-t="media"></span><input id="sm" type="file" accept="image/*,video/*" required></label>
-      <div style="margin-top:10px;display:flex;gap:8px">
+      <div style="margin-top:12px;display:flex;gap:8px">
         <button class="btn btn-primary" type="submit" data-t="publish"></button>
         <button class="btn btn-soft" type="button" id="cancelSvc">إلغاء</button>
       </div>
@@ -457,28 +412,27 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
     <div class="grid" id="slist" data-empty=""></div>
   </section>
 
-  <!-- ===== JOBS VIEW ===== -->
+  <!-- JOBS -->
   <section id="view-jobs" class="off">
     <div class="secTitle">
       <h2 data-t="jobs" style="margin:0"></h2>
       <button class="btn btn-primary btn-sm" id="addJobBtn" hidden>+</button>
     </div>
-
     <form id="jForm" class="card" hidden>
       <label><span data-t="jobTitle"></span><input id="jt" required maxlength="120"></label>
       <label><span data-t="details"></span><textarea id="jd" required maxlength="3000"></textarea></label>
       <label><span data-t="budget"></span><input id="jb" type="number" min="20" max="100000" required></label>
       <label><span data-t="cat"></span><select id="jc"></select></label>
-      <div style="margin-top:10px;display:flex;gap:8px">
+      <div style="margin-top:12px;display:flex;gap:8px">
         <button class="btn btn-primary" type="submit" data-t="publish"></button>
         <button class="btn btn-soft" type="button" id="cancelJob">إلغاء</button>
       </div>
     </form>
-    <div id="sug" style="display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px"></div>
+    <div id="sug" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div>
     <div class="grid" id="jobs" data-empty=""></div>
   </section>
 
-  <!-- ===== AUCTIONS VIEW ===== -->
+  <!-- AUCTIONS -->
   <section id="view-auc" class="off">
     <div class="secTitle">
       <h2 data-t="auctions" style="margin:0"></h2>
@@ -498,61 +452,47 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
     <div class="grid" id="alist" data-empty=""></div>
   </section>
 
-  <!-- ===== AI ASSISTANT VIEW ===== -->
+  <!-- AI -->
   <section id="view-ai" class="off">
     <div class="card">
       <h2 data-t="aiH" style="margin-bottom:4px"></h2>
       <small data-t="aiP"></small>
-      <div id="aiLog" style="margin-top:10px"></div>
+      <div id="aiLog" style="margin-top:12px"></div>
       <form id="aiForm">
         <button type="button" class="roundBtn" id="mic" title="صوت">🎤</button>
-        <input id="aiText" maxlength="1000" autocomplete="off" style="flex:1;border-radius:20px">
+        <input id="aiText" maxlength="1000" autocomplete="off" style="flex:1;border-radius:20px;padding:10px 14px;border:1px solid var(--line);background:var(--surface)">
         <button class="btn btn-primary" type="submit" data-t="send"></button>
       </form>
     </div>
   </section>
 
-  <!-- ===== MESSAGES VIEW (overlay handled by #msgs) ===== -->
-
-  <!-- ===== ME / PROFILE VIEW ===== -->
+  <!-- ME -->
   <section id="view-me" class="off">
-    <!-- Account Header -->
-    <div class="card" id="meHeaderCard"></div>
-
-    <!-- Profile Edit / Avatar -->
     <div class="card" id="avBox"></div>
-
-    <!-- Wallet -->
     <div id="wallet"></div>
-
-    <!-- My Page Button & Headline & Payout -->
     <div class="card" id="myBox"></div>
 
-    <!-- Interests & Bio -->
     <form id="pForm" class="card">
       <h3 data-t="profile"></h3>
       <label><span>نبذة / Bio</span><textarea id="bio" maxlength="600"></textarea></label>
       <label><span data-t="skills"></span><input id="skills" maxlength="200"></label>
       <div style="margin-top:10px">
-        <b data-t="interests"></b> <small id="intHint" style="color:var(--muted)"></small>
-        <div class="row" id="ints" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"></div>
+        <b data-t="interests"></b> <small id="intHint"></small>
+        <div id="ints" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"></div>
       </div>
       <div style="margin-top:12px">
         <button class="btn btn-primary" type="submit" data-t="save"></button>
       </div>
     </form>
 
-    <!-- Orders -->
     <div class="secTitle"><span data-t="orders"></span></div>
     <div class="grid" id="olist" data-empty=""></div>
 
-    <!-- Admin Queue -->
     <section id="admin" class="card" hidden>
       <h3 data-t="review"></h3>
       <div id="queue"></div>
     </section>
 
-    <!-- Verify -->
     <section id="verify" class="card" hidden>
       <h3 data-t="verify"></h3>
       <form id="vForm">
@@ -569,16 +509,16 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
       </form>
     </section>
 
-    <!-- Contact & Rules -->
     <div class="card">
       <h3 data-t="contact"></h3>
       <form id="cForm">
         <label><span data-t="name"></span><input id="cn" required maxlength="80"></label>
         <label><span data-t="yourMail"></span><input id="ce" type="email" required></label>
         <label><span data-t="message"></span><textarea id="cm" required maxlength="2000"></textarea></label>
-        <button class="btn btn-primary" type="submit" data-t="send" style="margin-top:10px"></button>
+        <button class="btn btn-primary" type="submit" data-t="send" style="margin-top:12px"></button>
       </form>
     </div>
+
     <div class="card">
       <h3 data-t="rules"></h3>
       <ul style="padding-inline-start:18px;margin:0;font-size:.88rem;color:var(--muted)">
@@ -586,10 +526,9 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
       </ul>
     </div>
   </section>
-
 </div>
 
-<!-- ===== MESSAGES OVERLAY ===== -->
+<!-- MESSAGES OVERLAY -->
 <section id="msgs" class="off">
   <div class="msgTop">
     <button class="iconBtn" id="closeMsgsBtn" aria-label="close">
@@ -616,10 +555,9 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
   </div>
 </section>
 
-<!-- ===== BOTTOM NAV ===== -->
 <nav id="nav"></nav>
 
-<!-- ===== DIALOGS ===== -->
+<!-- DIALOGS -->
 <dialog id="auth">
   <form id="authForm">
     <h2 id="authTitle" style="text-align:center"></h2>
@@ -639,12 +577,12 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
       <div id="uniBox">
         <label><span data-t="uni"></span><input id="uni" list="unis" required autocomplete="off"></label>
         <datalist id="unis"></datalist>
-        <small id="uniHint" style="color:var(--muted);font-size:.78rem"></small>
+        <small id="uniHint" style="display:block;margin-top:4px"></small>
         <label><span data-t="major"></span><input id="major" maxlength="80" placeholder="هندسة معلوماتية / Graphic Design"></label>
         <label><span data-t="gradYear"></span><input id="graduation_year" type="number" min="1950" max="2100" placeholder="2023"></label>
       </div>
     </div>
-    <p class="msg" id="authMsg" style="color:var(--red);font-weight:700"></p>
+    <p id="authMsg" style="color:var(--red);font-weight:700;margin-top:8px"></p>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
       <button class="btn btn-primary" type="submit" data-t="go" style="flex:1"></button>
       <button class="btn btn-soft" type="button" id="closeAuth" data-t="close"></button>
@@ -680,22 +618,18 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
   <div style="text-align:center;margin-top:14px"><button class="btn btn-soft" data-x="1" data-t="close"></button></div>
 </dialog>
 
-<dialog id="storyViewer" style="padding:0;background:#000;max-width:480px;width:100%">
-  <div id="storyBody" style="position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff"></div>
+<dialog id="storyViewer" style="padding:0;background:#0f172a;max-width:480px;width:100%">
+  <div id="storyBody" style="position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff"></div>
 </dialog>
 
 <div id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-/* =========================================================================
-   ثِقَة — TRUST  |  Full Single-File Application
-   ========================================================================= */
 const SB_URL = "https://ujwgbhxkzxsyprjzhbqg.supabase.co";
 const SB_KEY = "sb_publishable_HMyAa6gMrVlG-F2ghmThMA_SOK3NYUp";
 const db = (SB_URL && window.supabase) ? supabase.createClient(SB_URL, SB_KEY) : null;
 
-/* ===== TRANSLATIONS ===== */
 const T = {
   login:["دخول","Log in","Connexion"], signup:["إنشاء حساب","Sign up","Créer un compte"], logout:["خروج","Log out","Déconnexion"],
   title:["سوق العمل الحر بثقة","The freelance marketplace built on trust","La marketplace freelance basée sur la confiance"],
@@ -718,12 +652,11 @@ const T = {
   go:["متابعة","Continue","Continuer"], close:["إغلاق","Close","Fermer"], forgot:["نسيت كلمة السر؟","Forgot password?","Mot de passe oublié ?"],
   pending:["طلبك قيد المراجعة (24–48 ساعة).","Under manual review (24–48h).","Vérification manuelle (24–48 h)."],
   need:["أنشئ حساباً أو سجّل الدخول.","Sign up or log in.","Inscrivez-vous ou connectez-vous."],
-  all:["الكل","All","Tout"],
-  order:["اطلب","Order","Commander"], bid:["زايد","Bid","Enchérir"], days:["أيام","days","jours"],
+  all:["الكل","All","Tout"], order:["اطلب","Order","Commander"], bid:["زايد","Bid","Enchérir"], days:["أيام","days","jours"],
   none:["لا يوجد شيء بعد.","Nothing yet.","Rien pour le moment."], confirm:["تأكيد الطلب","Confirm","Confirmer"], done:["تم بنجاح.","Done.","Terminé."],
-  fee:["العمولة","Fee","Commission"],
-  verify:["وثّق حسابك","Verify your account","Vérifiez votre compte"], send:["إرسال","Send","Envoyer"], review:["طلبات التوثيق","Verification requests","Demandes de vérification"],
-  approve:["قبول","Approve","Accepter"], reject:["رفض","Reject","Refuser"], profile:["سيرتي الذاتية","My CV","Mon CV"], skills:["المهارات","Skills","Compétences"], save:["حفظ","Save","Enregistrer"],
+  fee:["العمولة","Fee","Commission"], verify:["وثّق حسابك","Verify your account","Vérifiez votre compte"], send:["إرسال","Send","Envoyer"],
+  review:["طلبات التوثيق","Verification requests","Demandes de vérification"], approve:["قبول","Approve","Accepter"], reject:["رفض","Reject","Refuser"],
+  profile:["سيرتي الذاتية","My CV","Mon CV"], skills:["المهارات","Skills","Compétences"], save:["حفظ","Save","Enregistrer"],
   jobs:["المشاريع","Projects","Projets"], jobTitle:["العنوان","Title","Titre"], details:["التفاصيل","Details","Détails"], budget:["الميزانية ($)","Budget ($)","Budget ($)"], publish:["نشر","Publish","Publier"],
   people:["المستقلون","Freelancers","Freelances"], posts:["المنشورات","Posts","Publications"], apply:["قدّم عرضاً","Send proposal","Proposer"], price:["السعر ($)","Price ($)","Prix ($)"], offers:["العروض","Proposals","Offres"],
   ok:["تم.","Done.","Fait."], err:["حدث خطأ: ","Error: ","Erreur : "], offline:["غير متصل.","Offline.","Hors ligne."], checkMail:["افتح بريدك لتأكيد الحساب.","Check your email to confirm.","Confirmez votre e-mail."],
@@ -732,146 +665,66 @@ const T = {
   fee20:["يظهر المزاد بعد رسم 20$ وموافقة الإدارة.","Live after $20 fee + approval.","Visible après 20 $ et validation."],
   top:["أعلى مزايدة","Highest bid","Meilleure offre"], ends:["ينتهي","Ends","Fin"], activate:["تفعيل (20$)","Activate ($20)","Activer (20 $)"],
   contact:["راسلنا","Contact us","Contactez-nous"], yourMail:["إيميلك","Your email","Votre e-mail"], message:["رسالتك","Your message","Votre message"], sent:["وصلت رسالتك.","Message sent.","Message envoyé."],
-  newPass:["كلمة السر الجديدة (8+)","New password (8+)","Nouveau mot de passe (8+)"],
-  eLink:["الرابط منتهي. اطلب جديداً.","Link expired.","Lien expiré."],
+  newPass:["كلمة السر الجديدة (8+)","New password (8+)","Nouveau mot de passe (8+)"], eLink:["الرابط منتهي. اطلب جديداً.","Link expired.","Lien expiré."],
   svc:["الخدمات","Services","Services"], cat:["التصنيف","Category","Catégorie"], anyPrice:["كل الأسعار","Any price","Tous les prix"], media:["صورة أو فيديو","Image/video","Image/vidéo"],
   interests:["اهتماماتي","My interests","Mes intérêts"], contactS:["راسل","Message","Contacter"],
-  h1:["مستقلون موثّقون لمشروعك","Verified freelancers for your project","Freelances vérifiés"],
-  h2:["انشر مشروعك واستقبل العروض","Post a project, get proposals","Publiez, recevez des offres"],
-  h3:["اعرض خدمتك وابدأ البيع","Offer your service and sell","Vendez vos services"],
   vHome:["الرئيسية","Home","Accueil"], vSvc:["الخدمات","Services","Services"], vJobs:["المشاريع","Projects","Projets"], vAuc:["المزادات","Auctions","Enchères"], vMsg:["الرسائل","Messages","Messages"], vMe:["حسابي","Me","Moi"], vAi:["المساعد","Assistant","Assistant"],
-  empty:["لا يوجد شيء بعد.","Nothing yet.","Rien pour le moment."],
-  upDocs:["حسابك غير موثّق. ارفع وثائقك.","Not verified yet. Upload documents.","Compte non vérifié. Envoyez vos documents."],
-  eLogin:["البريد أو كلمة المرور خاطئة.","Wrong email/password.","E-mail ou mot de passe incorrect."],
-  eConfirm:["أكّد بريدك أولاً.","Confirm your email first.","Confirmez d'abord votre e-mail."],
-  eExists:["البريد مسجّل. سجّل الدخول.","Email registered. Log in.","E-mail déjà inscrit."],
-  eRate:["محاولات كثيرة. انتظر.","Too many attempts.","Trop d'essais."],
-  eDup:["قدّمت عرضاً من قبل.","Already proposed.","Vous avez déjà proposé."],
-  eLow:["المبلغ أقل من المطلوب.","Bid too low.","Offre trop basse."],
-  eBig:["الملف أكبر من 50 ميغا.","File over 50 MB.","Fichier > 50 Mo."],
-  eNet:["تعذّر الاتصال.","Connection failed.","Connexion impossible."],
-  eReg:["تعذّر إنشاء الحساب.","Sign-up failed.","Échec d'inscription."],
-  back:["رجوع","Back","Retour"],
-  pick:["اضغط «راسل» لبدء محادثة.","Press Message to start.","Appuyez sur Contacter."],
-  noShare:["ممنوع تبادل أرقام الهواتف أو الإيميلات.","Sharing phone/email not allowed.","Partage de numéros/e-mails interdit."],
-  banned:["حسابك محظور.","Account blocked.","Compte bloqué."],
-  abuse:["الرسالة تحتوي كلاماً مسيئاً.","Offensive language.","Langage injurieux."],
-  mention:["التواصل داخل المنصة فقط.","Keep on-platform.","Restez sur la plateforme."],
-  same_role:["التواصل بين بائع ومشتري فقط.","Buyers↔Sellers only.","Acheteur↔Vendeur seulement."],
-  not_allowed:["حسابك غير موثّق.","Account not verified.","Compte non vérifié."],
-  aiT:["المساعد الذكي: احكيلي شو بدك","Smart assistant: describe what you need","Assistant : décrivez votre besoin"],
-  aiB:["جهّز مشروعي","Draft my project","Préparer mon projet"],
-  aiH:["اسألني عن أي شي","Ask me anything","Demandez-moi"],
-  aiP:["مساعد ذكاء اصطناعي، قد يخطئ.","AI assistant, may err.","Assistant IA, peut se tromper."],
-  noMic:["الصوت غير مدعوم.","Voice not supported.","Voix non supportée."],
-  prof:["الصفحة","Profile","Profil"], work:["طلبات مكتملة","Completed orders","Commandes terminées"],
-  payout:["وين بدك تقبض؟ (Whish/OMT/بنك)","Payout account","Compte de retrait"],
-  ref:["رقم عملية الدفع","Payment reference","Référence de paiement"],
-  story:["شاركنا تجربتك","Share your story","Partagez votre avis"],
-  real:["قصص نجاح","Customer stories","Avis clients"],
-  uniQ:["قصدك","Did you mean","Vouliez-vous dire"],
-  rep:["🚩 بلّغ عن احتيال","🚩 Report fraud","🚩 Signaler"],
-  myStory:["قصتي","My story","Ma story"],
-  createStory:["إنشاء قصة","Create story","Créer une story"],
-  think:["بماذا تفكر؟","What's on your mind?","Quoi de neuf ?"],
-  services:["الخدمات","Services","Services"],
-  orders:["طلباتي","My orders","Mes commandes"],
-  addWork:["أضف عمل","Add work","Ajouter"],
-  appeal:["استئناف","Appeal","Appel"],
-  sendAppeal:["إرسال الاستئناف","Send appeal","Envoyer l'appel"],
-  rejectReason:["سبب الرفض","Rejection reason","Motif du refus"],
-  withdraw:["سحب الرصيد","Withdraw","Retirer"],
-  available:["المتاح للسحب","Available","Disponible"],
-  held:["محجوز","Held","Bloqué"],
-  myWallet:["محفظتي","My wallet","Mon portefeuille"],
-  headline:["سطر تعريفي","Headline","Accroche"],
-  payoutInfo:["بيانات القبض","Payout info","Infos de versement"],
-  myPage:["صفحتي ومعرض أعمالي","My page & portfolio","Ma page & portfolio"],
-  profilePhoto:["صورة البروفايل","Profile photo","Photo de profil"],
-  pendingAv:["صورتك بانتظار الموافقة.","Photo pending approval.","Photo en attente."],
-  noWorks:["لسا ما في أعمال.","No works yet.","Aucun travail."]
+  empty:["لا يوجد شيء بعد.","Nothing yet.","Rien pour le moment."], upDocs:["حسابك غير موثّق. ارفع وثائقك.","Not verified yet.","Compte non vérifié."],
+  eLogin:["البريد أو كلمة المرور خاطئة.","Wrong email/password.","E-mail ou mot de passe incorrect."], eConfirm:["أكّد بريدك أولاً.","Confirm your email first.","Confirmez votre e-mail."],
+  eExists:["البريد مسجّل. سجّل الدخول.","Email registered.","E-mail déjà inscrit."], eRate:["محاولات كثيرة. انتظر.","Too many attempts.","Trop d'essais."],
+  eDup:["قدّمت عرضاً من قبل.","Already proposed.","Déjà proposé."], eLow:["المبلغ أقل من المطلوب.","Bid too low.","Offre trop basse."],
+  eBig:["الملف أكبر من 50 ميغا.","File over 50 MB.","Fichier > 50 Mo."], eNet:["تعذّر الاتصال.","Connection failed.","Connexion impossible."],
+  eReg:["تعذّر إنشاء الحساب.","Sign-up failed.","Échec d'inscription."], pick:["اضغط «راسل» لبدء محادثة.","Press Message to start.","Appuyez sur Contacter."],
+  noShare:["ممنوع تبادل أرقام الهواتف أو الإيميلات.","Sharing phone/email not allowed.","Partage interdit."], banned:["حسابك محظور.","Account blocked.","Compte bloqué."],
+  abuse:["الرسالة تحتوي كلاماً مسيئاً.","Offensive language.","Langage injurieux."], mention:["التواصل داخل المنصة فقط.","Keep on-platform.","Restez sur la plateforme."],
+  same_role:["التواصل بين بائع ومشتري فقط.","Buyers↔Sellers only.","Acheteur↔Vendeur."], not_allowed:["حسابك غير موثّق.","Account not verified.","Non vérifié."],
+  aiT:["المساعد الذكي: احكيلي شو بدك","Smart assistant: describe what you need","Assistant : décrivez votre besoin"], aiB:["جهّز مشروعي","Draft my project","Préparer mon projet"],
+  aiH:["اسألني عن أي شي","Ask me anything","Demandez-moi"], aiP:["مساعد ذكاء اصطناعي، قد يخطئ.","AI assistant, may err.","Assistant IA."], noMic:["الصوت غير مدعوم.","Voice not supported.","Voix non supportée."],
+  prof:["الصفحة","Profile","Profil"], work:["طلبات مكتملة","Completed orders","Commandes terminées"], ref:["رقم عملية الدفع","Payment reference","Référence"],
+  story:["شاركنا تجربتك","Share your story","Partagez votre avis"], rep:["🚩 بلّغ عن احتيال","🚩 Report fraud","🚩 Signaler"],
+  createStory:["إنشاء قصة","Create story","Créer une story"], think:["بماذا تفكر؟","What's on your mind?","Quoi de neuf ?"], orders:["طلباتي","My orders","Mes commandes"],
+  addWork:["أضف عمل","Add work","Ajouter"], appeal:["استئناف","Appeal","Appel"], sendAppeal:["إرسال الاستئناف","Send appeal","Envoyer"],
+  rejectReason:["سبب الرفض","Rejection reason","Motif"], withdraw:["سحب الرصيد","Withdraw","Retirer"], available:["المتاح للسحب","Available","Disponible"],
+  held:["محجوز","Held","Bloqué"], myWallet:["محفظتي","My wallet","Mon portefeuille"], headline:["سطر تعريفي","Headline","Accroche"],
+  payoutInfo:["بيانات القبض","Payout info","Infos de versement"], myPage:["صفحتي ومعرض أعمالي","My page & portfolio","Ma page"],
+  profilePhoto:["صورة البروفايل","Profile photo","Photo de profil"], pendingAv:["صورتك بانتظار الموافقة.","Photo pending approval.","En attente."], noWorks:["لسا ما في أعمال.","No works yet.","Aucun travail."]
 };
 
-/* ===== COUNTRIES & CATEGORIES ===== */
 const CODES = "LB961 SA966 AE971 EG20 JO962 IQ964 KW965 QA974 BH973 OM968 SY963 PS970 YE967 MA212 DZ213 TN216 LY218 SD249 MR222 SO252 FR33 DE49 GB44 IT39 ES34 PT351 NL31 BE32 CH41 SE46 NO47 PL48 RU7 UA380 ZA27 NG234 KE254 ET251 GH233 TZ255 US1 CA1 BR55 AR54 MX52 CL56 IR98 TR90 CN86 JP81 IN91 AU61 NZ64".split(" ").map(s=>[s.slice(0,2),s.slice(2)]);
-
 const CATS = {
-  eng:["🏗️","هندسة","Engineering","Ingénierie"],
-  design:["🎨","تصميم","Design","Design"],
-  code:["💻","برمجة","Development","Code"],
-  video:["🎬","فيديو","Video","Vidéo"],
-  photo:["📷","تصوير","Photography","Photo"],
-  write:["✍️","كتابة","Writing","Rédaction"],
-  market:["📣","تسويق","Marketing","Marketing"],
-  trans:["🌐","ترجمة","Translation","Traduction"]
+  eng:["🏗️","هندسة","Engineering","Ingénierie"], design:["🎨","تصميم","Design","Design"], code:["💻","برمجة","Development","Code"],
+  video:["🎬","فيديو","Video","Vidéo"], photo:["📷","تصوير","Photography","Photo"], write:["✍️","كتابة","Writing","Rédaction"],
+  market:["📣","تسويق","Marketing","Marketing"], trans:["🌐","ترجمة","Translation","Traduction"]
 };
-
-const UNI_AR = {
-  "Lebanese University":"الجامعة اللبنانية","American University of Beirut":"الجامعة الأميركية في بيروت","Lebanese American University":"الجامعة اللبنانية الأميركية","Beirut Arab University":"جامعة بيروت العربية","Saint Joseph University":"جامعة القديس يوسف","University of Balamand":"جامعة البلمند","Notre Dame University-Louaize":"جامعة سيدة اللويزة","Haigazian University":"جامعة هايكازيان","University of Tripoli":"جامعة طرابلس","Arab Open University":"الجامعة العربية المفتوحة",
-  "King Saud University":"جامعة الملك سعود","King Abdulaziz University":"جامعة الملك عبدالعزيز","King Fahd University of Petroleum and Minerals":"جامعة الملك فهد للبترول والمعادن","King Abdullah University of Science and Technology":"جامعة الملك عبدالله للعلوم والتقنية","Imam Muhammad ibn Saud Islamic University":"جامعة الإمام محمد بن سعود","Islamic University of Madinah":"الجامعة الإسلامية بالمدينة","Umm Al-Qura University":"جامعة أم القرى","King Khalid University":"جامعة الملك خالد","King Faisal University":"جامعة الملك فيصل","Princess Nourah bint Abdulrahman University":"جامعة الأميرة نورة","Taif University":"جامعة الطائف","Qassim University":"جامعة القصيم","Taibah University":"جامعة طيبة","Imam Abdulrahman Bin Faisal University":"جامعة الإمام عبدالرحمن","Prince Sultan University":"جامعة الأمير سلطان","Effat University":"جامعة عفت","Dar Al-Hekma University":"جامعة دار الحكمة","Saudi Electronic University":"الجامعة السعودية الإلكترونية",
-  "United Arab Emirates University":"جامعة الإمارات","Khalifa University":"جامعة خليفة","University of Sharjah":"جامعة الشارقة","American University of Sharjah":"الجامعة الأميركية في الشارقة","American University in Dubai":"الجامعة الأميركية في دبي","Zayed University":"جامعة زايد","Ajman University":"جامعة عجمان","Al Ain University":"جامعة العين","Abu Dhabi University":"جامعة أبوظبي","University of Dubai":"جامعة دبي","British University in Dubai":"الجامعة البريطانية في دبي","Higher Colleges of Technology":"كليات التقنية العليا",
-  "Cairo University":"جامعة القاهرة","Ain Shams University":"جامعة عين شمس","Alexandria University":"جامعة الإسكندرية","Al-Azhar University":"جامعة الأزهر","Mansoura University":"جامعة المنصورة","Assiut University":"جامعة أسيوط","Tanta University":"جامعة طنطا","Zagazig University":"جامعة الزقازيق","Helwan University":"جامعة حلوان","Benha University":"جامعة بنها","American University in Cairo":"الجامعة الأميركية في القاهرة","German University in Cairo":"الجامعة الألمانية في القاهرة","British University in Egypt":"الجامعة البريطانية في مصر","Nile University":"جامعة النيل",
-  "University of Jordan":"الجامعة الأردنية","Yarmouk University":"جامعة اليرموك","Jordan University of Science and Technology":"جامعة العلوم والتكنولوجيا الأردنية","Hashemite University":"الجامعة الهاشمية","Mu'tah University":"جامعة مؤتة","University of Petra":"جامعة البترا","German Jordanian University":"الجامعة الألمانية الأردنية",
-  "University of Baghdad":"جامعة بغداد","University of Technology":"الجامعة التكنولوجية","Al-Mustansiriya University":"الجامعة المستنصرية","University of Basrah":"جامعة البصرة","University of Mosul":"جامعة الموصل","University of Kufa":"جامعة الكوفة",
-  "Kuwait University":"جامعة الكويت","American University of Kuwait":"الجامعة الأميركية في الكويت","Gulf University for Science and Technology":"جامعة الخليج للعلوم والتكنولوجيا",
-  "Qatar University":"جامعة قطر","Hamad Bin Khalifa University":"جامعة حمد بن خليفة","Doha Institute for Graduate Studies":"معهد الدوحة للدراسات العليا",
-  "University of Bahrain":"جامعة البحرين","Arabian Gulf University":"جامعة الخليج العربي",
-  "Sultan Qaboos University":"جامعة السلطان قابوس","University of Nizwa":"جامعة نزوى","Dhofar University":"جامعة ظفار",
-  "Damascus University":"جامعة دمشق","University of Aleppo":"جامعة حلب","Tishreen University":"جامعة تشرين","Al-Baath University":"جامعة البعث",
-  "Birzeit University":"جامعة بيرزيت","An-Najah National University":"جامعة النجاح الوطنية","Islamic University of Gaza":"الجامعة الإسلامية بغزة","Al-Quds University":"جامعة القدس",
-  "Sana'a University":"جامعة صنعاء","University of Aden":"جامعة عدن",
-  "Mohammed V University":"جامعة محمد الخامس","Hassan II University":"جامعة الحسن الثاني","Cadi Ayyad University":"جامعة القاضي عياض","Al Akhawayn University":"جامعة الأخوين",
-  "University of Algiers":"جامعة الجزائر","University of Science and Technology Houari Boumediene":"جامعة هواري بومدين","University of Oran":"جامعة وهران","University of Constantine":"جامعة قسنطينة",
-  "University of Tunis":"جامعة تونس","University of Tunis El Manar":"جامعة تونس المنار","University of Carthage":"جامعة قرطاج","University of Sfax":"جامعة صفاقس",
-  "University of Benghazi":"جامعة بنغازي",
-  "University of Khartoum":"جامعة الخرطوم","Sudan University of Science and Technology":"جامعة السودان للعلوم والتكنولوجيا",
-  "University of Nouakchott":"جامعة نواكشوط",
-  "Somali National University":"الجامعة الوطنية الصومالية","Mogadishu University":"جامعة مقديشو"
-};
+const UNI_AR = {"Lebanese University":"الجامعة اللبنانية","American University of Beirut":"الجامعة الأميركية في بيروت","King Saud University":"جامعة الملك سعود","Cairo University":"جامعة القاهرة","University of Jordan":"جامعة الأردنية","Damascus University":"جامعة دمشق"};
 const FEATURED = {
-  LB:["Lebanese University","American University of Beirut","Lebanese American University","Beirut Arab University","Saint Joseph University","University of Balamand","Notre Dame University-Louaize"],
-  SA:["King Saud University","King Abdulaziz University","King Fahd University of Petroleum and Minerals","King Abdullah University of Science and Technology","Imam Muhammad ibn Saud Islamic University","Umm Al-Qura University"],
-  AE:["United Arab Emirates University","Khalifa University","University of Sharjah","American University of Sharjah","American University in Dubai","Zayed University"],
-  EG:["Cairo University","Ain Shams University","Alexandria University","Al-Azhar University","Mansoura University","American University in Cairo","German University in Cairo"],
-  JO:["University of Jordan","Yarmouk University","Jordan University of Science and Technology","Hashemite University"],
-  IQ:["University of Baghdad","University of Technology","Al-Mustansiriya University","University of Basrah"],
-  KW:["Kuwait University","American University of Kuwait","Gulf University for Science and Technology"],
-  QA:["Qatar University","Hamad Bin Khalifa University","Doha Institute for Graduate Studies"],
-  BH:["University of Bahrain","Arabian Gulf University"],
-  OM:["Sultan Qaboos University","University of Nizwa","Dhofar University"],
-  SY:["Damascus University","University of Aleppo","Tishreen University","Al-Baath University"],
-  PS:["Birzeit University","An-Najah National University","Islamic University of Gaza","Al-Quds University"],
-  YE:["Sana'a University","University of Aden"],
-  MA:["Mohammed V University","Hassan II University","Cadi Ayyad University","Al Akhawayn University"],
-  DZ:["University of Algiers","University of Science and Technology Houari Boumediene","University of Oran","University of Constantine"],
-  TN:["University of Tunis","University of Tunis El Manar","University of Carthage","University of Sfax"],
-  LY:["University of Benghazi"],
-  SD:["University of Khartoum","Sudan University of Science and Technology"],
-  MR:["University of Nouakchott"], SO:["Somali National University","Mogadishu University"]
+  LB:["Lebanese University","American University of Beirut","Lebanese American University","Beirut Arab University","Saint Joseph University"],
+  SA:["King Saud University","King Abdulaziz University","King Fahd University of Petroleum and Minerals"],
+  AE:["United Arab Emirates University","Khalifa University","University of Sharjah"],
+  EG:["Cairo University","Ain Shams University","American University in Cairo"],
+  JO:["University of Jordan","Jordan University of Science and Technology"],
+  SY:["Damascus University","University of Aleppo"]
 };
 
-/* ===== STATE & HELPERS ===== */
 const $ = id => document.getElementById(id);
 const all = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const HASH = location.hash;
 
-let L = 0, me = null, isAdmin = false, mode = "in";
-let view = "home", services = [], peer = null, asked = false;
-let uniData = null, allCategories = [];
-let dayStories = [], qrResult = null, recorder = null, channel = null;
+let L = 0, me = null, isAdmin = false, mode = "in", view = "home", services = [], peer = null;
+let uniData = null, allCategories = [], dayStories = [], qrResult = null, recorder = null, channel = null;
 let unreadCount = 0, hist = [], aiBusy = false;
 const baseTitle = "ثِقَة — TRUST";
-
 try { L = +localStorage.getItem("cr_lang") || 0; } catch {}
 
 const t = k => (T[k] ? T[k][L] : k);
 const ok = () => me?.status === "approved";
 const tick = p => p?.status === "approved" ? `<span class="tick" title="موثق">✓</span>` : "";
 const langCode = () => ["ar","en","fr"][L];
+const url = p => db ? db.storage.from("media").getPublicUrl(p).data.publicUrl : "";
 
 let toastTimer;
-function say(m) {
+function say(m){
   const b = $("toast");
   const d = document.querySelector("dialog[open]");
   (d || document.body).append(b);
@@ -881,13 +734,11 @@ function say(m) {
 }
 
 const ERRORS = [
-  [/invalid login/i,"eLogin"], [/not confirmed/i,"eConfirm"], [/already registered/i,"eExists"],
-  [/rate limit|too many|security purposes/i,"eRate"], [/proposals_job_id_seller/i,"eDup"],
-  [/bid too low/i,"eLow"], [/maximum allowed size|too large/i,"eBig"],
-  [/fetch|network|load failed/i,"eNet"], [/database error/i,"eReg"]
+  [/invalid login/i,"eLogin"],[/not confirmed/i,"eConfirm"],[/already registered/i,"eExists"],
+  [/rate limit|too many|security purposes/i,"eRate"],[/proposals_job_id_seller/i,"eDup"],
+  [/bid too low/i,"eLow"],[/maximum allowed size|too large/i,"eBig"],[/fetch|network|load failed/i,"eNet"],[/database error/i,"eReg"]
 ];
-
-async function run(q) {
+async function run(q){
   const { data, error } = await q;
   if (error) {
     const k = ERRORS.find(([r]) => r.test(error.message));
@@ -896,15 +747,13 @@ async function run(q) {
   }
   return data;
 }
-
-function ask(withMsg) {
+function ask(withMsg){
   $("qp").value = ""; $("qm").value = "";
   $("qmBox").hidden = !withMsg; $("qm").required = withMsg;
   const d = $("ask"); d.returnValue = ""; d.showModal();
   return new Promise(r => d.addEventListener("close", () => r(d.returnValue === "ok" && { price: $("qp").value, message: $("qm").value }), { once: true }));
 }
-
-function form(id, fn) {
+function form(id, fn){
   const f = $(id); if (!f) return;
   f.onsubmit = async e => {
     e.preventDefault();
@@ -913,15 +762,11 @@ function form(id, fn) {
     try { await fn(); } finally { if (b) b.disabled = false; }
   };
 }
-
-const url = p => db ? db.storage.from("media").getPublicUrl(p).data.publicUrl : "";
-function av(p, cls = "") {
+function av(p, cls = ""){
   if (!p) return `<span class="av ${cls}">؟</span>`;
   return `<span class="av ${cls}">${p.avatar ? `<img src="${esc(url(p.avatar))}" alt="">` : `<b>${esc((p.name || "?")[0])}</b>`}${p.status === "approved" ? "<i>✓</i>" : ""}</span>`;
 }
-
-/* ===== LANGUAGE ===== */
-function lang() {
+function lang(){
   document.documentElement.lang = langCode();
   document.documentElement.dir = L ? "ltr" : "rtl";
   all("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
@@ -932,9 +777,9 @@ function lang() {
   $("authTitle").textContent = t(mode === "up" ? "signup" : "login");
   $("composerInput").placeholder = t("think");
   $("q").placeholder = "🔍 " + t("svc");
+  $("lang").value = L;
 }
 
-/* ===== NAV ===== */
 const NAV_ITEMS = [
   ["home", '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', "vHome"],
   ["svc",  '<path d="M4 6h16v5H4zM4 13h7v7H4zM13 13h7v7h-7z"/>', "vSvc"],
@@ -944,247 +789,27 @@ const NAV_ITEMS = [
   ["msg",  '<path d="M21 11.5a8.5 8.5 0 01-8.5 8.5 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1121 11.5z"/>', "vMsg"],
   ["me",   '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>', "vMe"]
 ];
-
-function renderNav() {
-  $("nav").innerHTML = NAV_ITEMS.map(([k, ico, label]) => {
-    if (k === "ai") {
-      return `<button data-view="ai" class="${view==="ai"?"act":""}"><span class="aiOrb">AI</span>${t(label)}</button>`;
-    }
-    return `<button data-view="${k}" class="${view===k?"act":""}">
-      <span class="navPill"><svg viewBox="0 0 24 24">${ico}</svg></span>
-      ${t(label)}
-      ${k==="msg" && unreadCount ? `<span class="navBadge">${unreadCount}</span>` : ""}
-    </button>`;
-  }).join("");
+function renderNav(){
+  $("nav").innerHTML = NAV_ITEMS.map(([k, ico, label]) => k === "ai"
+    ? `<button data-view="ai" class="${view==="ai"?"act":""}"><span class="aiOrb">AI</span>${t(label)}</button>`
+    : `<button data-view="${k}" class="${view===k?"act":""}"><span class="navPill"><svg viewBox="0 0 24 24">${ico}</svg></span>${t(label)}${k==="msg"&&unreadCount?`<span class="navBadge">${unreadCount}</span>`:""}</button>`
+  ).join("");
 }
-
-function show(v) {
+function updateTitle(){
+  document.title = unreadCount > 0 ? `(${unreadCount}) ${baseTitle}` : baseTitle;
+  const b = $("topMsgBadge");
+  if (b) { b.hidden = unreadCount === 0; b.textContent = unreadCount; }
+}
+function show(v){
   view = v;
-  ["home","svc","jobs","auc","ai","me"].forEach(k => {
-    const el = $("view-" + k);
-    if (el) el.classList.toggle("off", k !== v);
-  });
+  ["home","svc","jobs","auc","ai","me"].forEach(k => $( "view-" + k )?.classList.toggle("off", k !== v));
   $("msgs").classList.toggle("off", v !== "msg");
   if (v === "msg") { unreadCount = 0; updateTitle(); inbox(); }
   renderNav();
   if (v !== "msg") scrollTo(0, 0);
 }
 
-function updateTitle() {
-  document.title = unreadCount > 0 ? `(${unreadCount}) ${baseTitle}` : baseTitle;
-  const b = $("topMsgBadge");
-  if (b) { b.hidden = unreadCount === 0; b.textContent = unreadCount; }
-}
-
-/* ===== STORIES (FB STYLE) ===== */
-async function renderStories() {
-  try {
-    dayStories = (await run(db.from("posts")
-      .select("*,profiles(name,role,avatar,status)")
-      .not("media", "is", null)
-      .gte("created_at", new Date(Date.now() - 864e5).toISOString())
-      .order("id", { ascending: false })
-      .limit(25))).filter(p => p.profiles?.role === "seller");
-  } catch { dayStories = []; }
-
-  const canStory = me?.role === "seller" && ok();
-  let html = "";
-  if (canStory) {
-    html += `<button class="storyCard storyCreate" id="createStoryBtn">
-      <div class="scTop">📸</div>
-      <span class="scPlus">+</span>
-      <span class="scLabel">${t("createStory")}</span>
-    </button>
-    <input id="storyFileInput" type="file" accept="image/*,video/*" hidden>`;
-  }
-  html += dayStories.map(p => {
-    const u = db.storage.from("media").getPublicUrl(p.media).data.publicUrl;
-    const isVid = /\.(mp4|webm|mov)$/i.test(p.media);
-    const avInner = p.profiles.avatar ? `<img src="${esc(url(p.profiles.avatar))}">` : esc((p.profiles.name||"?")[0]);
-    return `<button class="storyCard" data-story="${p.id}">
-      ${isVid ? `<video src="${esc(u)}" muted preload="metadata"></video>` : `<img src="${esc(u)}" loading="lazy">`}
-      <span class="storyGrad"></span>
-      <span class="storyAv">${avInner}</span>
-      <span class="storyName">${esc(p.profiles.name)}</span>
-    </button>`;
-  }).join("");
-  $("storiesBar").innerHTML = html;
-
-  const cb = $("createStoryBtn");
-  if (cb) {
-    cb.onclick = () => $("storyFileInput").click();
-    $("storyFileInput").onchange = async e => {
-      const f = e.target.files[0]; if (!f) return;
-      say(L===0?"عم تنرفع...":"Uploading...");
-      const path = await upload("media", f, "story");
-      await run(db.from("posts").insert({ body: "✨", media: path }));
-      say(L===0?"انشرت قصتك ✓":"Story posted ✓");
-      await load();
-    };
-  }
-}
-
-function openStory(id) {
-  const p = dayStories.find(x => String(x.id) === String(id));
-  if (!p) return;
-  const u = db.storage.from("media").getPublicUrl(p.media).data.publicUrl;
-  const isVid = /\.(mp4|webm|mov)$/i.test(p.media);
-  $("storyBody").innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px">
-      ${av(p.profiles,"sm")}
-      <b>${esc(p.profiles.name)}</b> ${tick(p.profiles)}
-      <button class="btn btn-soft btn-sm" style="margin-inline-start:auto" data-close-story="1">✕</button>
-    </div>
-    <div style="flex:1;display:grid;place-items:center;padding:8px 0">
-      ${isVid ? `<video controls autoplay src="${esc(u)}" style="max-height:65vh;border-radius:12px"></video>` : `<img src="${esc(u)}" style="max-height:65vh;border-radius:12px;object-fit:contain">`}
-    </div>
-    ${p.body && p.body !== "✨" ? `<p style="color:#fff">${esc(p.body)}</p>` : ""}
-  `;
-  $("storyViewer").showModal();
-}
-
-/* ===== UNIVERSITIES ===== */
-async function updateUnis() {
-  const isSeller = $("role").value === "seller";
-  const isUp = mode === "up";
-  $("up").hidden = !isUp;
-  $("uniBox").hidden = !isSeller;
-  $("name").disabled = $("phone").disabled = $("dob").disabled = !isUp;
-  $("dob").required = isUp;
-  $("uni").required = $("major").required = $("graduation_year").required = isUp && isSeller;
-  $("uni").disabled = $("major").disabled = $("graduation_year").disabled = !(isUp && isSeller);
-  if (!isUp || !isSeller) return;
-
-  if (!uniData) {
-    try {
-      uniData = await (await fetch("https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json")).json();
-    } catch { uniData = []; }
-  }
-  const country = $("country").value;
-  const seen = new Set(), items = [];
-  (FEATURED[country] || []).forEach(en => {
-    if (!seen.has(en)) { seen.add(en); items.push({ en, ar: UNI_AR[en], f: true }); }
-  });
-  (uniData || []).filter(u => u.alpha_two_code === country).forEach(u => {
-    if (!seen.has(u.name)) { seen.add(u.name); items.push({ en: u.name, ar: UNI_AR[u.name], f: false }); }
-  });
-  items.sort((a, b) => a.f !== b.f ? (a.f ? -1 : 1) : a.en.localeCompare(b.en));
-  $("unis").innerHTML = items.map(it => {
-    const val = it.ar ? `${it.ar} — ${it.en}` : it.en;
-    return `<option value="${esc(val)}"></option>`;
-  }).join("");
-  $("uniHint").textContent = items.length
-    ? (L === 0 ? `🎓 ${items.length} جامعة متاحة` : `🎓 ${items.length} universities`)
-    : (L === 0 ? "اكتب اسم جامعتك" : "Type your university");
-}
-
-function computeTier(u) {
-  const v = (u || "").toLowerCase();
-  const T1 = ["american university of beirut","king saud","king fahd","king abdullah","american university of sharjah","khalifa university","american university in cairo","cairo university","university of jordan","qatar university"];
-  if (T1.some(x => v.includes(x))) return 1;
-  const T2 = ["lebanese university","lebanese american","beirut arab","saint joseph","balamand","king abdulaziz","umm al-qura","al-azhar","ain shams","alexandria","yarmouk","sultan qaboos","damascus university","university of baghdad","university of kuwait"];
-  if (T2.some(x => v.includes(x))) return 2;
-  return v ? 3 : 4;
-}
-
-/* ===== AUTH ===== */
-function openAuth(m) {
-  mode = m;
-  $("authForm").reset();
-  $("forgot").hidden = m === "up";
-  $("pass").autocomplete = m === "up" ? "new-password" : "current-password";
-  try { $("email").value = localStorage.getItem("cr_mail") || ""; } catch {}
-  lang();
-  updateUnis();
-  $("auth").showModal();
-}
-
-form("authForm", async () => {
-  const email = $("email").value.trim(), password = $("pass").value;
-  const meta = mode === "up" ? {
-    name: $("name").value.trim(),
-    role: $("role").value,
-    country: $("country").value,
-    phone: $("phone").value.trim(),
-    dob: $("dob").value,
-    uni: $("role").value === "seller" ? $("uni").value.trim() : "",
-    major: $("role").value === "seller" ? $("major").value.trim() : "",
-    graduation_year: $("role").value === "seller" ? $("graduation_year").value : "",
-    uni_tier: $("role").value === "seller" ? computeTier($("uni").value) : ""
-  } : undefined;
-
-  const d = await run(mode === "up"
-    ? db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: meta } })
-    : db.auth.signInWithPassword({ email, password }));
-
-  if (mode === "up" && d.user?.identities?.length === 0) return say(t("eExists"));
-  try { localStorage.setItem("cr_mail", email); } catch {}
-  $("auth").close();
-  if (!d.session) return say(t("checkMail"));
-  await load();
-});
-
-$("forgot").onclick = async () => {
-  if (!db || !$("email").reportValidity()) return;
-  await run(db.auth.resetPasswordForEmail($("email").value, { redirectTo: location.origin + location.pathname }));
-  say(t("ok"));
-};
-form("npForm", async () => {
-  await run(db.auth.updateUser({ password: $("npv").value }));
-  $("np").close();
-  history.replaceState(null, "", location.pathname);
-  say(t("ok"));
-  await load();
-});
-$("closeNp").onclick = () => $("np").close();
-$("closeAuth").onclick = () => $("auth").close();
-$("role").onchange = $("country").onchange = updateUnis;
-
-/* ===== QR SCANNER ===== */
-(function () {
-  let ready;
-  function loadJsQR() {
-    if (window.jsQR) return Promise.resolve();
-    if (ready) return ready;
-    ready = new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
-      s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
-    });
-    return ready;
-  }
-  async function scan(file) {
-    try {
-      await loadJsQR();
-      const img = await createImageBitmap(file);
-      const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
-      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, w, h);
-      const data = ctx.getImageData(0, 0, w, h);
-      return window.jsQR(data.data, w, h)?.data || null;
-    } catch { return null; }
-  }
-  document.addEventListener("change", async e => {
-    if (e.target?.name !== "degree") return;
-    const f = e.target.files?.[0]; if (!f) return;
-    document.getElementById("qrNote")?.remove();
-    const qr = await scan(f);
-    if (!qr) {
-      qrResult = null;
-      e.target.insertAdjacentHTML("afterend", `<small id="qrNote" style="color:var(--red);display:block">${L===0?"لا يوجد QR واضح":"No clear QR"}</small>`);
-      return;
-    }
-    let domain = null;
-    try { domain = new URL(qr).hostname.replace(/^www\./, ""); } catch {}
-    qrResult = { content: qr, domain };
-    e.target.insertAdjacentHTML("afterend", `<small id="qrNote" style="color:var(--green);display:block">✓ QR${domain ? " — " + esc(domain) : ""}</small>`);
-  });
-})();
-
-/* ===== UPLOAD ===== */
-async function upload(bucket, file, name) {
+async function upload(bucket, file, name){
   if (file.size > 50 * 1024 * 1024) { say(t("eBig")); throw new Error("big"); }
   const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8);
   const path = `${me.id}/${name}-${Date.now()}.${ext}`;
@@ -1192,206 +817,157 @@ async function upload(bucket, file, name) {
   return path;
 }
 
-/* ===== CATEGORIES LOADER (DB + FALLBACK) ===== */
-async function loadCategories() {
+async function renderStories(){
   try {
-    const rows = await run(db.from("categories").select("*").eq("is_active", true).limit(300));
-    allCategories = rows || [];
-  } catch { allCategories = []; }
-
-  // Build unified options for selects & chips
-  const opts = Object.entries(CATS).map(([k, c]) => ({ key: k, icon: c[0], label: c[L + 1] }));
-  if (allCategories.length) {
-    allCategories.forEach(c => {
-      if (!opts.find(o => o.key === c.slug) && !CATS[c.slug]) {
-        const icon = c.parent_group === "design" ? "🎨" :
-                     c.parent_group === "digital" ? "💻" :
-                     c.parent_group === "audio" ? "🎙️" :
-                     c.parent_group === "video" ? "🎬" :
-                     c.parent_group === "business" ? "💼" :
-                     c.parent_group === "writing" ? "✍️" :
-                     c.parent_group === "engineering" ? "🏗️" : "✨";
-        opts.push({ key: c.slug, icon, label: L === 0 ? (c.name_ar || c.name_en) : (c.name_en || c.name_ar) });
-      }
-    });
+    dayStories = (await run(db.from("posts").select("*,profiles(name,role,avatar,status)").not("media","is",null).gte("created_at",new Date(Date.now()-864e5).toISOString()).order("id",{ascending:false}).limit(25))).filter(p => p.profiles?.role === "seller");
+  } catch { dayStories = []; }
+  let html = "";
+  if (me?.role === "seller" && ok()) {
+    html += `<button class="storyCard storyCreate" id="createStoryBtn"><div class="scTop">📸</div><span class="scPlus">+</span><span class="scLabel">${t("createStory")}</span></button><input id="storyFileInput" type="file" accept="image/*,video/*" hidden>`;
   }
+  html += dayStories.map(p => {
+    const u = url(p.media), isVid = /\.(mp4|webm|mov)$/i.test(p.media);
+    const avInner = p.profiles.avatar ? `<img src="${esc(url(p.profiles.avatar))}">` : esc((p.profiles.name||"?")[0]);
+    return `<button class="storyCard" data-story="${p.id}">${isVid?`<video src="${esc(u)}" muted preload="metadata"></video>`:`<img src="${esc(u)}" loading="lazy">`}<span class="storyGrad"></span><span class="storyAv">${avInner}</span><span class="storyName">${esc(p.profiles.name)}</span></button>`;
+  }).join("");
+  $("storiesBar").innerHTML = html;
+  const cb = $("createStoryBtn");
+  if (cb) {
+    cb.onclick = () => $("storyFileInput").click();
+    $("storyFileInput").onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const path = await upload("media", f, "story");
+      await run(db.from("posts").insert({ body: "✨", media: path }));
+      say(t("ok")); await load();
+    };
+  }
+}
 
+function openStory(id){
+  const p = dayStories.find(x => String(x.id) === String(id)); if (!p) return;
+  const u = url(p.media), isVid = /\.(mp4|webm|mov)$/i.test(p.media);
+  $("storyBody").innerHTML = `<div style="display:flex;align-items:center;gap:8px">${av(p.profiles,"sm")}<b>${esc(p.profiles.name)}</b>${tick(p.profiles)}<button class="btn btn-soft btn-sm" style="margin-inline-start:auto" data-close-story="1">✕</button></div><div style="flex:1;display:grid;place-items:center;padding:12px 0">${isVid?`<video controls autoplay src="${esc(u)}" style="max-height:65vh;border-radius:12px"></video>`:`<img src="${esc(u)}" style="max-height:65vh;border-radius:12px;object-fit:contain">`}</div>${p.body&&p.body!=="✨"?`<p style="color:#fff">${esc(p.body)}</p>`:""}`;
+  $("storyViewer").showModal();
+}
+
+async function updateUnis(){
+  const isSeller = $("role").value === "seller", isUp = mode === "up";
+  $("up").hidden = !isUp; $("uniBox").hidden = !isSeller;
+  $("name").disabled = $("phone").disabled = $("dob").disabled = !isUp;
+  $("dob").required = isUp;
+  $("uni").required = $("major").required = $("graduation_year").required = isUp && isSeller;
+  $("uni").disabled = $("major").disabled = $("graduation_year").disabled = !(isUp && isSeller);
+  if (!isUp || !isSeller) return;
+  if (!uniData) {
+    try { uniData = await (await fetch("https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json")).json(); } catch { uniData = []; }
+  }
+  const c = $("country").value, seen = new Set(), items = [];
+  (FEATURED[c] || []).forEach(en => { if (!seen.has(en)) { seen.add(en); items.push({ en, ar: UNI_AR[en], f: true }); } });
+  (uniData || []).filter(u => u.alpha_two_code === c).forEach(u => { if (!seen.has(u.name)) { seen.add(u.name); items.push({ en: u.name, ar: UNI_AR[u.name], f: false }); } });
+  $("unis").innerHTML = items.map(it => `<option value="${esc(it.ar ? `${it.ar} — ${it.en}` : it.en)}"></option>`).join("");
+  $("uniHint").textContent = items.length ? `🎓 ${items.length}` : "";
+}
+function computeTier(u){
+  const v = (u || "").toLowerCase();
+  if (["american university of beirut","king saud","american university of cairo","cairo university","university of jordan"].some(x => v.includes(x))) return 1;
+  return v ? 3 : 4;
+}
+
+function openAuth(m){
+  mode = m; $("authForm").reset(); $("forgot").hidden = m === "up";
+  try { $("email").value = localStorage.getItem("cr_mail") || ""; } catch {}
+  lang(); updateUnis(); $("auth").showModal();
+}
+$("role").onchange = $("country").onchange = updateUnis;
+$("closeAuth").onclick = () => $("auth").close();
+$("closeNp").onclick = () => $("np").close();
+$("forgot").onclick = async () => {
+  if (!db || !$("email").reportValidity()) return;
+  await run(db.auth.resetPasswordForEmail($("email").value, { redirectTo: location.origin + location.pathname }));
+  say(t("ok"));
+};
+form("npForm", async () => { await run(db.auth.updateUser({ password: $("npv").value })); $("np").close(); say(t("ok")); await load(); });
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("email").value.trim(), password = $("pass").value;
+  const meta = mode === "up" ? {
+    name: $("name").value.trim(), role: $("role").value, country: $("country").value,
+    phone: $("phone").value.trim(), dob: $("dob").value,
+    uni: $("role").value === "seller" ? $("uni").value.trim() : "",
+    major: $("role").value === "seller" ? $("major").value.trim() : "",
+    graduation_year: $("role").value === "seller" ? $("graduation_year").value : "",
+    uni_tier: $("role").value === "seller" ? computeTier($("uni").value) : ""
+  } : undefined;
+  const d = await run(mode === "up"
+    ? db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: meta } })
+    : db.auth.signInWithPassword({ email, password }));
+  if (mode === "up" && d.user?.identities?.length === 0) return say(t("eExists"));
+  try { localStorage.setItem("cr_mail", email); } catch {}
+  $("auth").close();
+  if (!d.session) return say(t("checkMail"));
+  await load();
+};
+
+async function loadCategories(){
+  try { allCategories = await run(db.from("categories").select("*").eq("is_active", true).limit(300)) || []; } catch { allCategories = []; }
+  const opts = Object.entries(CATS).map(([k, c]) => ({ key: k, icon: c[0], label: c[L + 1] }));
+  allCategories.forEach(c => { if (!opts.find(o => o.key === c.slug)) opts.push({ key: c.slug, icon: "✨", label: L === 0 ? (c.name_ar || c.name_en) : (c.name_en || c.name_ar) }); });
   const html = opts.map(o => `<option value="${o.key}">${o.icon} ${esc(o.label)}</option>`).join("");
-  ["sc", "jc"].forEach(id => { if ($(id)) $(id).innerHTML = html; });
+  ["sc","jc"].forEach(id => { if ($(id)) $(id).innerHTML = html; });
   const f = $("fc").value;
   $("fc").innerHTML = `<option value="">${t("all")}</option>` + html;
   $("fc").value = f;
-
-  $("catsRow").innerHTML =
-    `<button class="catChip ${!$("fc").value ? "on" : ""}" data-go="">✨ ${t("all")}</button>` +
-    opts.slice(0, 16).map(o => `<button class="catChip ${$("fc").value === o.key ? "on" : ""}" data-go="${o.key}">${o.icon} ${esc(o.label)}</button>`).join("");
+  $("catsRow").innerHTML = `<button class="catChip ${!$("fc").value?"on":""}" data-go="">✨ ${t("all")}</button>` + opts.slice(0,14).map(o => `<button class="catChip ${$("fc").value===o.key?"on":""}" data-go="${o.key}">${o.icon} ${esc(o.label)}</button>`).join("");
 }
-
-/* ===== DRAW SERVICES ===== */
-function drawServices() {
-  const q = $("q").value.trim().toLowerCase();
-  const mine = me?.interests || [];
-  const hit = x => mine.includes(x.category) ? 1 : 0;
-
-  const list = services.filter(x =>
-    (!$("fc").value || x.category === $("fc").value) &&
-    +x.price <= +$("fp").value &&
-    (x.title + " " + x.details + " " + (x.profiles?.name || "")).toLowerCase().includes(q)
-  ).sort((a, b) => hit(b) - hit(a) || (b.profiles?.rating || 0) - (a.profiles?.rating || 0));
-
+function drawServices(){
+  const q = $("q").value.trim().toLowerCase(), mine = me?.interests || [];
+  const list = services.filter(x => (!$("fc").value || x.category === $("fc").value) && +x.price <= +$("fp").value && (x.title + " " + x.details + " " + (x.profiles?.name || "")).toLowerCase().includes(q))
+    .sort((a,b) => (mine.includes(b.category)?1:0) - (mine.includes(a.category)?1:0));
   $("slist").dataset.empty = t("empty");
   $("slist").innerHTML = list.map(x => {
-    const u = db.storage.from("media").getPublicUrl(x.media).data.publicUrl;
-    const p = x.profiles || {};
-    const catMeta = CATS[x.category];
-    const catLabel = catMeta ? catMeta[L + 1] : (allCategories.find(c => c.slug === x.category)?.[L === 0 ? "name_ar" : "name_en"] || x.category);
-    return `<div class="svcCard">
-      ${/\.(mp4|webm|mov)$/i.test(x.media)
-        ? `<video class="thumb" controls preload="metadata" src="${esc(u)}"></video>`
-        : `<img class="thumb" loading="lazy" src="${esc(u)}" alt="">`}
-      <div class="body">
-        <small style="color:var(--trust-dark);font-weight:700">${esc(catLabel || "")}</small>
-        <h3>${esc(x.title)}</h3>
-        <p class="desc">${esc(x.details)}</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
-          <span class="priceTag">$${+x.price}</span>
-          <small>⏱ ${+x.days} ${t("days")}</small>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.82rem">
-          ${av(p, "sm")}
-          <b>${esc(p.name || "")}</b>${tick(p)}
-          ${p.rating_n ? `<span style="color:var(--trust-dark);margin-inline-start:auto">★ ${(+p.rating).toFixed(1)}</span>` : ""}
-        </div>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          ${me && me.role === "buyer" && ok() ? `<button class="btn btn-primary btn-sm" style="flex:1" data-buy="${x.id}">${t("order")}</button>` : ""}
-          ${me && me.id !== x.seller ? `<button class="btn btn-soft btn-sm" style="flex:1" data-chat="${x.seller}">💬 ${t("contactS")}</button>` : ""}
-        </div>
-      </div>
-    </div>`;
-  }).join("") || "";
-}
-
-/* ===== MARKET LOAD ===== */
-async function loadMarket() {
-  await loadCategories();
-  const canPost = ok() && me?.role === "seller";
-  $("addSvcBtn").hidden = !canPost;
-  $("sForm").hidden = true;
-
-  services = await run(db.from("services").select("*,profiles(name,rating,rating_n,avatar,status)").order("created_at", { ascending: false }).limit(120));
-
-  if (me) {
-    try {
-      const ids = await run(db.rpc("feed_services_for_me", { lim: 20 }));
-      if (ids?.length) {
-        const map = new Map(services.map(x => [String(x.id), x]));
-        const ordered = ids.map(i => map.get(String(i.id))).filter(Boolean);
-        const rest = services.filter(x => !ordered.find(o => o.id === x.id));
-        if (ordered.length) services = ordered.concat(rest);
-      }
-    } catch {}
-  }
-  drawServices();
-}
-
-/* ===== JOBS ===== */
-async function renderJobs() {
-  const jobs = await run(db.from("jobs")
-    .select("*,proposals(id,seller,price,message,profiles(name,avatar,status))")
-    .order("created_at", { ascending: false })
-    .limit(50));
-  $("jobs").dataset.empty = t("empty");
-  $("jobs").innerHTML = jobs.map(j => {
-    const isOwner = j.owner === me?.id;
-    return `<div class="svcCard"><div class="body">
-      <h3>${esc(j.title)}</h3>
-      <p class="desc">${esc(j.details)}</p>
-      <span class="priceTag">$${+j.budget}</span>
-      ${isOwner ? `<h4 style="margin:8px 0 4px;font-size:.85rem">${t("offers")}</h4>` +
-        (j.proposals || []).map(o => `<div style="padding:6px 0;border-top:1px solid var(--line-soft)">
-          <div style="display:flex;align-items:center;gap:6px">${av(o.profiles,"sm")}<b>${esc(o.profiles?.name||"")}</b>${tick(o.profiles)} <span class="priceTag" style="margin-inline-start:auto">$${+o.price}</span></div>
-          <p style="font-size:.84rem;margin:4px 0">${esc(o.message||"")}</p>
-          <div style="display:flex;gap:6px">
-            <button class="btn btn-soft btn-sm" data-chat="${o.seller}">💬</button>
-            <button class="btn btn-primary btn-sm" data-accept="${o.id}">${t("confirm")}</button>
-          </div>
-        </div>`).join("")
-      : ok() && me?.role === "seller" ? `<div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-apply="${j.id}">${t("apply")}</button></div>` : ""}
-    </div></div>`;
+    const u = url(x.media), p = x.profiles || {};
+    return `<div class="svcCard">${/\.(mp4|webm|mov)$/i.test(x.media)?`<video class="thumb" controls preload="metadata" src="${esc(u)}"></video>`:`<img class="thumb" loading="lazy" src="${esc(u)}" alt="">`}<div class="body"><h3>${esc(x.title)}</h3><p class="desc">${esc(x.details)}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="priceTag">$${+x.price}</span><small>⏱ ${+x.days} ${t("days")}</small></div><div style="display:flex;align-items:center;gap:6px;margin-top:4px">${av(p,"sm")}<b>${esc(p.name||"")}</b>${tick(p)}</div><div style="display:flex;gap:6px;margin-top:8px">${me&&me.role==="buyer"&&ok()?`<button class="btn btn-primary btn-sm" style="flex:1" data-buy="${x.id}">${t("order")}</button>`:""}${me&&me.id!==x.seller?`<button class="btn btn-soft btn-sm" style="flex:1" data-chat="${x.seller}">💬 ${t("contactS")}</button>`:""}</div></div></div>`;
   }).join("");
 }
-
-/* ===== AUCTIONS ===== */
-async function renderAuctions() {
-  const canPost = ok() && me?.role === "seller";
-  $("addAucBtn").hidden = !canPost;
+async function loadMarket(){
+  await loadCategories();
+  $("addSvcBtn").hidden = !(ok() && me?.role === "seller");
+  $("sForm").hidden = true;
+  services = await run(db.from("services").select("*,profiles(name,rating,rating_n,avatar,status)").order("created_at",{ascending:false}).limit(120));
+  drawServices();
+}
+async function renderJobs(){
+  const jobs = await run(db.from("jobs").select("*,proposals(id,seller,price,message,profiles(name,avatar,status))").order("created_at",{ascending:false}).limit(50));
+  $("jobs").dataset.empty = t("empty");
+  $("jobs").innerHTML = jobs.map(j => `<div class="svcCard"><div class="body"><h3>${esc(j.title)}</h3><p class="desc">${esc(j.details)}</p><span class="priceTag">$${+j.budget}</span>${j.owner===me?.id?(j.proposals||[]).map(o=>`<div style="border-top:1px solid var(--line-soft);padding-top:6px;margin-top:6px"><b>${esc(o.profiles?.name||"")}</b> · $${+o.price}<p style="font-size:.82rem">${esc(o.message||"")}</p><button class="btn btn-soft btn-sm" data-chat="${o.seller}">💬</button> <button class="btn btn-primary btn-sm" data-accept="${o.id}">${t("confirm")}</button></div>`).join(""):(ok()&&me?.role==="seller"?`<button class="btn btn-primary btn-sm" style="margin-top:8px" data-apply="${j.id}">${t("apply")}</button>`:"")}</div></div>`).join("");
+}
+async function renderAuctions(){
+  $("addAucBtn").hidden = !(ok() && me?.role === "seller");
   $("aForm").hidden = true;
-  const list = await run(db.from("auctions").select().order("ends_at", { ascending: false }).limit(50));
+  const list = await run(db.from("auctions").select().order("ends_at",{ascending:false}).limit(50));
   $("alist").dataset.empty = t("empty");
   $("alist").innerHTML = list.map(a => {
     const live = a.active && new Date(a.ends_at) > new Date();
-    return `<div class="svcCard"><div class="body">
-      <h3>${esc(a.title)}</h3>
-      <p class="desc">${esc(a.details)}</p>
-      <span class="priceTag">$${+(a.top ?? a.start_price)}</span>
-      <p style="font-size:.82rem;color:var(--muted)">${a.top ? t("top") : t("start")} · ${t("ends")}: ${new Date(a.ends_at).toLocaleDateString()}</p>
-      <div style="display:flex;gap:6px;margin-top:4px">
-        ${live && ok() && me?.role === "buyer" ? `<button class="btn btn-primary btn-sm" data-bid="${a.id}">${t("bid")}</button>` : ""}
-        ${isAdmin && !a.active ? `<button class="btn btn-navy btn-sm" data-activate="${a.id}">${t("activate")}</button>` : ""}
-      </div>
-    </div></div>`;
+    return `<div class="svcCard"><div class="body"><h3>${esc(a.title)}</h3><p class="desc">${esc(a.details)}</p><span class="priceTag">$${+(a.top??a.start_price)}</span><small>${t("ends")}: ${new Date(a.ends_at).toLocaleDateString()}</small><div style="display:flex;gap:6px;margin-top:8px">${live&&ok()&&me?.role==="buyer"?`<button class="btn btn-primary btn-sm" data-bid="${a.id}">${t("bid")}</button>`:""}${isAdmin&&!a.active?`<button class="btn btn-navy btn-sm" data-activate="${a.id}">${t("activate")}</button>`:""}</div></div></div>`;
   }).join("");
 }
-
-/* ===== FEED ===== */
-async function renderFeed() {
+async function renderFeed(){
   try {
-    const posts = await run(db.from("posts").select("*,profiles(name,avatar,status)").order("created_at", { ascending: false }).limit(25));
+    const posts = await run(db.from("posts").select("*,profiles(name,avatar,status)").order("created_at",{ascending:false}).limit(25));
     $("feed").dataset.empty = t("empty");
-    $("feed").innerHTML = posts.map(p => {
-      let m = "";
-      if (p.media) {
-        const u = db.storage.from("media").getPublicUrl(p.media).data.publicUrl;
-        m = /\.(mp4|webm|mov)$/i.test(p.media)
-          ? `<video controls preload="none" src="${esc(u)}" style="width:100%;border-radius:10px;margin-top:8px"></video>`
-          : `<img class="m" loading="lazy" src="${esc(u)}" style="width:100%;border-radius:10px;margin-top:8px">`;
-      }
-      return `<div class="card">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-          ${av(p.profiles,"sm")}
-          <div><b>${esc(p.profiles?.name||"")}</b>${tick(p.profiles)}<br><small style="font-size:.72rem">${new Date(p.created_at).toLocaleString()}</small></div>
-        </div>
-        <p style="margin:0">${esc(p.body)}</p>${m}
-      </div>`;
-    }).join("");
+    $("feed").innerHTML = posts.map(p => `<div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">${av(p.profiles,"sm")}<div><b>${esc(p.profiles?.name||"")}</b>${tick(p.profiles)}<br><small>${new Date(p.created_at).toLocaleString()}</small></div></div><p style="margin:0">${esc(p.body)}</p>${p.media?(/\.(mp4|webm|mov)$/i.test(p.media)?`<video controls preload="none" src="${esc(url(p.media))}" style="width:100%;border-radius:12px;margin-top:8px"></video>`:`<img loading="lazy" src="${esc(url(p.media))}" style="width:100%;border-radius:12px;margin-top:8px">`):""}</div>`).join("");
   } catch {}
 }
-
-/* ===== PEOPLE ===== */
-async function renderPeople() {
-  const people = await run(db.from("profiles").select().eq("role", "seller").eq("status", "approved").order("rating", { ascending: false }).limit(50));
+async function renderPeople(){
+  const people = await run(db.from("profiles").select().eq("role","seller").eq("status","approved").order("rating",{ascending:false}).limit(50));
   $("people").dataset.empty = t("empty");
-  $("people").innerHTML = people.map(p => `<div class="svcCard"><div class="body">
-    <div style="display:flex;align-items:center;gap:8px">
-      ${av(p)}
-      <div><b>${esc(p.name)}</b>${tick(p)}<br><small>${esc(p.uni || "")}</small></div>
-    </div>
-    <p class="desc" style="margin-top:6px">${esc(p.bio || "")}</p>
-    <small style="color:var(--trust-dark)">${p.rating_n ? "★ " + (+p.rating).toFixed(1) + " (" + p.rating_n + ")" : ""}</small>
-    <div style="display:flex;gap:6px;margin-top:8px">
-      <button class="btn btn-soft btn-sm" style="flex:1" data-prof="${p.id}">${t("prof")}</button>
-      ${me && me.id !== p.id ? `<button class="btn btn-primary btn-sm" style="flex:1" data-chat="${p.id}">💬 ${t("contactS")}</button>` : ""}
-    </div>
-  </div></div>`).join("");
+  $("people").innerHTML = people.map(p => `<div class="svcCard"><div class="body"><div style="display:flex;align-items:center;gap:8px">${av(p)}<div><b>${esc(p.name)}</b>${tick(p)}<br><small>${esc(p.uni||"")}</small></div></div><p class="desc">${esc(p.bio||"")}</p><div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-soft btn-sm" style="flex:1" data-prof="${p.id}">${t("prof")}</button>${me&&me.id!==p.id?`<button class="btn btn-primary btn-sm" style="flex:1" data-chat="${p.id}">💬 ${t("contactS")}</button>`:""}</div></div></div>`).join("");
 }
-
-/* ===== ORDERS ===== */
-const STATUS_MAP = { pending_payment:["بانتظار الدفع","Awaiting payment","En attente"], active:["قيد التنفيذ","In progress","En cours"], delivered:["تم التسليم","Delivered","Livré"], completed:["مكتمل","Completed","Terminé"], disputed:["نزاع","Disputed","Litige"], refunded:["مسترجع","Refunded","Remboursé"], cancelled:["ملغى","Cancelled","Annulé"] };
-const ACT_MAP = { paid:["تأكيد الدفع","Confirm payment","Confirmer"], cancel:["إلغاء","Cancel","Annuler"], deliver:["تسليم","Deliver","Livrer"], complete:["استلمت","Accept","Accepter"], dispute:["نزاع","Dispute","Litige"], release:["حكم للبائع","Release","Payer"], refund:["إرجاع","Refund","Rembourser"], payout:["تم التحويل","Mark paid","Versement"] };
-
-async function renderOrders() {
+const STATUS_MAP = {pending_payment:["بانتظار الدفع","Awaiting payment","En attente"],active:["قيد التنفيذ","In progress","En cours"],delivered:["تم التسليم","Delivered","Livré"],completed:["مكتمل","Completed","Terminé"],disputed:["نزاع","Disputed","Litige"]};
+const ACT_MAP = {paid:["تأكيد الدفع","Confirm","Confirmer"],cancel:["إلغاء","Cancel","Annuler"],deliver:["تسليم","Deliver","Livrer"],complete:["استلمت","Accept","Accepter"],dispute:["نزاع","Dispute","Litige"],release:["حكم للبائع","Release","Payer"],refund:["إرجاع","Refund","Rembourser"],payout:["تم التحويل","Paid","Payé"]};
+async function renderOrders(){
   if (!me) { $("olist").innerHTML = ""; return; }
-  const list = await run(db.from("orders").select().order("id", { ascending: false }).limit(80));
+  const list = await run(db.from("orders").select().order("id",{ascending:false}).limit(80));
   $("olist").dataset.empty = t("none");
   $("olist").innerHTML = list.map(o => {
     const b = o.buyer === me.id, s = o.seller === me.id, acts = [];
@@ -1400,294 +976,98 @@ async function renderOrders() {
     if (o.status === "delivered" && b) acts.push("complete");
     if (["active","delivered"].includes(o.status) && (b || s)) acts.push("dispute");
     if (o.status === "disputed" && isAdmin) acts.push("release","refund");
-    if (o.status === "completed" && isAdmin && !o.paid_out && Date.now() - new Date(o.completed_at) > 432e6) acts.push("payout");
-    return `<div class="svcCard"><div class="body">
-      <h3>#${o.id} ${esc(o.title)}</h3>
-      <span class="priceTag">$${+o.price}</span>
-      <p style="font-size:.82rem;color:var(--muted)">${(STATUS_MAP[o.status]||[])[L]||o.status} · ${t("fee")}: $${+o.fee}</p>
-      ${o.note ? `<p style="font-size:.84rem">${esc(o.note)}</p>` : ""}
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        ${acts.map(k => `<button class="btn btn-primary btn-sm" data-act="${o.id}:${k}">${ACT_MAP[k][L]}</button>`).join("")}
-        ${b && o.status === "completed" && !o.rated ? [1,2,3,4,5].map(n => `<button class="btn btn-soft btn-sm" data-rate="${o.id}:${n}">${n}★</button>`).join("") : ""}
-        ${b || s ? `<button class="btn btn-soft btn-sm" data-chat="${b?o.seller:o.buyer}">💬</button>` : ""}
-      </div>
-    </div></div>`;
+    return `<div class="svcCard"><div class="body"><h3>#${o.id} ${esc(o.title)}</h3><span class="priceTag">$${+o.price}</span><small>${(STATUS_MAP[o.status]||[])[L]||o.status} · ${t("fee")}: $${+o.fee}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${acts.map(k=>`<button class="btn btn-primary btn-sm" data-act="${o.id}:${k}">${ACT_MAP[k][L]}</button>`).join("")}${b&&o.status==="completed"&&!o.rated?[1,2,3,4,5].map(n=>`<button class="btn btn-soft btn-sm" data-rate="${o.id}:${n}">${n}★</button>`).join(""):""}</div></div></div>`;
   }).join("");
-
-  try {
-    const info = await run(db.rpc("pay_info"));
-    for (const o of list) {
-      const c = all("#olist .svcCard").find(el => el.querySelector("h3")?.textContent.startsWith(`#${o.id} `));
-      if (!c) continue;
-      if (o.buyer === me.id && o.status === "pending_payment") {
-        c.querySelector(".body").insertAdjacentHTML("beforeend",
-          `${info ? `<p style="font-size:.82rem;background:#fffbeb;padding:6px 8px;border-radius:8px">${esc(info)}</p>` : ""}<button class="btn btn-navy btn-sm" data-ref="${o.id}" style="margin-top:4px">${t("ref")}</button>`);
-      }
-      if (o.buyer === me.id && o.status === "completed") {
-        c.querySelector(".body").insertAdjacentHTML("beforeend", `<button class="btn btn-soft btn-sm" data-tell="${o.id}" style="margin-top:4px">${t("story")}</button>`);
-      }
-      if (isAdmin && o.status === "completed") {
-        const { data } = await db.from("private_info").select("payout").eq("id", o.seller).maybeSingle();
-        if (data?.payout) c.querySelector(".body").insertAdjacentHTML("beforeend", `<small style="display:block;margin-top:4px">🏦 ${esc(data.payout)}</small>`);
-      }
-    }
-  } catch {}
 }
-
-/* ===== WALLET ===== */
-const W_ST = { pending:"قيد التحويل", paid:"تم التحويل", rejected:"مرفوض" };
-async function renderWallet() {
+async function renderWallet(){
   const el = $("wallet"); if (!el) return;
   if (me?.role !== "seller" || !ok()) { el.innerHTML = ""; return; }
   try {
     const w = await run(db.rpc("my_wallet"));
-    el.innerHTML = `<div class="card">
-      <h3>💰 ${t("myWallet")}</h3>
-      <p>${t("available")}<br><span class="price">$${(+w.available).toFixed(2)}</span></p>
-      <small>${t("held")}: $${(+w.held).toFixed(2)}</small>
-      ${+w.available > 0 ? `
-        <label>${L===0?"طريقة الاستلام":"Method"}
-          <select id="wm"><option>Whish</option><option>OMT</option><option>${L===0?"تحويل بنكي":"Bank Transfer"}</option><option>Western Union</option></select>
-        </label>
-        <label>${L===0?"رقم الحساب والاسم الكامل":"Account + full name"}<input id="wa" maxlength="200"></label>
-        <button class="btn btn-primary btn-block" id="wgo" style="margin-top:8px">${t("withdraw")}</button>` : ""}
-      ${(w.history || []).map(h => `<p style="font-size:.82rem;margin-top:6px">#${h.id} · $${(+h.amount).toFixed(2)} · ${esc(h.method)} · ${W_ST[h.status] || h.status}</p>`).join("")}
-    </div>`;
-    const go = $("wgo");
-    if (go) go.onclick = async () => {
-      const acc = $("wa").value.trim();
-      if (acc.length < 4) return say(L === 0 ? "اكتب بيانات الاستلام." : "Enter account.");
-      go.disabled = true;
-      try {
-        await run(db.rpc("request_payout", { m: $("wm").value, acc }));
-        say(L === 0 ? "انبعت طلب السحب ✓" : "Payout requested ✓");
-        await renderWallet();
-      } finally { go.disabled = false; }
-    };
+    el.innerHTML = `<div class="card"><h3>💰 ${t("myWallet")}</h3><p>${t("available")}: <span class="price">$${(+w.available).toFixed(2)}</span></p><small>${t("held")}: $${(+w.held).toFixed(2)}</small></div>`;
   } catch { el.innerHTML = ""; }
 }
-
-/* ===== PROFILE VIEW DIALOG ===== */
-async function openProfile(id) {
-  const [p, s, w, f, n] = await Promise.all([
-    db.from("profiles").select("name,role,status,uni,major,graduation_year,bio,skills,headline,avatar,interests,rating,rating_n").eq("id", id).single(),
-    db.from("services").select().eq("seller", id).order("id", { ascending: false }),
-    db.from("works").select().eq("seller", id).order("id", { ascending: false }),
-    db.from("posts").select().eq("author", id).order("id", { ascending: false }).limit(10),
-    db.rpc("done_count", { sid: id })
-  ].map(q => run(q).catch(() => null)));
-
-  if (!p) return say(t("eNet"));
-  const own = me?.id === id, buy = me?.role === "buyer" && ok();
-  const cats = (p.interests || []).filter(k => CATS[k]).map(k => `<span>${CATS[k][0]} ${CATS[k][L+1]}</span>`).join("");
-  const mediaEl = m => {
-    const u = db.storage.from("media").getPublicUrl(m).data.publicUrl;
-    return /\.(mp4|webm|mov)$/i.test(m) ? `<video controls src="${esc(u)}"></video>` : `<img src="${esc(u)}" alt="">`;
-  };
-
-  $("pdB").innerHTML = `
-    <div class="phHead">
-      ${p.avatar ? `<img class="face" src="${esc(url(p.avatar))}" alt="">` : `<span class="face">${esc(p.name[0])}</span>`}
-      <h2 style="margin:8px 0 2px">${esc(p.name)}${tick(p)}</h2>
-      ${p.headline ? `<p style="margin:0;color:var(--muted)">${esc(p.headline)}</p>` : ""}
-      <p style="margin:4px 0 0;font-size:.86rem">
-        ${p.uni ? esc(p.uni) : ""}${p.major ? " · " + esc(p.major) : ""}${p.graduation_year ? " (" + p.graduation_year + ")" : ""}
-      </p>
-      <p style="margin:4px 0 0;font-weight:800;color:var(--trust-dark)">
-        ★ ${(+p.rating || 0).toFixed(1)} (${+p.rating_n || 0}) · ${t("work")}: ${+n || 0}
-      </p>
-      <div class="chips">${cats}</div>
-      ${!own && me && me.role !== p.role ? `<div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
-        <button class="btn btn-primary btn-sm" data-chat="${id}">💬 ${t("contactS")}</button>
-        <button class="btn btn-soft btn-sm" data-report="${id}">${t("rep")}</button>
-      </div>` : ""}
-    </div>
-
-    ${p.bio ? `<h3 style="margin-top:14px">${L===0?"نبذة":"Bio"}</h3><p style="white-space:pre-wrap">${esc(p.bio)}</p>` : ""}
-    ${p.skills ? `<h3>${t("skills")}</h3><p>${esc(p.skills)}</p>` : ""}
-
-    ${s?.length ? `<h3>${t("svc")}</h3>${s.map(x => `<div class="card" style="margin:6px 0"><b>${esc(x.title)}</b> <span class="priceTag">$${+x.price}</span><p style="font-size:.84rem;color:var(--muted);margin:4px 0">${esc(x.details)}</p>${buy ? `<button class="btn btn-primary btn-sm" data-buy="${x.id}">${t("order")}</button>` : ""}</div>`).join("")}` : ""}
-
-    <h3>${L===0?"معرض الأعمال":"Portfolio"}</h3>
-    ${(w || []).length ? `<div class="worksGrid">${w.map(x => `<div>${mediaEl(x.media)}${own ? `<button class="del" data-delwork="${x.id}">🗑️</button>` : ""}</div>`).join("")}</div>` : `<p style="color:var(--muted)">${t("noWorks")}</p>`}
-
-    ${own && ok() ? `<div class="card" style="margin:10px 0;background:var(--surface)">
-      <label>${L===0?"عنوان العمل":"Work title"}<input id="wt" maxlength="100"></label>
-      <label>${L===0?"صورة أو فيديو":"Image/video"}<input id="wf" type="file" accept="image/*,video/*"></label>
-      <button class="btn btn-primary btn-sm" id="wadd" style="margin-top:8px">➕ ${t("addWork")}</button>
-    </div>` : ""}
-
-    ${f?.length ? `<h3>${t("posts")}</h3>${f.map(x => `<div class="card" style="margin:6px 0"><p style="margin:0">${esc(x.body)}</p>${x.media ? `<div style="margin-top:6px">${mediaEl(x.media)}</div>` : ""}</div>`).join("")}` : ""}
-  `;
-
-  if (!$("pd").open) $("pd").showModal();
-
-  const wadd = $("wadd");
-  if (wadd) wadd.onclick = async () => {
-    const file = $("wf").files[0], title = $("wt").value.trim();
-    if (!file || !title) return say(L === 0 ? "اكتب عنواناً واختر ملفاً." : "Title + file required.");
-    wadd.disabled = true;
-    await run(db.from("works").insert({ title, media: await upload("media", file, "work") }));
-    await openProfile(id);
-  };
-}
-
-/* ===== MINE / PROFILE FORM ===== */
-function renderMyBox() {
+function renderMyBox(){
   if (!me) { $("myBox").innerHTML = ""; return; }
-  db.from("private_info").select("payout").eq("id", me.id).maybeSingle().then(r => {
-    const pay = r.data?.payout || "";
-    $("myBox").innerHTML = `<h3>${t("myPage")}</h3>
-      <button class="btn btn-primary btn-block" data-prof="${me.id}">👤 ${t("myPage")}</button>
-      <label>${t("headline")}<input id="hl" maxlength="80" value="${esc(me.headline || "")}"></label>
-      ${me.role === "seller" ? `<label>🏦 ${t("payoutInfo")}<input id="po" maxlength="200" value="${esc(pay)}"></label>` : ""}
-      <button class="btn btn-soft" id="mySave" style="margin-top:10px">${t("save")}</button>`;
-    $("mySave").onclick = async () => {
-      await run(db.from("profiles").update({ headline: $("hl").value.trim() }).eq("id", me.id));
-      me.headline = $("hl").value.trim();
-      if ($("po")) await run(db.rpc("set_payout", { v: $("po").value.trim() }));
-      say(t("ok"));
-    };
-  });
+  $("myBox").innerHTML = `<h3>${t("myPage")}</h3><button class="btn btn-primary btn-block" data-prof="${me.id}">👤 ${t("myPage")}</button><label>${t("headline")}<input id="hl" maxlength="80" value="${esc(me.headline||"")}"></label><button class="btn btn-soft" id="mySave" style="margin-top:10px">${t("save")}</button>`;
+  $("mySave").onclick = async () => { await run(db.from("profiles").update({ headline: $("hl").value.trim() }).eq("id", me.id)); me.headline = $("hl").value.trim(); say(t("ok")); };
 }
-
-function renderAvatarBox() {
-  const box = $("avBox");
-  if (!me) { box.innerHTML = ""; return; }
-  const key = me.id + me.avatar + me.avatar_pending;
-  if (box.dataset.key === key) return;
-  box.dataset.key = key;
-  box.innerHTML = `<div style="display:flex;align-items:center;gap:12px">
-    ${av(me, "big")}
-    <div style="flex:1">
-      <b>${esc(me.name)}</b>
-      <label style="margin-top:4px">📷 ${t("profilePhoto")}<input id="avFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      ${me.avatar_pending ? `<small style="color:var(--trust);font-weight:700;display:block;margin-top:4px">${t("pendingAv")}</small>` : ""}
-    </div>
-  </div>`;
+function renderAvatarBox(){
+  const box = $("avBox"); if (!me) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div style="display:flex;align-items:center;gap:12px">${av(me,"big")}<div style="flex:1"><b>${esc(me.name)}</b><label style="margin-top:4px">📷 ${t("profilePhoto")}<input id="avFile" type="file" accept="image/jpeg,image/png,image/webp"></label>${me.avatar_pending?`<small style="color:var(--gold);font-weight:700">${t("pendingAv")}</small>`:""}</div></div>`;
   $("avFile").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    if (!/\.(jpe?g|png|webp)$/i.test(f.name)) return say(L === 0 ? "JPG أو PNG فقط." : "JPG/PNG only.");
     const path = await upload("media", f, "avatar");
     await run(db.from("profiles").update({ avatar_pending: path }).eq("id", me.id));
-    me.avatar_pending = path;
-    renderAvatarBox();
-    say(t("pendingAv"));
+    me.avatar_pending = path; renderAvatarBox(); say(t("pendingAv"));
   };
 }
-
-/* ===== APPEAL ===== */
-async function renderAppeal() {
-  if (!me || me.status !== "rejected") return;
-  if ($("appealBox")) return;
-  try {
-    const note = await db.from("private_info").select("reject_reason,appeal_note").eq("id", me.id).maybeSingle();
-    const r = note.data?.reject_reason || "", a = note.data?.appeal_note || "";
-    $("verify").insertAdjacentHTML("afterbegin", `<div class="card" id="appealBox" style="border:1px solid var(--trust);background:#fffbeb">
-      <h3>${t("rejectReason")}</h3>
-      <p>${esc(r) || "—"}</p>
-      <label>${t("appeal")}<textarea id="appealTxt" maxlength="600">${esc(a)}</textarea></label>
-      <button class="btn btn-primary" id="appealBtn" style="margin-top:8px">${t("sendAppeal")}</button>
-    </div>`);
-    $("appealBtn").onclick = async () => {
-      const txt = $("appealTxt").value.trim();
-      if (txt.length < 10) return say(L === 0 ? "اكتب شرحاً أوضح (10+)." : "Describe (10+).");
-      await run(db.from("private_info").update({ appeal_note: txt.slice(0, 600) }).eq("id", me.id));
-      await run(db.rpc("resubmit"));
-      say(t("ok"));
-      await load();
-    };
-  } catch {}
+async function openProfile(id){
+  const [p,s,w] = await Promise.all([
+    db.from("profiles").select("name,role,status,uni,major,graduation_year,bio,skills,headline,avatar,interests,rating,rating_n").eq("id",id).single(),
+    db.from("services").select().eq("seller",id).order("id",{ascending:false}),
+    db.from("works").select().eq("seller",id).order("id",{ascending:false})
+  ].map(q => run(q).catch(() => null)));
+  if (!p) return say(t("eNet"));
+  $("pdB").innerHTML = `<div class="phHead">${p.avatar?`<img class="face" src="${esc(url(p.avatar))}">`:`<span class="face">${esc(p.name[0])}</span>`}<h2 style="margin:8px 0 2px">${esc(p.name)}${tick(p)}</h2><p style="color:var(--muted)">${esc(p.headline||"")}</p><p style="font-weight:800;color:var(--trust)">★ ${(+p.rating||0).toFixed(1)} (${+p.rating_n||0})</p>${me&&me.id!==id?`<button class="btn btn-primary btn-sm" data-chat="${id}">💬 ${t("contactS")}</button>`:""}</div>${p.bio?`<h3 style="margin-top:12px">Bio</h3><p>${esc(p.bio)}</p>`:""}${(s?.data||[]).length?`<h3>${t("svc")}</h3>`+(s.data||[]).map(x=>`<div class="card"><b>${esc(x.title)}</b> <span class="priceTag">$${+x.price}</span></div>`).join(""):""}${(w?.data||[]).length?`<h3>Portfolio</h3><div class="worksGrid">`+(w.data||[]).map(x=>`<div><img src="${esc(url(x.media))}" alt=""></div>`).join("")+`</div>`:""}`;
+  if (!$("pd").open) $("pd").showModal();
 }
 
-/* ===== CHAT / MESSAGES ===== */
-async function inbox() {
+async function inbox(){
   if (!me) { $("convs").innerHTML = `<p class="emptyBox">${t("need")}</p>`; return; }
-  try {
-    const m = await run(db.from("dms")
-      .select("*,s:profiles!dms_sender_fkey(name,avatar,status),r:profiles!dms_receiver_fkey(name,avatar,status)")
-      .order("id", { ascending: false }).limit(400));
-    const map = new Map();
-    for (const x of m) {
-      const out = x.sender === me.id, id = out ? x.receiver : x.sender;
-      const prof = out ? x.r : x.s;
-      if (!map.has(id)) map.set(id, { name: prof?.name || "—", avatar: prof?.avatar, status: prof?.status, last: x.body || (x.file ? "📎" : ""), n: 0 });
-      if (!out && !x.read_at) map.get(id).n++;
-    }
-    unreadCount = [...map.values()].reduce((a, c) => a + c.n, 0);
-    updateTitle(); renderNav();
-    $("convs").innerHTML = [...map].map(([id, c]) => `<button class="convItem ${id===peer?"sel":""}" data-chat="${id}">
-      ${av(c)}
-      <div style="flex:1;min-width:0"><b>${esc(c.name)}${tick(c)}</b><small>${esc(c.last)}</small></div>
-      ${c.n ? `<em>${c.n}</em>` : ""}
-    </button>`).join("") || `<p class="emptyBox">${t("pick")}</p>`;
-  } catch {}
+  const m = await run(db.from("dms").select("*,s:profiles!dms_sender_fkey(name,avatar,status),r:profiles!dms_receiver_fkey(name,avatar,status)").order("id",{ascending:false}).limit(400));
+  const map = new Map();
+  for (const x of m) {
+    const out = x.sender === me.id, id = out ? x.receiver : x.sender, prof = out ? x.r : x.s;
+    if (!map.has(id)) map.set(id, { name: prof?.name || "—", avatar: prof?.avatar, status: prof?.status, last: x.body || "📎", n: 0 });
+    if (!out && !x.read_at) map.get(id).n++;
+  }
+  unreadCount = [...map.values()].reduce((a,c)=>a+c.n,0); updateTitle(); renderNav();
+  $("convs").innerHTML = [...map].map(([id,c]) => `<button class="convItem ${id===peer?"sel":""}" data-chat="${id}">${av(c)}<div style="flex:1;min-width:0"><b>${esc(c.name)}${tick(c)}</b><small>${esc(c.last)}</small></div>${c.n?`<em>${c.n}</em>`:""}</button>`).join("") || `<p class="emptyBox">${t("pick")}</p>`;
 }
-
-async function thread() {
+async function thread(){
   const id = peer; if (!id || !me) return;
-  const m = await run(db.from("dms").select()
-    .or(`and(sender.eq.${me.id},receiver.eq.${id}),and(sender.eq.${id},receiver.eq.${me.id})`)
-    .order("id", { ascending: false }).limit(100));
+  const m = await run(db.from("dms").select().or(`and(sender.eq.${me.id},receiver.eq.${id}),and(sender.eq.${id},receiver.eq.${me.id})`).order("id",{ascending:false}).limit(100));
   const urls = {};
-  await Promise.all(m.filter(x => x.file).map(async x => {
-    const { data } = await db.storage.from("chat").createSignedUrl(x.file, 3600, x.kind === "file" ? { download: x.body } : undefined);
+  await Promise.all(m.filter(x=>x.file).map(async x => {
+    const { data } = await db.storage.from("chat").createSignedUrl(x.file, 3600, x.kind==="file"?{download:x.body}:undefined);
     urls[x.id] = data?.signedUrl;
   }));
-  if (id !== peer) return;
-
-  const render = x => {
+  $("chatLog").innerHTML = m.reverse().map(x => {
     const u = urls[x.id];
-    if (!x.file || !u) return esc(x.body);
-    if (x.kind === "image") return `<a href="${esc(u)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(u)}" alt=""></a>`;
-    if (x.kind === "audio") return `<audio controls preload="metadata" src="${esc(u)}"></audio>`;
-    return `<a href="${esc(u)}" target="_blank" rel="noopener">📄 ${esc(x.body)}</a>`;
-  };
-
-  $("chatLog").innerHTML = m.reverse().map(x => `<div class="bubble ${x.sender === me.id ? "me" : "them"}">${render(x)}<small>${new Date(x.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small></div>`).join("");
+    const body = !x.file || !u ? esc(x.body) : x.kind==="image" ? `<img src="${esc(u)}" alt="">` : x.kind==="audio" ? `<audio controls src="${esc(u)}"></audio>` : `<a href="${esc(u)}" target="_blank">📄 ${esc(x.body)}</a>`;
+    return `<div class="bubble ${x.sender===me.id?"me":"them"}">${body}<small>${new Date(x.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</small></div>`;
+  }).join("");
   $("chatLog").scrollTop = 1e9;
   await db.rpc("mark_read", { other: id }).catch(() => {});
   await inbox();
 }
-
-async function openChat(id) {
+async function openChat(id){
   if (!me) return openAuth("in");
-  if (peer !== id) { $("chatLog").innerHTML = ""; $("chText").value = ""; }
-  peer = id;
-  show("msg");
-  $("mbox").classList.add("open");
-  const { data } = await db.from("profiles").select("name,status,avatar").eq("id", id).maybeSingle();
+  peer = id; show("msg"); $("mbox").classList.add("open");
+  const { data } = await db.from("profiles").select("name,status,avatar").eq("id",id).maybeSingle();
   $("peerName").innerHTML = `${av(data||{},"sm")} <span>${esc(data?.name||"")}</span>${tick(data)}`;
   await thread();
 }
-
-async function sendFileToChat(to, blob, name, kind) {
-  const ext = (name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8) || "bin";
-  if (/^(exe|apk|bat|cmd|msi|scr|js|html?|svg|sh)$/.test(ext)) return say(L === 0 ? "هالنوع ممنوع." : "Type not allowed.");
-  if (blob.size > 20 * 1024 * 1024) return say(L === 0 ? "الملف أكبر من 20 ميغا." : "Max 20 MB.");
-  const path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  say(L === 0 ? "عم ينبعت..." : "Sending...");
+async function sendFileToChat(to, blob, name, kind){
+  const ext = (name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,8) || "bin";
+  const path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
   await run(db.storage.from("chat").upload(path, blob, { contentType: blob.type || "application/octet-stream" }));
   const r = await run(db.rpc("send_file", { other: to, path, fname: name, fkind: kind }));
   if (r !== "ok") return say(t(r));
-  say(L === 0 ? "انبعت ✓" : "Sent ✓");
   await thread();
 }
 
-/* ===== AI ASSISTANT ===== */
-function aiBubble(text, mine) {
+function aiBubble(text, mine){
   const p = document.createElement("p");
   p.className = "aiMsg " + (mine ? "me" : "them");
   p.textContent = text; p.dir = "auto";
-  $("aiLog").append(p);
-  $("aiLog").scrollTop = 1e9;
+  $("aiLog").append(p); $("aiLog").scrollTop = 1e9;
 }
-async function askAI(q, voice) {
+async function askAI(q, voice){
   if (aiBusy || !q) return;
   if (!me) return openAuth("in");
-  aiBusy = true;
-  $("aiText").value = "";
-  aiBubble(q, true);
+  aiBusy = true; $("aiText").value = ""; aiBubble(q, true);
   hist.push({ role: "user", content: q });
   const { data, error } = await db.functions.invoke("bot", { body: { chat: hist.slice(-9) } });
   aiBusy = false;
@@ -1702,376 +1082,122 @@ async function askAI(q, voice) {
   }
 }
 
-/* ===== MAIN LOAD ===== */
-async function load() {
+async function load(){
   lang();
   const u = db && (await db.auth.getUser()).data.user;
-  me = u ? await run(db.from("profiles").select().eq("id", u.id).single()).catch(() => null) : null;
+  me = u ? await run(db.from("profiles").select().eq("id",u.id).single()).catch(() => null) : null;
   isAdmin = me ? await db.rpc("is_admin").then(r => !!r.data).catch(() => false) : false;
-
-  // Update top account icon
-  if (me) {
-    $("composerAv").outerHTML = av(me, "sm").replace('<span class="av sm"', '<span class="av sm" id="composerAv"');
-    $("topAuthBtn").innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
-    $("topAuthBtn").title = t("logout");
-  } else {
-    $("composerAv").textContent = "؟";
-    $("topAuthBtn").innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>`;
-    $("topAuthBtn").title = t("login");
-  }
-
-  // Notice
+  if (me) $("composerAv").outerHTML = av(me,"sm").replace('<span class="av sm"','<span class="av sm" id="composerAv"');
   $("notice").textContent = !db ? t("offline") : (me && !ok() ? t(me.status === "rejected" ? "rejected" : "pending") : "");
-
-  // Forms visibility
-  const buyerApproved = ok() && me?.role === "buyer";
-  const sellerApproved = ok() && me?.role === "seller";
-  $("fForm").style.display = ok() ? "block" : "none";
   $("fForm").hidden = !ok();
-  $("addJobBtn").hidden = !buyerApproved;
-  $("jForm").hidden = true;
+  $("addJobBtn").hidden = !(ok() && me?.role === "buyer");
   $("admin").hidden = !isAdmin;
   $("verify").hidden = !me || ok();
   $("sDocs").hidden = me?.role !== "seller";
-  all("#sDocs input").forEach(i => i.disabled = me?.role !== "seller");
-
-  if (me && me.status === "pending") {
-    const { data } = await db.storage.from("docs").list(me.id).catch(() => ({ data: [] }));
-    const sent = (data?.length || 0) >= (me.role === "seller" ? 6 : 4);
-    $("verify").hidden = sent;
-    if (!sent) $("notice").textContent = t("upDocs");
-  }
-
-  // Profile form values
-  if (me) {
-    $("bio").value = me.bio || "";
-    $("skills").value = me.skills || "";
-  } else {
-    $("bio").value = ""; $("skills").value = "";
-  }
-
-  // Render all UI sections
-  await loadMarket();
-  await renderStories();
-  await renderFeed();
-  await renderPeople();
-  await renderJobs();
-  await renderAuctions();
-  await renderOrders();
-  await renderWallet();
-  renderMyBox();
-  renderAvatarBox();
-  renderAppeal();
-  await inbox();
-
-  // Admin queue
+  if (me) { $("bio").value = me.bio || ""; $("skills").value = me.skills || ""; }
+  await Promise.all([loadMarket(), renderStories(), renderFeed(), renderPeople(), renderJobs(), renderAuctions(), renderOrders(), renderWallet(), inbox()]);
+  renderMyBox(); renderAvatarBox();
   if (isAdmin) {
-    const q = await run(db.from("profiles").select().eq("status", "pending"));
-    $("queue").innerHTML = q.map(p => `<div class="card" style="margin:8px 0">
-      <b>${esc(p.name)}</b> <small>${esc(p.role)} ${esc(p.uni || "")}</small>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button class="btn btn-soft btn-sm" data-docs="${p.id}">📄</button>
-        <button class="btn btn-primary btn-sm" data-review="${p.id}" data-ok="1">${t("approve")}</button>
-        <button class="btn btn-danger btn-sm" data-review="${p.id}" data-ok="">${t("reject")}</button>
-      </div>
-      <div id="d${p.id}"></div>
-    </div>`).join("") || `<p class="emptyBox">${t("none")}</p>`;
+    const q = await run(db.from("profiles").select().eq("status","pending"));
+    $("queue").innerHTML = q.map(p => `<div class="card"><b>${esc(p.name)}</b> <small>${esc(p.role)} ${esc(p.uni||"")}</small><div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-soft btn-sm" data-docs="${p.id}">📄</button><button class="btn btn-primary btn-sm" data-review="${p.id}" data-ok="1">${t("approve")}</button><button class="btn btn-danger btn-sm" data-review="${p.id}" data-ok="">${t("reject")}</button></div><div id="d${p.id}"></div></div>`).join("") || `<p class="emptyBox">${t("none")}</p>`;
   }
-
-  // Realtime messages
   if (me && !channel) {
-    channel = db.channel("dms-rt")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "dms", filter: `receiver=eq.${me.id}` }, p => {
-        if (view === "msg" && p.new.sender === peer) thread();
-        else { unreadCount++; updateTitle(); renderNav(); say(`💬 ${(p.new.body || "رسالة جديدة").slice(0, 55)}`); inbox(); }
-      }).subscribe();
+    channel = db.channel("dms-rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"dms",filter:`receiver=eq.${me.id}`}, p => {
+      if (view === "msg" && p.new.sender === peer) thread();
+      else { unreadCount++; updateTitle(); renderNav(); say(`💬 ${(p.new.body||"").slice(0,55)}`); inbox(); }
+    }).subscribe();
   }
 }
 
-/* ===== FORM BINDINGS ===== */
-form("authForm", async () => { /* handled above */ });
-$("authForm").onsubmit = async e => {
-  e.preventDefault();
-  const email = $("email").value.trim(), password = $("pass").value;
-  const meta = mode === "up" ? {
-    name: $("name").value.trim(), role: $("role").value, country: $("country").value,
-    phone: $("phone").value.trim(), dob: $("dob").value,
-    uni: $("role").value === "seller" ? $("uni").value.trim() : "",
-    major: $("role").value === "seller" ? $("major").value.trim() : "",
-    graduation_year: $("role").value === "seller" ? $("graduation_year").value : "",
-    uni_tier: $("role").value === "seller" ? computeTier($("uni").value) : ""
-  } : undefined;
-  const btn = e.submitter; if (btn) btn.disabled = true;
-  try {
-    const d = await run(mode === "up"
-      ? db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: meta } })
-      : db.auth.signInWithPassword({ email, password }));
-    if (mode === "up" && d.user?.identities?.length === 0) return say(t("eExists"));
-    try { localStorage.setItem("cr_mail", email); } catch {}
-    $("auth").close();
-    if (!d.session) return say(t("checkMail"));
-    await load();
-  } finally { if (btn) btn.disabled = false; }
-};
-
 form("vForm", async () => {
-  for (const i of all("#vForm input:enabled")) {
-    if (i.files[0]) await upload("docs", i.files[0], i.name);
-  }
+  for (const i of all("#vForm input:enabled")) if (i.files[0]) await upload("docs", i.files[0], i.name);
   await run(db.rpc("resubmit"));
-  if (qrResult) {
-    try {
-      await db.from("profiles").update({
-        qr_verified: true,
-        qr_content: qrResult.content.slice(0, 500),
-        qr_domain: qrResult.domain
-      }).eq("id", me.id);
-    } catch {}
-    qrResult = null;
-  }
-  $("vForm").reset();
-  say(t("pending"));
-  await load();
+  $("vForm").reset(); say(t("pending")); await load();
 });
-
 form("pForm", async () => {
-  const interests = all("#ints input:checked").map(i => i.value);
-  if (me.role === "seller" && interests.length > 2) return say(L === 0 ? "اختر اهتمامين فقط كبائع." : "Seller: max 2.");
-  await run(db.from("profiles").update({ bio: $("bio").value, skills: $("skills").value, interests }).eq("id", me.id));
-  me.interests = interests;
-  say(t("ok"));
-  await load();
+  await run(db.from("profiles").update({ bio: $("bio").value, skills: $("skills").value }).eq("id", me.id));
+  say(t("ok")); await load();
 });
-
-$("pForm").addEventListener("change", async e => {
-  if (e.target.type !== "checkbox" || !me) return;
-  const checked = all("#ints input:checked");
-  if (me.role === "seller" && checked.length > 2) {
-    e.target.checked = false;
-    return say(L === 0 ? "اختر اهتمامين فقط." : "Max 2.");
-  }
-  const interests = checked.map(i => i.value);
-  await run(db.from("profiles").update({ interests }).eq("id", me.id));
-  me.interests = interests;
-  drawServices();
-});
-
-$("addSvcBtn").onclick = () => { $("sForm").hidden = !$("sForm").hidden; };
+$("addSvcBtn").onclick = () => $("sForm").hidden = !$("sForm").hidden;
 $("cancelSvc").onclick = () => $("sForm").hidden = true;
 form("sForm", async () => {
   const path = await upload("media", $("sm").files[0], "svc");
-  await run(db.from("services").insert({
-    category: $("sc").value, title: $("st").value, details: $("sd").value,
-    price: $("sp").value, days: $("sdays").value, media: path
-  }));
-  $("sForm").reset(); $("sForm").hidden = true;
-  say(t("ok")); await load();
+  await run(db.from("services").insert({ category:$("sc").value, title:$("st").value, details:$("sd").value, price:$("sp").value, days:$("sdays").value, media:path }));
+  $("sForm").reset(); $("sForm").hidden = true; say(t("ok")); await load();
 });
-
-$("addJobBtn").onclick = () => { $("jForm").hidden = !$("jForm").hidden; };
+$("addJobBtn").onclick = () => $("jForm").hidden = !$("jForm").hidden;
 $("cancelJob").onclick = () => $("jForm").hidden = true;
 form("jForm", async () => {
-  await run(db.from("jobs").insert({
-    title: $("jt").value, details: $("jd").value, budget: $("jb").value, category: $("jc").value
-  }));
-  $("jForm").reset(); $("jForm").hidden = true;
-  say(t("ok")); await load();
+  await run(db.from("jobs").insert({ title:$("jt").value, details:$("jd").value, budget:$("jb").value, category:$("jc").value }));
+  $("jForm").reset(); $("jForm").hidden = true; say(t("ok")); await load();
 });
-$("jt").oninput = () => {
-  const w = $("jt").value.toLowerCase().split(/\s+/).filter(x => x.length > 2);
-  const m = services.filter(s => w.some(k => s.title.toLowerCase().includes(k))).slice(0, 3);
-  if (m[0]) $("jc").value = m[0].category;
-  $("sug").innerHTML = m.map(s => `<button class="btn btn-soft btn-sm" data-prof="${s.seller}">${esc(s.title)} · $${+s.price}</button>`).join("");
-};
-
-$("addAucBtn").onclick = () => { $("aForm").hidden = !$("aForm").hidden; };
+$("addAucBtn").onclick = () => $("aForm").hidden = !$("aForm").hidden;
 $("cancelAuc").onclick = () => $("aForm").hidden = true;
 form("aForm", async () => {
-  await run(db.from("auctions").insert({
-    title: $("at").value, details: $("ad").value, start_price: $("as").value,
-    ends_at: new Date(Date.now() + (+$("adays").value) * 864e5).toISOString()
-  }));
-  $("aForm").reset(); $("aForm").hidden = true;
-  say(t("fee20")); await load();
+  await run(db.from("auctions").insert({ title:$("at").value, details:$("ad").value, start_price:$("as").value, ends_at:new Date(Date.now()+(+$("adays").value)*864e5).toISOString() }));
+  $("aForm").reset(); $("aForm").hidden = true; say(t("fee20")); await load();
 });
-
 form("fForm", async () => {
   const f = $("pm").files[0];
-  await run(db.from("posts").insert({ body: $("pb").value, media: f ? await upload("media", f, "post") : null }));
-  $("fForm").reset();
-  say(t("ok")); await load();
+  await run(db.from("posts").insert({ body:$("pb").value, media:f?await upload("media",f,"post"):null }));
+  $("fForm").reset(); say(t("ok")); await load();
 });
-
 form("cForm", async () => {
-  let replyEmail = $("ce").value.trim();
-  if (me && db) {
-    const { data: { user } } = await db.auth.getUser();
-    if (user?.email) replyEmail = user.email;
-  }
-  await run(db.from("messages").insert({ name: $("cn").value, reply_email: replyEmail, body: $("cm").value }));
-  $("cForm").reset();
-  say(t("sent"));
+  await run(db.from("messages").insert({ name:$("cn").value, reply_email:$("ce").value.trim(), body:$("cm").value }));
+  $("cForm").reset(); say(t("sent"));
 });
-
 form("chForm", async () => {
-  const msg = $("chText").value.trim();
-  if (!msg) return;
+  const msg = $("chText").value.trim(); if (!msg) return;
   const r = await run(db.rpc("send_dm", { other: peer, msg }));
   if (r !== "ok") return say(t(r));
-  $("chText").value = "";
-  await thread();
+  $("chText").value = ""; await thread();
 });
-
-/* ===== ATTACHMENTS / VOICE ===== */
 $("att").onclick = () => $("attF").click();
-$("attF").onchange = async e => {
-  const f = e.target.files[0]; e.target.value = "";
-  if (!f || !peer) return;
-  await sendFileToChat(peer, f, f.name, /^image\/(jpeg|png|webp|gif)$/.test(f.type) ? "image" : "file");
-};
+$("attF").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (f && peer) await sendFileToChat(peer, f, f.name, /^image\//.test(f.type)?"image":"file"); };
 $("rec").onclick = async () => {
   if (recorder) { recorder.stop(); return; }
   const to = peer; if (!to) return;
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch { return say(L === 0 ? "ما قدرت افتح المايك." : "Mic blocked."); }
-  const parts = [];
-  recorder = new MediaRecorder(stream);
-  const stopper = setTimeout(() => recorder?.stop(), 120000);
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => null);
+  if (!stream) return say(t("noMic"));
+  const parts = []; recorder = new MediaRecorder(stream);
   recorder.ondataavailable = e => parts.push(e.data);
-  recorder.onstop = async () => {
-    clearTimeout(stopper);
-    stream.getTracks().forEach(x => x.stop());
-    const type = recorder.mimeType.split(";")[0] || "audio/mp4";
-    recorder = null;
-    $("rec").textContent = "🎙️"; $("rec").classList.remove("rec");
-    await sendFileToChat(to, new Blob(parts, { type }), "voice." + (type.includes("webm") ? "webm" : "m4a"), "audio");
-  };
-  recorder.start();
-  $("rec").textContent = "⏹"; $("rec").classList.add("rec");
+  recorder.onstop = async () => { stream.getTracks().forEach(x=>x.stop()); recorder = null; $("rec").textContent = "🎙️"; await sendFileToChat(to, new Blob(parts,{type:"audio/mp4"}), "voice.m4a", "audio"); };
+  recorder.start(); $("rec").textContent = "⏹";
 };
 
-/* ===== CLICK DELEGATION ===== */
 document.addEventListener("click", async e => {
-  const b = e.target.closest("button,[data-x],[data-go],[data-view]");
-  if (!b) return;
-
-  // Story viewer close / open
+  const b = e.target.closest("button,[data-x],[data-go],[data-view]"); if (!b) return;
   if (b.dataset.closeStory) { $("storyViewer").close(); return; }
-  if (b.dataset.story) { e.preventDefault(); return openStory(b.dataset.story); }
-
-  // Modal close
+  if (b.dataset.story) return openStory(b.dataset.story);
   if (b.dataset.x) { $("pd").close(); return; }
-
-  // Navigation
   if (b.dataset.view) { show(b.dataset.view); return; }
-  if (b.dataset.go !== undefined) {
-    $("fc").value = b.dataset.go;
-    loadCategories().then(drawServices);
-    return;
-  }
-
-  // Chat / Profile
-  if (b.dataset.chat) { e.preventDefault(); if ($("pd").open) $("pd").close(); await openChat(b.dataset.chat); return; }
-  if (b.dataset.prof) { e.preventDefault(); await openProfile(b.dataset.prof); return; }
-
-  // Buy / Accept
+  if (b.dataset.go !== undefined) { $("fc").value = b.dataset.go; await loadCategories(); drawServices(); return; }
+  if (b.dataset.chat) { if ($("pd").open) $("pd").close(); await openChat(b.dataset.chat); return; }
+  if (b.dataset.prof) { await openProfile(b.dataset.prof); return; }
   if (b.dataset.buy || b.dataset.accept) {
     if (!confirm(t("confirm"))) return;
-    await run(b.dataset.buy ? db.rpc("order_service", { sid: b.dataset.buy }) : db.rpc("accept_proposal", { pid: b.dataset.accept }));
-    say(t("done"));
-    await load();
-    show("me");
-    return;
+    await run(b.dataset.buy ? db.rpc("order_service",{sid:b.dataset.buy}) : db.rpc("accept_proposal",{pid:b.dataset.accept}));
+    say(t("done")); await load(); show("me"); return;
   }
-
-  // Order action
   if (b.dataset.act) {
-    const [oid, act] = b.dataset.act.split(":");
-    let info = null;
-    if (act === "deliver" || act === "dispute") {
-      info = prompt(t("details"));
-      if (!info) return;
-    } else if (!confirm(ACT_MAP[act][L])) return;
-    await run(db.rpc("order_action", { oid, act, info }));
-    await load();
-    show("me");
-    return;
-  }
-
-  // Rate
-  if (b.dataset.rate) {
-    const [oid, stars] = b.dataset.rate.split(":");
-    await run(db.rpc("rate_order", { oid, stars }));
-    await load(); show("me"); return;
-  }
-
-  // Apply proposal
-  if (b.dataset.apply) {
-    const a = await ask(true);
-    if (!a) return;
-    await run(db.from("proposals").insert({ job_id: b.dataset.apply, ...a }));
-    say(t("ok"));
-    await load();
-    return;
-  }
-
-  // Admin docs & review
-  if (b.dataset.docs) {
-    const files = await run(db.storage.from("docs").list(b.dataset.docs));
-    const links = await Promise.all(files.map(async f => {
-      const s = await run(db.storage.from("docs").createSignedUrl(`${b.dataset.docs}/${f.name}`, 300));
-      return `<p><a target="_blank" rel="noopener" href="${esc(s.signedUrl)}">${esc(f.name)}</a></p>`;
-    }));
-    $("d" + b.dataset.docs).innerHTML = links.join("") || "—";
-    return;
-  }
-  if (b.dataset.review) {
-    await run(db.rpc("review", { target: b.dataset.review, approve: !!b.dataset.ok }));
-    await load();
-    return;
-  }
-
-  // Auction bid/activate
-  if (b.dataset.bid) {
-    const a = await ask(false);
-    if (!a) return;
-    await run(db.rpc("place_bid", { aid: b.dataset.bid, amount: a.price }));
-    say(t("ok")); await load(); return;
-  }
-  if (b.dataset.activate) {
-    await run(db.rpc("activate_auction", { aid: b.dataset.activate }));
+    const [oid,act] = b.dataset.act.split(":");
+    await run(db.rpc("order_action",{oid,act,info:act==="deliver"||act==="dispute"?prompt(t("details")):null}));
     await load(); return;
   }
-
-  // Report / pay ref / testimonial
-  if (b.dataset.report) {
-    const why = prompt(t("details"));
-    if (why) { await run(db.rpc("report_user", { target: b.dataset.report, why })); say(t("ok")); }
-    return;
+  if (b.dataset.rate) { const [oid,stars] = b.dataset.rate.split(":"); await run(db.rpc("rate_order",{oid,stars})); await load(); return; }
+  if (b.dataset.apply) { const a = await ask(true); if (!a) return; await run(db.from("proposals").insert({job_id:b.dataset.apply,...a})); say(t("ok")); await load(); return; }
+  if (b.dataset.docs) {
+    const files = await run(db.storage.from("docs").list(b.dataset.docs));
+    const links = await Promise.all(files.map(async f => { const s = await run(db.storage.from("docs").createSignedUrl(`${b.dataset.docs}/${f.name}`,300)); return `<p><a target="_blank" href="${esc(s.signedUrl)}">${esc(f.name)}</a></p>`; }));
+    $("d"+b.dataset.docs).innerHTML = links.join("") || "—"; return;
   }
-  if (b.dataset.ref) {
-    const ref = prompt(t("ref"));
-    if (ref) { await run(db.rpc("pay_ref", { oid: b.dataset.ref, ref })); await renderOrders(); }
-    return;
-  }
-  if (b.dataset.tell) {
-    const txt = prompt(t("story"));
-    if (txt) { await run(db.rpc("add_story", { oid: b.dataset.tell, txt })); say(t("ok")); }
-    return;
-  }
-  if (b.dataset.delwork) {
-    if (confirm(L === 0 ? "تمحي هالعمل؟" : "Delete?")) {
-      await run(db.from("works").delete().eq("id", b.dataset.delwork));
-      await openProfile(me.id);
-    }
-    return;
-  }
+  if (b.dataset.review) { await run(db.rpc("review",{target:b.dataset.review,approve:!!b.dataset.ok})); await load(); return; }
+  if (b.dataset.bid) { const a = await ask(false); if (!a) return; await run(db.rpc("place_bid",{aid:b.dataset.bid,amount:a.price})); say(t("ok")); await load(); return; }
+  if (b.dataset.activate) { await run(db.rpc("activate_auction",{aid:b.dataset.activate})); await load(); return; }
 });
 
-/* ===== TOP BAR & MISC EVENTS ===== */
-$("topAuthBtn").onclick = () => {
-  if (me) { $("outBtn")?.click(); }
+$("topAuthBtn").onclick = async () => {
+  if (me) { await db.auth.signOut(); me = null; channel?.unsubscribe(); channel = null; unreadCount = 0; updateTitle(); await load(); show("home"); }
   else openAuth("in");
 };
 $("brandHome").onclick = () => show("home");
@@ -2079,73 +1205,30 @@ $("menuBtn").onclick = () => show("me");
 $("topMsgBtn").onclick = () => show("msg");
 $("closeMsgsBtn").onclick = () => show(view === "msg" ? "home" : view);
 $("backBtn").onclick = () => { $("mbox").classList.remove("open"); peer = null; inbox(); };
-$("searchToggle").onclick = () => {
-  const sb = $("searchBar");
-  sb.hidden = !sb.hidden;
-  if (!sb.hidden) $("q").focus(); else { $("q").value = ""; drawServices(); }
-};
+$("searchToggle").onclick = () => { const sb = $("searchBar"); sb.hidden = !sb.hidden; if (!sb.hidden) $("q").focus(); else { $("q").value = ""; drawServices(); } };
 $("q").oninput = () => { show("svc"); drawServices(); };
-$("fc").onchange = () => { loadCategories().then(drawServices); };
-$("fp").onchange = () => drawServices();
-$("composerInput").onclick = () => {
-  if (!me) return openAuth("in");
-  $("fForm").hidden = false; $("fForm").style.display = "block";
-  $("fForm").scrollIntoView({ behavior: "smooth", block: "center" });
-  $("pb").focus();
-};
+$("fc").onchange = $("fp").onchange = drawServices;
+$("composerInput").onclick = () => { if (!me) return openAuth("in"); $("fForm").hidden = false; $("pb").focus(); };
 $("composerAiBtn").onclick = () => { show("ai"); $("aiText").focus(); };
-
-/* AI events */
 $("aiForm").onsubmit = e => { e.preventDefault(); if (db) askAI($("aiText").value.trim()); };
 $("mic").onclick = () => {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R || !db) return say(t("noMic"));
   const r = new R(); r.lang = ["ar-LB","en-US","fr-FR"][L];
   r.onresult = e => askAI(e.results[0][0].transcript.trim(), true);
-  r.onerror = () => say(t("noMic")); r.onend = () => $("mic").textContent = "🎤";
-  $("mic").textContent = "⏺"; r.start();
+  r.start();
 };
 $("aiBtn").onclick = async () => {
   const q = $("aiQ").value.trim(); if (!q) return;
   if (!me || me.role !== "buyer" || !ok()) return say(t("need"));
-  $("aiBtn").disabled = true;
   const { data, error } = await db.functions.invoke("bot", { body: { ai: q } });
-  $("aiBtn").disabled = false;
   if (error || !data?.title) return say(t("eNet"));
-  show("jobs");
-  $("jForm").hidden = false;
-  $("jt").value = String(data.title).slice(0, 120);
-  $("jd").value = String(data.details).slice(0, 3000);
-  $("jb").value = +data.budget || "";
-  if (CATS[data.category]) $("jc").value = data.category;
+  show("jobs"); $("jForm").hidden = false;
+  $("jt").value = String(data.title).slice(0,120); $("jd").value = String(data.details).slice(0,3000); $("jb").value = +data.budget || "";
 };
-
-/* Logout button (injected hidden) */
-const outBtn = document.createElement("button");
-outBtn.id = "outBtn"; outBtn.hidden = true;
-outBtn.onclick = async () => {
-  if (!db) return;
-  await db.auth.signOut();
-  me = null; channel?.unsubscribe(); channel = null;
-  unreadCount = 0; updateTitle();
-  await load();
-  show("home");
-};
-document.body.append(outBtn);
-
-/* Auth state change */
-db?.auth.onAuthStateChange(ev => {
-  if (ev === "PASSWORD_RECOVERY") setTimeout(() => { lang(); if (!$("np").open) $("np").showModal(); }, 0);
-});
-
-/* Language switch */
-$("lang").value = L;
 $("lang").onchange = e => { L = +e.target.value; try { localStorage.setItem("cr_lang", L); } catch {} load(); };
 
-/* ===== INIT ===== */
-lang();
-renderNav();
-show("home");
+lang(); renderNav(); show("home");
 load().then(() => {
   if (/error_code|error=/.test(HASH)) say(t("eLink"));
   else if (db && HASH.includes("type=recovery")) { lang(); if (!$("np").open) $("np").showModal(); }
