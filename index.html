@@ -736,4 +736,352 @@ const mk=market;market=async()=>{await mk();storyBtn();await mine()};
 if(me){storyBtn();mine()}
 })();
 </script>
+  <!-- ===== ثقة / TRUST — الإضافات النهائية ===== -->
+<style id="trust-design">
+:root{--bg:#050914;--surface:#0c1425;--s2:#152236;--text:#f4f7fc;--muted:#8fa3c0;--line:#9db0d022;--sky:#3b82f6;--cyan:#06b6d4;--gold:#f5c518;--em:#10b981;--amber:#f59e0b;--red:#ef4444;--grad:linear-gradient(135deg,#3b82f6,#06b6d4)}
+body{background:radial-gradient(1100px 560px at 85% -6%,#3b82f62e,transparent 60%),radial-gradient(900px 500px at 15% 8%,#f5c51818,transparent 60%),var(--bg)!important;font-family:"Cairo","Inter","SF Arabic","Segoe UI",Tahoma,sans-serif!important}
+h1,h2,h3{font-family:"Cairo","Inter",sans-serif;font-weight:800}
+header,section,footer,.card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:22px!important}
+header{background:rgba(12,20,37,.72)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px #0009}
+.brand{font-size:0!important;background:none!important;-webkit-background-clip:initial!important;color:transparent!important;display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.brand::before{content:"ثِقَة";font-size:1.7rem;font-weight:900;color:#fff;background:linear-gradient(90deg,#fff 20%,var(--gold) 60%,#fff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em}
+.brand::after{content:"TRUST";display:block;font-size:.6rem;font-weight:600;letter-spacing:.42em;color:var(--gold);margin-top:2px;padding-inline-start:.42em}
+button,select,input,textarea{background:var(--s2)!important;border-color:var(--line)!important;color:var(--text)!important;border-radius:14px!important}
+.primary,.on{background:var(--grad)!important;color:#031022!important;border:0!important;font-weight:800!important;box-shadow:0 6px 24px -6px #06b6d4aa}
+.card{background:var(--s2)!important;border-radius:20px!important;box-shadow:0 6px 24px #0005}
+.price{color:var(--em)!important;font-weight:900}
+.msg{color:var(--amber)!important}
+.tick{background:var(--sky)!important}
+#hero{background:linear-gradient(135deg,var(--sky),var(--cyan),var(--gold))!important}
+#hero div{color:#031022!important;font-weight:900}
+#nav{background:rgba(12,20,37,.82)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+#nav .act{color:var(--sky)!important}
+#nav .act .pill{background:#3b82f62e!important}
+#nav .badge{background:var(--red)!important}
+#nav .orb{color:#031022!important;background:conic-gradient(var(--sky),var(--cyan),var(--gold),var(--sky))!important}
+#toast{background:var(--s2)!important;border:1px solid var(--sky)!important;border-radius:16px!important;box-shadow:0 12px 40px #000a}
+dialog{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 24px 80px #000c}
+dialog::backdrop{background:#020612e6!important;backdrop-filter:blur(6px)}
+#msgs{padding:0!important;overflow:hidden}
+#convs{border-inline-end:1px solid var(--line)!important;background:var(--surface)!important}
+#convs button{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:12px 14px!important}
+#convs button:hover{background:#ffffff08!important}
+#convs .sel{background:var(--s2)!important}
+#pane{background:var(--surface)!important}
+#chatLog{background:radial-gradient(600px 300px at 90% 0%,#3b82f61a,transparent 70%),var(--surface)!important;padding:14px!important;gap:6px!important}
+#chatLog p{background:#1e293b!important;color:var(--text)!important;border-radius:18px 18px 18px 6px!important;padding:8px 12px!important;max-width:78%;align-self:flex-start;border:0!important}
+#chatLog p.mine{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;border-radius:18px 18px 6px 18px!important;align-self:flex-end}
+#chForm textarea{background:#0f1a2e!important;border-radius:22px!important}
+#chForm .rec{background:var(--red)!important;color:#fff!important}
+.av img,.av b{border-color:var(--sky)!important}
+.av i{background:var(--sky)!important}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--sky)!important;outline-offset:2px!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<script>
+/* ===== 1) الاسم والترجمات ===== */
+document.title = "ثِقَة — TRUST";
+try{
+  if(typeof T === "object"){
+    Object.assign(T, {
+      major:["التخصص / الاختصاص","Major / Field","Spécialité"],
+      gradYear:["سنة التخرج","Graduation year","Année d'obtention"],
+      trustName:["ثِقَة","TRUST","TRUST"],
+      trustTagline:["سوق العمل الحر بثقة","The freelance marketplace built on trust","La marketplace freelance basée sur la confiance"]
+    });
+  }
+}catch(e){}
+
+/* ===== 2) الجامعات + التخصص + سنة التخرج ===== */
+(function(){
+  if(typeof unis === "undefined") return;
+
+  const UNI_AR = {
+    "Lebanese University":"الجامعة اللبنانية","American University of Beirut":"الجامعة الأميركية في بيروت","Lebanese American University":"الجامعة اللبنانية الأميركية","Beirut Arab University":"جامعة بيروت العربية","Saint Joseph University":"جامعة القديس يوسف","University of Balamand":"جامعة البلمند","Notre Dame University-Louaize":"جامعة سيدة اللويزة","Université Saint-Esprit de Kaslik":"جامعة الروح القدس - الكسليك","Haigazian University":"جامعة هايكازيان","American University of Science and Technology":"الجامعة الأميركية للعلوم والتكنولوجيا","Modern University for Business and Science":"الجامعة الحديثة للإدارة والعلوم","Islamic University of Lebanon":"الجامعة الإسلامية في لبنان","University of Tripoli":"جامعة طرابلس","Arab Open University":"الجامعة العربية المفتوحة",
+    "King Saud University":"جامعة الملك سعود","King Abdulaziz University":"جامعة الملك عبدالعزيز","King Fahd University of Petroleum and Minerals":"جامعة الملك فهد للبترول والمعادن","King Abdullah University of Science and Technology":"جامعة الملك عبدالله للعلوم والتقنية","Imam Muhammad ibn Saud Islamic University":"جامعة الإمام محمد بن سعود الإسلامية","Islamic University of Madinah":"الجامعة الإسلامية بالمدينة المنورة","Umm Al-Qura University":"جامعة أم القرى","King Khalid University":"جامعة الملك خالد","King Faisal University":"جامعة الملك فيصل","Princess Nourah bint Abdulrahman University":"جامعة الأميرة نورة بنت عبدالرحمن","Taif University":"جامعة الطائف","Qassim University":"جامعة القصيم","Taibah University":"جامعة طيبة","Imam Abdulrahman Bin Faisal University":"جامعة الإمام عبدالرحمن بن فيصل","Prince Sultan University":"جامعة الأمير سلطان","Effat University":"جامعة عفت","Dar Al-Hekma University":"جامعة دار الحكمة","Saudi Electronic University":"الجامعة السعودية الإلكترونية","Prince Mohammad Bin Fahd University":"جامعة الأمير محمد بن فهد","Alfaisal University":"جامعة الفيصل","Al Yamamah University":"جامعة اليمامة",
+    "United Arab Emirates University":"جامعة الإمارات العربية المتحدة","Khalifa University":"جامعة خليفة","University of Sharjah":"جامعة الشارقة","American University of Sharjah":"الجامعة الأميركية في الشارقة","American University in Dubai":"الجامعة الأميركية في دبي","Zayed University":"جامعة زايد","Ajman University":"جامعة عجمان","Al Ain University":"جامعة العين","Abu Dhabi University":"جامعة أبوظبي","University of Dubai":"جامعة دبي","British University in Dubai":"الجامعة البريطانية في دبي","Higher Colleges of Technology":"كليات التقنية العليا","Al Qasimia University":"الجامعة القاسمية",
+    "Cairo University":"جامعة القاهرة","Ain Shams University":"جامعة عين شمس","Alexandria University":"جامعة الإسكندرية","Al-Azhar University":"جامعة الأزهر","Mansoura University":"جامعة المنصورة","Assiut University":"جامعة أسيوط","Tanta University":"جامعة طنطا","Zagazig University":"جامعة الزقازيق","Helwan University":"جامعة حلوان","Benha University":"جامعة بنها","Menoufia University":"جامعة المنوفية","Kafrelsheikh University":"جامعة كفر الشيخ","Sohag University":"جامعة سوهاج","South Valley University":"جامعة جنوب الوادي","Fayoum University":"جامعة الفيوم","Beni-Suef University":"جامعة بني سويف","Minia University":"جامعة المنيا","Suez Canal University":"جامعة قناة السويس","Port Said University":"جامعة بورسعيد","Damietta University":"جامعة دمياط","American University in Cairo":"الجامعة الأميركية في القاهرة","German University in Cairo":"الجامعة الألمانية في القاهرة","British University in Egypt":"الجامعة البريطانية في مصر","Nile University":"جامعة النيل","Misr University for Science and Technology":"جامعة مصر للعلوم والتكنولوجيا","Misr International University":"جامعة مصر الدولية","Future University in Egypt":"جامعة المستقبل في مصر","Sinai University":"جامعة سيناء","Egypt-Japan University of Science and Technology":"الجامعة المصرية اليابانية للعلوم والتكنولوجيا",
+    "University of Jordan":"الجامعة الأردنية","Yarmouk University":"جامعة اليرموك","Jordan University of Science and Technology":"جامعة العلوم والتكنولوجيا الأردنية","Al al-Bayt University":"جامعة آل البيت","Hashemite University":"الجامعة الهاشمية","Mu'tah University":"جامعة مؤتة","University of Petra":"جامعة البترا","Applied Science Private University":"جامعة العلوم التطبيقية الخاصة","Al-Zaytoonah University of Jordan":"جامعة الزيتونة الأردنية","Al-Ahliyya Amman University":"جامعة عمان الأهلية","Amman Arab University":"جامعة عمان العربية","Princess Sumaya University for Technology":"جامعة الأميرة سمية للتكنولوجيا","German Jordanian University":"الجامعة الألمانية الأردنية","World Islamic Sciences and Education University":"جامعة العلوم الإسلامية العالمية",
+    "University of Baghdad":"جامعة بغداد","University of Technology":"الجامعة التكنولوجية","Al-Mustansiriya University":"الجامعة المستنصرية","University of Basrah":"جامعة البصرة","University of Mosul":"جامعة الموصل","University of Kufa":"جامعة الكوفة","University of Karbala":"جامعة كربلاء","University of Babylon":"جامعة بابل","University of Anbar":"جامعة الأنبار","University of Tikrit":"جامعة تكريت","University of Diyala":"جامعة ديالى","Salahaddin University":"جامعة صلاح الدين","University of Sulaymaniyah":"جامعة السليمانية","University of Duhok":"جامعة دهوك",
+    "Kuwait University":"جامعة الكويت","American University of Kuwait":"الجامعة الأميركية في الكويت","Australian College of Kuwait":"الكلية الأسترالية في الكويت","Gulf University for Science and Technology":"جامعة الخليج للعلوم والتكنولوجيا","American University of the Middle East":"الجامعة الأميركية في الشرق الأوسط",
+    "Qatar University":"جامعة قطر","Hamad Bin Khalifa University":"جامعة حمد بن خليفة","Doha Institute for Graduate Studies":"معهد الدوحة للدراسات العليا","Texas A&M University at Qatar":"جامعة تكساس إي أند إم في قطر","Carnegie Mellon University in Qatar":"جامعة كارنيجي ميلون في قطر","Georgetown University in Qatar":"جامعة جورجتاون في قطر","Northwestern University in Qatar":"جامعة نورثويسترن في قطر","University of Doha for Science and Technology":"جامعة الدوحة للعلوم والتكنولوجيا",
+    "University of Bahrain":"جامعة البحرين","Arabian Gulf University":"جامعة الخليج العربي","Ahlia University":"جامعة الأهلية","Applied Science University":"جامعة العلوم التطبيقية","Royal University for Women":"الجامعة الملكية للبنات","Bahrain Polytechnic":"بوليتكنك البحرين","American University of Bahrain":"الجامعة الأميركية في البحرين",
+    "Sultan Qaboos University":"جامعة السلطان قابوس","University of Nizwa":"جامعة نزوى","Dhofar University":"جامعة ظفار","Sohar University":"جامعة صحار","German University of Technology in Oman":"الجامعة الألمانية للتكنولوجيا في عُمان","Muscat University":"جامعة مسقط",
+    "Damascus University":"جامعة دمشق","University of Aleppo":"جامعة حلب","Tishreen University":"جامعة تشرين","Al-Baath University":"جامعة البعث","Syrian Virtual University":"الجامعة الافتراضية السورية","Arab International University":"الجامعة العربية الدولية",
+    "Birzeit University":"جامعة بيرزيت","An-Najah National University":"جامعة النجاح الوطنية","Islamic University of Gaza":"الجامعة الإسلامية بغزة","Al-Quds University":"جامعة القدس","Bethlehem University":"جامعة بيت لحم","Hebron University":"جامعة الخليل","Palestine Polytechnic University":"جامعة بوليتكنك فلسطين","Arab American University":"الجامعة العربية الأميركية",
+    "Sana'a University":"جامعة صنعاء","University of Aden":"جامعة عدن","Taiz University":"جامعة تعز","University of Science and Technology":"جامعة العلوم والتكنولوجيا",
+    "Mohammed V University":"جامعة محمد الخامس","Hassan II University":"جامعة الحسن الثاني","Cadi Ayyad University":"جامعة القاضي عياض","Al Akhawayn University":"جامعة الأخوين","Ibn Tofail University":"جامعة ابن طفيل","Ibn Zohr University":"جامعة ابن زهر","Sidi Mohamed Ben Abdellah University":"جامعة سيدي محمد بن عبدالله","Moulay Ismail University":"جامعة مولاي إسماعيل",
+    "University of Algiers":"جامعة الجزائر","University of Science and Technology Houari Boumediene":"جامعة هواري بومدين للعلوم والتكنولوجيا","University of Oran":"جامعة وهران","University of Constantine":"جامعة قسنطينة","University of Tlemcen":"جامعة تلمسان","University of Annaba":"جامعة عنابة","University of Batna":"جامعة باتنة","University of Blida":"جامعة البليدة","University of Béjaïa":"جامعة بجاية","University of Sétif":"جامعة سطيف","University of Tizi Ouzou":"جامعة تيزي وزو",
+    "University of Tunis":"جامعة تونس","University of Tunis El Manar":"جامعة تونس المنار","University of Carthage":"جامعة قرطاج","University of Sfax":"جامعة صفاقس","University of Sousse":"جامعة سوسة","University of Monastir":"جامعة المنستير","University of Gabès":"جامعة قابس","University of Kairouan":"جامعة القيروان",
+    "University of Tripoli":"جامعة طرابلس","University of Benghazi":"جامعة بنغازي","Libyan International Medical University":"الجامعة الليبية الدولية للعلوم الطبية","University of Misurata":"جامعة مصراتة","University of Sabha":"جامعة سبها",
+    "University of Khartoum":"جامعة الخرطوم","Sudan University of Science and Technology":"جامعة السودان للعلوم والتكنولوجيا","University of Gezira":"جامعة الجزيرة","Al-Neelain University":"جامعة النيلين","Omdurman Islamic University":"جامعة أم درمان الإسلامية",
+    "University of Nouakchott":"جامعة نواكشوط","Somali National University":"الجامعة الوطنية الصومالية","Mogadishu University":"جامعة مقديشو"
+  };
+
+  const FEATURED = {
+    LB:["Lebanese University","American University of Beirut","Lebanese American University","Beirut Arab University","Saint Joseph University","University of Balamand","Notre Dame University-Louaize"],
+    SA:["King Saud University","King Abdulaziz University","King Fahd University of Petroleum and Minerals","King Abdullah University of Science and Technology","Imam Muhammad ibn Saud Islamic University","Umm Al-Qura University","Princess Nourah bint Abdulrahman University"],
+    AE:["United Arab Emirates University","Khalifa University","University of Sharjah","American University of Sharjah","American University in Dubai","Zayed University","Ajman University"],
+    EG:["Cairo University","Ain Shams University","Alexandria University","Al-Azhar University","Mansoura University","American University in Cairo","German University in Cairo"],
+    JO:["University of Jordan","Yarmouk University","Jordan University of Science and Technology","Hashemite University","University of Petra","German Jordanian University"],
+    IQ:["University of Baghdad","University of Technology","Al-Mustansiriya University","University of Basrah","University of Mosul"],
+    KW:["Kuwait University","American University of Kuwait","Gulf University for Science and Technology"],
+    QA:["Qatar University","Hamad Bin Khalifa University","Doha Institute for Graduate Studies"],
+    BH:["University of Bahrain","Arabian Gulf University","Ahlia University"],
+    OM:["Sultan Qaboos University","University of Nizwa","Dhofar University"],
+    SY:["Damascus University","University of Aleppo","Tishreen University","Al-Baath University"],
+    PS:["Birzeit University","An-Najah National University","Islamic University of Gaza","Al-Quds University"],
+    YE:["Sana'a University","University of Aden","Taiz University"],
+    MA:["Mohammed V University","Hassan II University","Cadi Ayyad University","Al Akhawayn University"],
+    DZ:["University of Algiers","University of Science and Technology Houari Boumediene","University of Oran","University of Constantine"],
+    TN:["University of Tunis","University of Tunis El Manar","University of Carthage","University of Sfax"],
+    LY:["University of Tripoli","University of Benghazi"],
+    SD:["University of Khartoum","Sudan University of Science and Technology"],
+    MR:["University of Nouakchott"], SO:["Somali National University","Mogadishu University"]
+  };
+
+  let hintEl = null;
+  function ensureHint(){
+    if(hintEl) return hintEl;
+    hintEl = document.createElement("small");
+    hintEl.id = "uniHint";
+    hintEl.style.cssText = "display:block;margin-top:6px;color:var(--muted);font-size:.82rem;line-height:1.5";
+    const anchor = $("graduation_year")?.closest("label") || $("uni")?.closest("label");
+    if(anchor) anchor.after(hintEl);
+    return hintEl;
+  }
+
+  const _unis_prev = unis;
+  unis = async () => {
+    await _unis_prev();
+    if(!$("major") && $("uni")){
+      const box = $("uni").closest("label");
+      if(box){
+        box.insertAdjacentHTML("afterend", `
+          <label><span data-t="major"></span>
+            <input id="major" maxlength="80" placeholder="مثلاً: هندسة معلوماتية / Graphic Design"></label>
+          <label><span data-t="gradYear"></span>
+            <input id="graduation_year" type="number" min="1950" max="2100" placeholder="2023"></label>
+        `);
+        all("[data-t]").forEach(e => { if(T[e.dataset.t]) e.textContent = t(e.dataset.t); });
+      }
+    }
+    const sellerUp = (mode === "up" && $("role").value === "seller");
+    if($("major")){ $("major").required = sellerUp; $("major").disabled = !sellerUp; }
+    if($("graduation_year")){ $("graduation_year").required = sellerUp; $("graduation_year").disabled = !sellerUp; }
+    if(!sellerUp) return;
+
+    await new Promise(r => setTimeout(r, 150));
+    const country = $("country").value;
+    const datalist = $("unis");
+    const existing = [...datalist.querySelectorAll("option")];
+    const seen = new Set();
+    const items = [];
+    (FEATURED[country] || []).forEach(en => { if(!seen.has(en)){ seen.add(en); items.push({en, ar: UNI_AR[en], featured: true}); }});
+    existing.forEach(opt => {
+      const en = (opt.value || "").trim();
+      if(en && !seen.has(en)){ seen.add(en); items.push({en, ar: UNI_AR[en], featured: false}); }
+    });
+    items.sort((a,b) => a.featured !== b.featured ? (a.featured ? -1 : 1) : a.en.localeCompare(b.en));
+    datalist.innerHTML = items.map(it => {
+      const v = it.ar ? `${it.ar} — ${it.en}` : it.en;
+      return `<option value="${esc(v)}"></option>`;
+    }).join("");
+
+    const h = ensureHint();
+    if(items.length === 0) h.innerHTML = "✍️ اكتب اسم جامعتك مباشرة — لم نجد قائمة لهذا البلد";
+    else h.innerHTML = `🎓 <b>${items.length}</b> جامعة — اكتب للبحث بالعربية أو الإنجليزية، أو اكتب اسم جامعتك إن لم تجدها`;
+  };
+  $("role").onchange = $("country").onchange = unis;
+
+  window._computeTier = (uniValue) => {
+    const v = (uniValue || "").toLowerCase();
+    const T1 = ["american university of beirut","king saud","king fahd","king abdullah","american university of sharjah","khalifa university","american university in cairo","cairo university","university of jordan","qatar university"];
+    if(T1.some(x => v.includes(x))) return 1;
+    const T2 = ["lebanese university","lebanese american","beirut arab","saint joseph","balamand","king abdulaziz","umm al-qura","al-azhar","ain shams","alexandria","yarmouk","jordan university of science","sultan qaboos","university of bahrain","university of sharjah","damascus university","university of baghdad","university of kuwait"];
+    if(T2.some(x => v.includes(x))) return 2;
+    return v ? 3 : 4;
+  };
+
+  if(db && db.auth && db.auth.signUp){
+    const _origSignUp = db.auth.signUp.bind(db.auth);
+    db.auth.signUp = (creds) => {
+      if(creds?.options?.data?.role === "seller"){
+        creds.options.data = {
+          ...creds.options.data,
+          major: $("major")?.value?.trim() || "",
+          graduation_year: $("graduation_year")?.value || "",
+          uni_tier: window._computeTier?.($("uni")?.value) || ""
+        };
+      }
+      return _origSignUp(creds);
+    };
+  }
+})();
+
+/* ===== 3) QR scan للشهادة ===== */
+(function(){
+  let _ready;
+  function loadJsQR(){
+    if(window.jsQR) return Promise.resolve();
+    if(_ready) return _ready;
+    _ready = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
+      s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return _ready;
+  }
+  async function scanQR(file){
+    try{
+      await loadJsQR();
+      const img = await createImageBitmap(file);
+      const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h);
+      const hit = window.jsQR(data.data, w, h);
+      return hit?.data || null;
+    }catch(e){ return null; }
+  }
+  const degInput = document.querySelector('#vForm input[name="degree"]');
+  if(degInput){
+    degInput.addEventListener("change", async () => {
+      const f = degInput.files[0]; if(!f) return;
+      document.getElementById("qrNote")?.remove();
+      const qr = await scanQR(f);
+      if(!qr){
+        window._qrResult = null;
+        degInput.insertAdjacentHTML("afterend", `<small class="msg" id="qrNote">لا يوجد QR واضح — قد يُطلب منك توضيح</small>`);
+        return;
+      }
+      let domain = null;
+      try{ domain = new URL(qr).hostname.replace(/^www\./,""); }catch{}
+      window._qrResult = { content: qr, domain };
+      degInput.insertAdjacentHTML("afterend",
+        `<small id="qrNote" style="display:block;margin-top:4px;color:var(--em)">✓ QR مقروء${domain ? " — نطاق: <b>"+esc(domain)+"</b>" : ""}</small>`);
+    });
+  }
+  window._saveQr = async () => {
+    if(!window._qrResult || !me) return;
+    try{
+      await db.from("profiles").update({
+        qr_verified: true,
+        qr_content: window._qrResult.content.slice(0, 500),
+        qr_domain: window._qrResult.domain || null
+      }).eq("id", me.id);
+    }catch(e){}
+  };
+})();
+
+/* ===== 4) الاستئناف عند الرفض ===== */
+(function(){
+  const _load = load;
+  load = async () => {
+    await _load();
+    if(!me || me.status !== "rejected") return;
+    if(document.getElementById("appealBox")) return;
+    try{
+      const note = await db.from("private_info").select("reject_reason,appeal_note").eq("id", me.id).maybeSingle();
+      const r = note.data?.reject_reason || "";
+      const a = note.data?.appeal_note || "";
+      $("verify").insertAdjacentHTML("afterbegin", `
+        <div class="card" id="appealBox" style="border-color:var(--amber)">
+          <h3>سبب الرفض</h3>
+          <p>${esc(r) || "—"}</p>
+          <label><span>استئناف (اشرح موقفك)</span>
+            <textarea id="appealTxt" maxlength="600">${esc(a)}</textarea></label>
+          <p><button class="primary" id="appealBtn">إرسال الاستئناف</button></p>
+        </div>`);
+      $("appealBtn").onclick = async () => {
+        const txt = $("appealTxt").value.trim();
+        if(txt.length < 10) return say("اكتب شرحاً أوضح (10 أحرف على الأقل)");
+        await run(db.from("private_info").update({ appeal_note: txt.slice(0,600) }).eq("id", me.id));
+        await run(db.rpc("resubmit"));
+        say("تم إرسال الاستئناف للمراجعة");
+        await load();
+      };
+    }catch(e){}
+  };
+})();
+
+/* ===== 5) ترتيب الخدمات حسب الاهتمامات ===== */
+(function(){
+  if(typeof market === "undefined") return;
+  const _market = market;
+  market = async () => {
+    await _market();
+    if(!me || !db) return;
+    try{
+      const ids = await run(db.rpc("feed_services_for_me", { lim: 20 }));
+      if(!ids?.length) return;
+      const top = await run(db.from("services")
+        .select("*,profiles(name,rating,rating_n)")
+        .in("id", ids.map(x => x.id)));
+      const map = new Map(top.map(x => [String(x.id), x]));
+      const ordered = ids.map(i => map.get(String(i.id))).filter(Boolean);
+      if(ordered.length && typeof services !== "undefined"){
+        services = ordered.concat(services.filter(s => !ordered.find(o => o.id === s.id)));
+        draw();
+      }
+    }catch(e){}
+  };
+})();
+
+/* ===== 6) إشعارات فورية (توست + عنوان التاب) ===== */
+(function(){
+  if(typeof db === "undefined" || !db) return;
+  let baseTitle = document.title;
+  let unreadCount = 0;
+  function bumpTitle(n){
+    document.title = n > 0 ? `(${n}) ${baseTitle}` : baseTitle;
+  }
+  function toastNotify(text){
+    const b = $("toast"); if(!b) return;
+    b.textContent = text;
+    b.hidden = false;
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => b.hidden = true, 5000);
+  }
+  setTimeout(() => {
+    if(window._notifyHooked) return;
+    window._notifyHooked = true;
+    try{
+      db.channel("dms-notify")
+        .on("postgres_changes",
+          { event: "INSERT", schema: "public", table: "dms" },
+          p => {
+            const m = p.new;
+            if(!me || m.receiver !== me.id) return;
+            unreadCount++;
+            bumpTitle(unreadCount);
+            toastNotify(`💬 رسالة جديدة: ${(m.body || "").slice(0, 60)}`);
+          }
+        ).subscribe();
+    }catch(e){}
+  }, 1500);
+  if(typeof show === "function"){
+    const _show = show;
+    show = v => {
+      _show(v);
+      if(v === "msg"){ unreadCount = 0; bumpTitle(0); }
+    };
+  }
+})();
+
+/* ===== 7) حفظ QR بعد إرسال وثائق التوثيق ===== */
+(function(){
+  const f = document.getElementById("vForm");
+  if(!f) return;
+  const prev = f.onsubmit;
+  if(typeof prev !== "function") return;
+  f.onsubmit = async e => {
+    await prev.call(f, e);
+    if(typeof window._saveQr === "function") await window._saveQr();
+  };
+})();
+</script>
 </body></html>
