@@ -170,13 +170,13 @@
 <div id="modalRoot"></div>
 <div id="toast" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 // ============================================================================
 // 1. الإعدادات العامة (ضع رابط مشروع Supabase ومفتاح Anon Key هنا)
 // ============================================================================
-const SB_URL = "https://PROJECT.supabase.co";
-const SB_KEY = "KEY";
+const SB_URL = "https://ujwgbhxkzxsyprjzhbqg.supabase.co";
+const SB_KEY = "sb_publishable_HMyAa6gMrVlG-F2ghmThMA_SOK3NYUp";
 const db = (SB_URL.includes("PROJECT") || !window.supabase) ? null : window.supabase.createClient(SB_URL, SB_KEY);
 
 const $ = id => document.getElementById(id);
