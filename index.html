@@ -1,103 +1,196 @@
-<!-- THIQA UI v2 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ثقة | Thiqa</title>
 <style>
-#nav{grid-template-columns:repeat(5,1fr)}
-#guestActions,#topMsgBtn,.pillars,.heroStats{display:none!important}
-.heroCard{padding:24px 20px}
-#hq{width:100%;padding:13px;border-radius:14px;border:0;font:inherit;position:relative;z-index:1;margin-bottom:12px;background:#fff;color:#0b132b}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-#vForm{counter-reset:s}
-#vForm label{counter-increment:s;background:var(--surface);border-radius:14px;padding:12px}
-#vForm label>span::before{content:counter(s) ". "}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0b132b;--mut:#66708a;--main:#0f766e;--line:#e3e7ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f1f;--card:#141b30;--ink:#eef1f8;--mut:#9aa4bd;--line:#26304a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.6}
+header,main{max-width:720px;margin:auto;padding:12px 16px}main{padding-bottom:90px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.hero{background:linear-gradient(135deg,#0b132b,#0f766e);color:#fff;border:0;padding:28px 20px}
+input,textarea,select,button{font:inherit;border-radius:12px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input,textarea,select{width:100%;margin-bottom:10px}
+button{cursor:pointer}.pri{background:var(--main);color:#fff;border:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.mut{color:var(--mut);font-size:14px}
+nav{position:fixed;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line)}
+nav button{border:0;border-radius:0;padding:12px 2px;font-size:13px}nav .on{color:var(--main);font-weight:800}
+#toast{position:fixed;top:12px;inset-inline:16px;background:#0b132b;color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:9}
 </style>
+</head>
+<body>
+<header><span>ثقة</span><button id="lg">EN</button></header>
+<main id="app"></main><nav id="nav"></nav><div id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-(() => {
-const FEE = 25; // خليها 25 لحد ما تتعدّل قاعدة البيانات، وبعدها 15
-const tr = a => a[L];
+const db = supabase.createClient("https://PROJECT.supabase.co", "KEY");
+let L = 0, me = null, view = "home", peer = null, chat = [], timer;
+const $ = id => document.getElementById(id);
+const t = (a, e) => L ? e : a;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const toast = m => { $("toast").textContent = m; $("toast").hidden = false; setTimeout(() => $("toast").hidden = true, 3500); };
+const ok = r => { if (r.error) { toast(r.error.message); throw r.error; } return r.data; };
+const btn = (act, label, id = "", cls = "") => `<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const card = h => `<div class="card">${h}</div>`;
+const field = (n, ph, type = "text") => `<input name="${n}" type="${type}" placeholder="${ph}" required>`;
+const form = (id, inner, label) => `<form class="card" id="${id}">${inner}<button class="pri">${label}</button></form>`;
+const is = role => me?.status === "approved" && me.role === role;
+const CATS = { eng:["هندسة","Engineering"], design:["تصميم","Design"], code:["برمجة","Code"], video:["فيديو","Video"], write:["كتابة","Writing"], trans:["ترجمة","Translation"] };
+const ST = { requested:["بانتظار البائع","Requested"], active:["قيد التنفيذ","Active"], delivered:["تم التسليم","Delivered"], completed:["مكتمل","Completed"], cancelled:["ملغى","Cancelled"], disputed:["نزاع","Disputed"] };
 
-/* إصلاح الرسائل غير المقروءة */
-if (db) {
-  const rpc = db.rpc.bind(db);
-  db.rpc = (...a) => { const q = rpc(...a); if (!q.catch) q.catch = f => q.then(x => x, f); return q; };
+async function loadMe() {
+  const { data } = await db.auth.getSession();
+  me = data.session ? ok(await db.rpc("my_profile"))[0] ?? null : null;
+}
+async function go(v) {
+  view = v; clearInterval(timer);
+  $("nav").innerHTML = [["home","🏠",t("الرئيسية","Home")],["explore","🔍",t("استكشاف","Explore")],["ai","✨",t("المساعد","AI")],["msg","💬",t("الرسائل","Chats")],["me","👤",t("حسابي","Account")]]
+    .map(([k,i,n]) => `<button data-act="go" data-id="${k}" class="${k === v ? "on" : ""}">${i}<br>${n}</button>`).join("");
+  if (["ai","msg"].includes(v) && !me) return go("me");
+  const html = await V[v]();
+  if (view === v) $("app").innerHTML = html;
 }
 
-/* شريط من 5 أزرار، والمزادات مخفية */
-const pick = k => NAV_ITEMS.find(x => x[0] === k);
-NAV_ITEMS.splice(0, NAV_ITEMS.length, ...["home","svc","ai","msg","me"].map(pick));
-T.vSvc = ["استكشاف","Explore","Explorer"];
-const nav0 = renderNav;
-renderNav = () => { nav0(); if (view === "jobs") document.querySelector('#nav [data-view="svc"]')?.classList.add("act"); };
-for (const v of ["svc","jobs"]) $("view-" + v).insertAdjacentHTML("afterbegin",
-  '<div class="chips"><button class="btn btn-soft" data-view="svc" data-t="svc"></button><button class="btn btn-soft" data-view="jobs" data-t="jobs"></button></div>');
+const V = {
+  home: async () => `<div class="card hero"><h1>${t("مستقلون بوثائق مُراجَعة","Freelancers with reviewed documents")}</h1>
+    <p>${t("منراجع هوية وشهادة كل بائع يدوياً.","We manually review each seller's ID and degree.")}</p>${btn("go",t("استكشف الخدمات","Explore"),"explore")}</div>
+    ${card(t("اختار البائع ← اتفقوا ← استلم وقيّم","Choose → Agree → Receive and rate"))}
+    ${card(`<span class="mut">${t("فترة تجريبية: المنصة ما بتستلم ولا بتحجز مصاري، وما بتضمن الدفع.","Trial period: the platform does not hold or guarantee money.")}</span>`)}`,
 
-/* الرئيسية */
-const hero = document.querySelector(".heroCard");
-hero.querySelector("p").insertAdjacentHTML("afterend", '<input id="hq" type="search">');
-hero.insertAdjacentHTML("afterend", '<div class="chips" id="hCats"></div>');
-const people = $("people"), title = people.previousElementSibling;
-$("hCats").after(title, people);
-people.insertAdjacentHTML("afterend", '<div class="card" id="how"></div>');
-$("hq").onkeydown = e => {
-  if (e.key !== "Enter") return;
-  $("q").value = e.target.value; $("searchBar").hidden = false; show("svc"); drawServices();
+  explore: async () => {
+    const s = ok(await db.from("services").select("*,p:profiles!seller(name)").eq("active", true).order("id", { ascending: false }).limit(50));
+    const j = ok(await db.from("jobs").select("*").eq("open", true).order("id", { ascending: false }).limit(50));
+    const r = ok(await db.from("reviews").select("seller,stars"));
+    const pr = me ? ok(await db.from("proposals").select("*,p:profiles!seller(name)")) : [];
+    const rate = id => { const x = r.filter(v => v.seller === id); return x.length ? "★ " + (x.reduce((a, v) => a + v.stars, 0) / x.length).toFixed(1) : t("جديد","New"); };
+    let h = "";
+    if (is("seller")) h += form("fService", field("title",t("عنوان الخدمة","Service title")) + field("details",t("التفاصيل","Details")) +
+      `<select name="category">${Object.entries(CATS).map(([k,v]) => `<option value="${k}">${v[L]}</option>`).join("")}</select>` + field("price","$","number"), t("انشر خدمة","Publish"));
+    if (is("buyer")) h += form("fJob", field("title",t("شو المطلوب؟","What do you need?")) + field("details",t("التفاصيل","Details")) + field("budget","$","number"), t("انشر طلب","Post job"));
+    h += `<h2>${t("الخدمات","Services")}</h2>` + (s.map(x => card(`<b>${esc(x.title)}</b> — $${x.price}<p>${esc(x.details)}</p>
+      <div class="mut">${esc(CATS[x.category]?.[L])} · ${esc(x.p?.name)} · ${rate(x.seller)}</div>
+      <div class="row">${is("buyer") ? btn("order",t("اطلب","Order"),x.id,"pri") : ""}${me && me.id !== x.seller ? btn("chat",t("راسل","Message"),x.seller) : ""}</div>`)).join("") || card(t("لسا ما في خدمات","No services yet")));
+    h += `<h2>${t("طلبات العمل","Jobs")}</h2>` + (j.map(x => card(`<b>${esc(x.title)}</b> — $${x.budget}<p>${esc(x.details)}</p>
+      ${is("seller") ? btn("offer",t("قدّم عرض","Send offer"),x.id,"pri") + " " + btn("chat",t("راسل","Message"),x.buyer) : ""}
+      ${pr.filter(p => p.job_id === x.id).map(p => `<p>${esc(p.p?.name)} · $${p.price} · ${esc(p.note)} ${x.buyer === me.id ? btn("accept",t("قبول","Accept"),p.id) + btn("chat",t("راسل","Message"),p.seller) : ""}</p>`).join("")}`)).join("") || card(t("لسا ما في طلبات","No jobs yet")));
+    return h;
+  },
+
+  ai: async () => chat.map(m => card(`<b>${m.role === "user" ? t("أنت","You") : "✨"}</b><p>${esc(m.text)}</p>`)).join("") +
+    form("fAi", field("q",t("اسأل المساعد","Ask the assistant")), t("إرسال","Send")) +
+    (is("buyer") ? form("fDraft", field("q",t("وصاف شغلك وأنا بصيغ الطلب","Describe your need")), t("صيغ الطلب","Draft job")) : ""),
+
+  msg: async () => {
+    const m = ok(await db.from("messages").select("*,s:profiles!sender(name),r:profiles!receiver(name)").order("id", { ascending: false }).limit(200));
+    const seen = new Map();
+    for (const x of m) { const id = x.sender === me.id ? x.receiver : x.sender; if (!seen.has(id)) seen.set(id, x); }
+    return [...seen].map(([id,x]) => card(`<b>${esc(x.sender === me.id ? x.r?.name : x.s?.name)}</b> ${!x.read && x.receiver === me.id ? "🔴" : ""}<p>${esc(x.body)}</p>${btn("chat",t("فتح","Open"),id)}`)).join("") || card(t("ما في رسائل","No messages"));
+  },
+
+  chat: async () => `<div id="thread">${await thread()}</div>` + form("fMsg", field("body",t("اكتب رسالة","Message")), t("إرسال","Send")),
+
+  me: async () => {
+    const terms = card(`<details><summary>${t("الشروط والخصوصية (مسودة)","Terms and privacy (draft)")}</summary><p>${t("وثائقك بتتخزن بمكان خاص، وبتراجعها الإدارة يدوياً (روابط مؤقتة عبر تلغرام). رسائل المساعد بتروح لخدمة Gemini من Google، فما تكتب فيها معلومات خاصة. العمولة المخطط لها 15% ومش عم تنقبض بالفترة التجريبية. فيك تطلب حذف حسابك ووثائقك من الإدارة.","Documents are stored privately and reviewed manually (temporary links via Telegram). Assistant messages are sent to Google Gemini; do not include private data. The planned 15% fee is not collected during the trial. You may ask the admin to delete your account and documents.")}</p></details>`);
+    if (!me) return form("fIn", field("email","Email","email") + field("password",t("كلمة السر","Password"),"password"), t("دخول","Log in")) +
+      form("fUp", field("name",t("الاسم متل ما هو بالهوية","Name as on ID")) + field("email","Email","email") + `<input name="password" type="password" minlength="8" placeholder="${t("كلمة سر (8 أحرف أو أكثر)","Password (8+)")}" required>` +
+      `<select name="role"><option value="buyer">${t("مشتري","Buyer")}</option><option value="seller">${t("بائع (لازم شهادة)","Seller (degree required)")}</option></select>` +
+      `<label class="mut"><input type="checkbox" required style="width:auto"> ${t("موافق على الشروط والخصوصية تحت","I accept the terms below")}</label>`, t("إنشاء حساب","Sign up")) + terms;
+    let h = card(`<b>${esc(me.name)}</b> · ${me.role === "seller" ? t("بائع","Seller") : t("مشتري","Buyer")}<br>${({new:t("غير موثّق","Not verified"),pending:t("قيد المراجعة","Under review"),approved:t("وثائق مُراجَعة ✅","Documents reviewed ✅"),rejected:t("مرفوض: ","Rejected: ") + esc(me.reason)})[me.status]}<br>${btn("out",t("خروج","Log out"))}`);
+    if (["new","rejected"].includes(me.status)) {
+      const docs = [["id_front",t("الهوية: الوجه","ID front")],["id_back",t("الهوية: الظهر","ID back")],["selfie",t("سيلفي مع الهوية وورقة عليها الرمز","Selfie with ID and code")],
+        ...(me.role === "seller" ? [["degree",t("الشهادة","Degree")],["degree_selfie",t("سيلفي مع الشهادة","Selfie with degree")]] : [])];
+      h += form("fDocs", `<p><b>${t("رمزك: ","Your code: ")}${me.id.slice(-4).toUpperCase()}</b></p>` +
+        docs.map(([n,l]) => `<label>${l}<input type="file" name="${n}" accept="image/jpeg,image/png,image/webp${n === "degree" ? ",application/pdf" : ""}" required></label>`).join(""), t("أرسل للمراجعة","Submit"));
+    }
+    const o = ok(await db.from("orders").select("*,b:profiles!buyer(name),s:profiles!seller(name)").order("id", { ascending: false }));
+    const rv = ok(await db.from("reviews").select("order_id"));
+    h += `<h2>${t("طلباتي","My orders")}</h2>` + (o.map(x => {
+      const sell = x.seller === me.id, a = (s, l) => btn("st", l, x.id + ":" + s);
+      let acts = "";
+      if (x.status === "requested") acts = (sell ? a("active",t("قبول","Accept")) : "") + a("cancelled",t("إلغاء","Cancel"));
+      if (x.status === "active" && sell) acts = a("delivered",t("سلّمت","Delivered"));
+      if (x.status === "delivered" && !sell) acts = a("completed",t("استلمت","Received"));
+      if (["active","delivered"].includes(x.status)) acts += a("disputed",t("فتح نزاع","Dispute"));
+      if (x.status === "completed" && !sell && !rv.some(r => r.order_id === x.id)) acts = btn("rate",t("قيّم","Rate"),x.id + ":" + x.seller);
+      return card(`<b>${esc(x.title)}</b> — $${x.price}<div class="mut">${esc(sell ? x.b?.name : x.s?.name)} · ${ST[x.status][L]}</div><div class="row">${acts}${btn("chat",t("راسل","Message"),sell ? x.buyer : x.seller)}</div>`);
+    }).join("") || card(t("ما في طلبات","No orders")));
+    return h + terms;
+  }
 };
 
-/* الإعدادات داخل حسابي */
-$("view-me").insertAdjacentHTML("afterbegin",
-  '<div class="card"><div class="chips" id="prefs"></div><div class="chips" id="myAuth"><button class="btn btn-primary" id="mUp" data-t="signup"></button><button class="btn btn-soft" id="mIn" data-t="login"></button></div></div>');
-$("prefs").append($("lang"), $("themeBtn"));
-$("mUp").onclick = () => openAuth("up");
-$("mIn").onclick = () => openAuth("in");
-const syncAuth = () => $("myAuth").hidden = $("guestActions").hidden;
-new MutationObserver(syncAuth).observe($("guestActions"), { attributes: true });
-syncAuth();
-
-/* التوثيق: بلا فيديو، مع رمز، وإصلاح المشتري */
-document.querySelector('#vForm [name="video"]').closest("label").remove();
-$("vForm").insertAdjacentHTML("beforebegin", '<p id="kcode" style="font-weight:800;color:var(--trust)"></p>');
-const syncDocs = () => {
-  $("sDocs").querySelectorAll("input").forEach(i => i.disabled = $("sDocs").hidden);
-  if (me) $("kcode").textContent = tr(["بالسيلفي احمل هويتك وورقة مكتوب عليها: ","In your selfie, hold your ID and a paper with: ","Sur le selfie, tenez votre carte et un papier avec : "]) + me.id.slice(-4).toUpperCase();
-};
-new MutationObserver(syncDocs).observe($("sDocs"), { attributes: true });
-syncDocs();
-
-/* سبب الرفض */
-$("notice").insertAdjacentHTML("afterend", '<p id="why" style="color:var(--red)"></p>');
-new MutationObserver(() => {
-  $("why").textContent = me?.status === "rejected" && me.rejection_reason ? t("rejectReason") + ": " + me.rejection_reason : "";
-}).observe($("notice"), { childList: true });
-
-/* النصوص */
-Object.assign(T, {
-  title: ["مستقلون بوثائق مُراجَعة","Freelancers with reviewed documents","Des freelances aux documents vérifiés"],
-  lead: ["منراجع هوية وشهادة كل بائع يدوياً.","We manually review every seller's ID and degree.","Nous vérifions manuellement l'identité et le diplôme de chaque vendeur."],
-  consent: ["بإرسال الوثائق، بتوافق إنو الإدارة تراجعها يدوياً.","By sending documents you agree to a manual review.","En envoyant vos documents, vous acceptez une vérification manuelle."],
-  r1: [`عمولة المنصة ${FEE}%.`,`Platform fee ${FEE}%.`,`Commission ${FEE} %.`]
-});
-const faq = document.querySelectorAll("details.faq");
-const setFaq = (i, q, a) => { faq[i].querySelector("summary").textContent = q; faq[i].querySelector("p").textContent = a; };
-function apply(){
-  all("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
-  document.querySelector(".heroBadge").textContent = tr(["منصة عمل حر عربية","Arab freelance platform","Plateforme freelance arabe"]);
-  $("hq").placeholder = tr(["شو الخدمة يلي بدك ياها؟","What service do you need?","Quel service cherchez-vous ?"]);
-  $("hCats").innerHTML = ["eng","design","code","video","write","trans"].map(k => `<button type="button" class="catChip" data-hc="${k}">${CATS[k][0]} ${CATS[k][L+1]}</button>`).join("");
-  $("hCats").querySelectorAll("[data-hc]").forEach(b => b.onclick = async e => {
-    e.stopPropagation(); $("fc").value = b.dataset.hc; await loadCategories(); show("svc"); drawServices();
-  });
-  $("how").textContent = tr(["كيف بتشتغل: ١. اختار البائع ← ٢. اتفقوا ← ٣. استلم وقيّم","How it works: 1. Choose → 2. Agree → 3. Receive and rate","Comment ça marche : 1. Choisir → 2. Convenir → 3. Recevoir et noter"]);
-  setFaq(0, tr(["كيف بتتأكدوا من البائعين؟","How are sellers checked?","Comment les vendeurs sont-ils vérifiés ?"]), tr(["منراجع الهوية والشهادة يدوياً. المراجعة ما بتضمن جودة الشغل ولا المبلغ.","We review ID and degree manually. This does not guarantee work quality or payment.","Vérification manuelle, sans garantie sur le travail ou le paiement."]));
-  setFaq(2, tr(["ما هي عمولة المنصة؟","What is the fee?","Quelle est la commission ?"]), t("r1"));
-  document.querySelector("#safetyStrip span").textContent = tr(["خلّي التواصل والاتفاق داخل ثقة.","Keep chat and agreements on Thiqa.","Gardez vos échanges sur Thiqa."]);
+async function thread() {
+  const m = ok(await db.from("messages").select("*").or(`sender.eq.${peer},receiver.eq.${peer}`).order("id", { ascending: false }).limit(50));
+  await db.rpc("mark_read", { other: peer });
+  return m.reverse().map(x => card(`<span class="mut">${x.sender === me.id ? t("أنت","You") : "←"}</span><br>${esc(x.body)}`)).join("");
 }
-const lang0 = lang;
-lang = () => { lang0(); apply(); };
 
-/* حاسبة العمولة */
-$("sp").addEventListener("input", () => {
-  const v = +$("sp").value || 0;
-  if (v >= 20) $("svcFeeCalc").textContent = `العمولة (${FEE}%): $${(v*FEE/100).toFixed(2)} · صافي ربحك: $${(v*(100-FEE)/100).toFixed(2)}`;
+const A = {
+  go: id => go(id),
+  chat: async id => { peer = id; await go("chat"); timer = setInterval(async () => { const h = await thread(); if ($("thread")) $("thread").innerHTML = h; }, 6000); },
+  order: async id => { ok(await db.rpc("order_service", { sid: +id })); toast(t("انبعت الطلب","Order sent")); go("me"); },
+  offer: async id => {
+    const price = +prompt(t("سعرك بالدولار","Your price $")); if (!price) return;
+    const note = prompt(t("ملاحظة","Note")) || "";
+    ok(await db.from("proposals").insert({ job_id: +id, price, note })); go("explore");
+  },
+  accept: async id => { ok(await db.rpc("accept_proposal", { pid: +id })); go("me"); },
+  st: async v => { const [id, s] = v.split(":"); if (!confirm(t("أكيد؟","Sure?"))) return; ok(await db.rpc("set_order", { oid: +id, s })); go("me"); },
+  rate: async v => {
+    const [id, seller] = v.split(":"), stars = +prompt(t("من 1 لـ 5","1 to 5")); if (!stars) return;
+    ok(await db.from("reviews").insert({ order_id: +id, seller, stars, comment: prompt(t("تعليق","Comment")) || "" })); go("me");
+  },
+  out: async () => { await db.auth.signOut(); me = null; chat = []; go("home"); }
+};
+
+async function ask(body) {
+  const { data, error } = await db.functions.invoke("bot", { body });
+  if (error) { toast(t("المساعد مش متاح هلق","Assistant unavailable")); throw error; }
+  return data;
+}
+const F = {
+  fIn: async d => { ok(await db.auth.signInWithPassword(d)); await loadMe(); go("me"); },
+  fUp: async d => {
+    const r = ok(await db.auth.signUp({ email: d.email, password: d.password, options: { data: { name: d.name, role: d.role } } }));
+    if (!r.session) return toast(t("افحص إيميلك لتأكيد الحساب","Check your email"));
+    await loadMe(); go("me");
+  },
+  fDocs: async (d, form) => {
+    for (const i of form.querySelectorAll("input[type=file]")) {
+      const f = i.files[0];
+      if (f.size > 5242880) return toast(t("كل ملف أقل من 5MB","Max 5MB per file"));
+      ok(await db.storage.from("docs").upload(`${me.id}/${i.name}`, f, { upsert: true, contentType: f.type }));
+    }
+    ok(await db.rpc("submit_verification")); await loadMe(); go("me");
+  },
+  fService: async d => { ok(await db.from("services").insert(d)); go("explore"); },
+  fJob: async d => { ok(await db.from("jobs").insert(d)); go("explore"); },
+  fMsg: async (d, form) => { ok(await db.rpc("send_dm", { other: peer, msg: d.body })); form.reset(); $("thread").innerHTML = await thread(); },
+  fAi: async d => {
+    const next = [...chat, { role: "user", text: d.q }];
+    const r = await ask({ chat: next }); chat = [...next, { role: "model", text: r.text }]; go("ai");
+  },
+  fDraft: async d => {
+    const r = await ask({ ai: d.q }); await go("explore");
+    const f = $("fJob"); if (!f) return;
+    for (const k of ["title","details","budget"]) f.elements[k].value = r[k] ?? "";
+    f.scrollIntoView();
+  }
+};
+
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) A[b.dataset.act](b.dataset.id); });
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, b = f.querySelector("button.pri"); b.disabled = true;
+  try { await F[f.id](Object.fromEntries(new FormData(f)), f); } finally { b.disabled = false; }
 });
-
-lang(); renderNav();
-})();
+$("lg").onclick = () => {
+  L = 1 - L; document.documentElement.lang = L ? "en" : "ar"; document.documentElement.dir = L ? "ltr" : "rtl";
+  $("lg").textContent = L ? "ع" : "EN"; view === "chat" ? A.chat(peer) : go(view);
+};
+(async () => { await loadMe(); go("home"); })();
 </script>
+</body>
+</html>
