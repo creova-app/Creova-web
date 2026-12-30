@@ -4,40 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <title>ثقة | THIQA — منصة العمل الحر الموثوق والمزادات المحمية</title>
-  <meta name="description" content="منصة عربية للعمل الحر الموثوق: توثيق يدوي للشهادات والهويات، 12 قطاعاً، أسعار حسب ميزانية المشتري، مزادات محمية بعلامة مائية، وغرفة صفقة متكاملة.">
+  <meta name="description" content="منصة ثقة للعمل الحر الموثوق: مستقلون موثقو الهوية والشهادة والجامعة، مزادات محمية بدون عمولة بيع، وغرفة صفقة تضمن حق البائع والمشتري.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0d9488">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="THIQA">
+  <meta property="og:title" content="ثقة | THIQA — منصة العمل الحر الموثوق">
+  <meta property="og:description" content="تعاقد مع مستقلين موثقين بالهوية والشهادة الجامعية، وشارك في مزادات محمية تضمن حق الطرفين.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 2L38 7V19C38 30 30 38 22 42C14 38 6 30 6 19V7L22 2Z' fill='%230d9488'/%3E%3Cpath d='M15 22L20 27L30 16' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg:#f4f6fa; --card:#fff; --ink:#0b132b; --mut:#64748b; --line:#e2e8f0;
-      --brand:#0d9488; --brand-hover:#0f766e; --brand-light:#ccfbf1;
-      --navy:#0b132b; --gold:#f59e0b; --gold-light:#fef3c7;
-      --red:#ef4444; --red-light:#fee2e2; --green:#10b981;
-      --radius:20px; --sh:0 10px 30px -8px rgba(11,19,43,.09); --sh-lg:0 20px 45px -12px rgba(11,19,43,.18);
-      --tr:all .22s cubic-bezier(.4,0,.2,1);
-    }
-    [data-theme="dark"] {
-      --bg:#070b16; --card:#10172a; --ink:#f1f5f9; --mut:#94a3b8; --line:#1e293b;
-      --brand-light:#134e4a; --gold-light:#78350f; --red-light:#7f1d1d;
-      --sh:0 10px 30px -8px rgba(0,0,0,.45);
-    }
+    :root{--bg:#f4f6fa;--card:#fff;--ink:#0b132b;--mut:#64748b;--line:#e2e8f0;--brand:#0d9488;--brand-hover:#0f766e;--brand-light:#ccfbf1;--navy:#0b132b;--gold:#f59e0b;--gold-light:#fef3c7;--red:#ef4444;--red-light:#fee2e2;--radius:20px;--sh:0 10px 30px -8px rgba(11,19,43,.09);--sh-lg:0 20px 45px -12px rgba(11,19,43,.18);--tr:all .22s cubic-bezier(.4,0,.2,1)}
+    [data-theme="dark"]{--bg:#070b16;--card:#10172a;--ink:#f1f5f9;--mut:#94a3b8;--line:#1e293b;--brand-light:#134e4a;--gold-light:#78350f;--red-light:#7f1d1d;--sh:0 10px 30px -8px rgba(0,0,0,.45)}
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     [hidden]{display:none!important}
     body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.6;min-height:100vh;padding-bottom:96px;overflow-x:hidden}
     img{-webkit-user-drag:none;user-select:none}
-
-    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    [data-theme="dark"] header{background:rgba(16,23,42,.88)}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    [data-theme="dark"] header{background:rgba(16,23,42,.9)}
     .nav-wrap{max-width:1020px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
     .brand-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
     .brand-logo svg{width:38px;height:38px}
     .brand-title b{font-size:21px;font-weight:900;line-height:1;display:block}
     .brand-title span{font-size:10px;font-weight:800;letter-spacing:2.5px;color:var(--brand)}
     .hdr-actions{display:flex;align-items:center;gap:8px}
-
-    button,.btn{font-family:inherit;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:var(--tr);text-decoration:none}
-    button:hover,.btn:hover{border-color:var(--brand);transform:translateY(-1px)}
+    button,.btn{font-family:inherit;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:var(--tr)}
+    button:hover{border-color:var(--brand);transform:translateY(-1px)}
     button:disabled{opacity:.55;cursor:not-allowed;transform:none}
     .btn-pri{background:var(--brand);color:#fff;border:0;box-shadow:0 4px 14px rgba(13,148,136,.32)}
     .btn-pri:hover{background:var(--brand-hover)}
@@ -45,36 +40,30 @@
     .btn-red{background:var(--red);color:#fff;border:0}
     .btn-icon{width:38px;height:38px;padding:0;border-radius:50%}
     .btn-sm{padding:6px 12px;font-size:12px}
-
     main{max-width:1020px;margin:auto;padding:18px 14px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--sh);transition:var(--tr)}
-    .card:hover{border-color:rgba(13,148,136,.32)}
     .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
     @media(max-width:740px){.grid-2,.grid-3{grid-template-columns:1fr}}
-
-    .hero-box{background:linear-gradient(135deg,#0b132b 0%,#0f172a 45%,#0d9488 100%);color:#fff;border:0;padding:34px 24px;border-radius:26px;box-shadow:var(--sh-lg);position:relative;overflow:hidden}
+    .hero-box{background:linear-gradient(135deg,#0b132b 0%,#0f172a 45%,#0d9488 100%);color:#fff;border:0;padding:34px 24px;border-radius:26px;box-shadow:var(--sh-lg);margin-bottom:16px}
     .hero-box h1{font-size:27px;font-weight:900;line-height:1.25;margin:10px 0}
     .hero-box p{opacity:.9;font-size:14.5px;max-width:650px;margin-bottom:18px}
     .badge-top{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#5eead4}
     .hero-search{display:flex;gap:8px;background:rgba(255,255,255,.96);padding:6px;border-radius:16px}
     .hero-search input{flex:1;border:0;background:transparent;padding:9px 12px;font-family:inherit;font-size:14px;color:#0b132b;outline:none;font-weight:600}
     .hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12.5px;opacity:.92}
-
     .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
     .chips::-webkit-scrollbar{display:none}
     .chip{white-space:nowrap;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;cursor:pointer;flex-shrink:0}
     .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
     .hero-box .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2)}
     .hero-box .chip.on{background:#fff;color:var(--navy)}
-
     .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
     .badge-ok{background:var(--brand-light);color:var(--brand)}
     .badge-gold{background:var(--gold-light);color:#b45309}
     [data-theme="dark"] .badge-gold{color:#fcd34d}
     .badge-red{background:var(--red-light);color:var(--red)}
     .badge-gray{background:var(--line);color:var(--mut)}
-
     .mut{color:var(--mut)}
     .form-group{margin-bottom:12px}
     .form-group label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
@@ -82,47 +71,45 @@
     input:focus,textarea:focus,select:focus{border-color:var(--brand);background:var(--card)}
     .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     @media(max-width:560px){.field-row{grid-template-columns:1fr}}
-
+    .pw-wrap{position:relative}
+    .pw-wrap input{padding-inline-end:44px}
+    .pw-eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:4px;font-size:15px;cursor:pointer;color:var(--mut)}
+    .avatar-lg{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--brand);background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--brand);flex-shrink:0}
+    .avatar-sm{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid var(--brand);background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--brand);flex-shrink:0}
     .preview-box{position:relative;border-radius:14px;overflow:hidden;background:#0f172a;margin-bottom:10px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff}
-    .preview-box img,.preview-box video{width:100%;height:100%;object-fit:cover}
+    .preview-box img{width:100%;height:100%;object-fit:cover}
     .wm-overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(-30deg,transparent,transparent 48px,rgba(13,148,136,.08) 48px,rgba(13,148,136,.08) 64px)}
-    .wm-overlay span{background:rgba(11,19,43,.58);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px}
-
-    .upload-box{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;background:var(--bg);cursor:pointer;margin-bottom:10px}
+    .wm-overlay span{background:rgba(11,19,43,.58);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800}
+    .upload-box{border:2px dashed var(--line);border-radius:14px;padding:13px;text-align:center;background:var(--bg);cursor:pointer;margin-bottom:10px}
     .upload-box:hover{border-color:var(--brand)}
     .upload-box input{display:none}
     .sec-code{display:inline-block;font-size:28px;font-weight:900;letter-spacing:6px;color:var(--brand);background:var(--brand-light);padding:6px 20px;border-radius:14px;border:1px dashed var(--brand);margin:8px 0}
-
     .dock{position:fixed;bottom:10px;inset-inline:12px;max-width:660px;margin:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:50;box-shadow:var(--sh-lg)}
     [data-theme="dark"] .dock{background:rgba(16,23,42,.94)}
     .dock-btn{border:0;background:transparent;display:flex;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;color:var(--mut);border-radius:16px}
     .dock-btn svg{width:20px;height:20px;stroke-width:2.1}
     .dock-btn.on{background:var(--brand-light);color:var(--brand);font-weight:900}
-
     .chat-win{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:8px 4px;margin-bottom:10px}
     .bubble{max-width:82%;padding:9px 14px;border-radius:18px;font-size:13.5px;word-wrap:break-word}
     .b-me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
     .b-them{background:var(--bg);border:1px solid var(--line);align-self:flex-start;border-bottom-right-radius:4px}
-
     .stepper{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-    .step{flex:1;min-width:90px;text-align:center;font-size:11.5px;font-weight:800;padding:6px 8px;border-radius:10px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+    .step{flex:1;min-width:85px;text-align:center;font-size:11.5px;font-weight:800;padding:6px 8px;border-radius:10px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
     .step.done{background:var(--brand-light);color:var(--brand);border-color:var(--brand)}
-
     .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:14px}
     .modal{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:var(--sh-lg)}
     .modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-
     #toast{position:fixed;top:14px;inset-inline:16px;max-width:480px;margin:auto;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:700;text-align:center;z-index:1000;box-shadow:var(--sh-lg)}
-    .demo-banner{background:var(--gold-light);color:#92400e;text-align:center;font-size:12px;font-weight:800;padding:6px 12px;border-bottom:1px solid rgba(245,158,11,.35)}
-    [data-theme="dark"] .demo-banner{color:#fde68a}
-    .skill-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer;background:var(--bg)}
+    .skill-pill{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer;background:var(--bg)}
     .skill-pill.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-    .skill-pill.locked{opacity:.45;cursor:not-allowed}
+    .site-footer{max-width:1020px;margin:24px auto 0;padding:18px 16px;text-align:center;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line)}
+    .site-footer a{color:var(--brand);font-weight:700;text-decoration:none;cursor:pointer;margin:0 8px}
   </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"THIQA","url":"https://web.creova-app.workers.dev"}
+  </script>
 </head>
 <body>
-
-<div id="demoBanner" class="demo-banner" hidden>وضع المعاينة التفاعلية — اربط مفاتيح Supabase داخل الكود لتفعيل قاعدة البيانات الحية</div>
 
 <header>
   <div class="nav-wrap">
@@ -132,10 +119,10 @@
         <path d="M22 2L38 7V19C38 30 30 38 22 42C14 38 6 30 6 19V7L22 2Z" fill="url(#sg)"/>
         <path d="M15 22L20 27L30 16" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div class="brand-title"><b>ثقة</b><span>THIQA TRUST</span></div>
+      <div class="brand-title"><b id="brandName">ثقة</b><span>THIQA TRUST</span></div>
     </div>
     <div class="hdr-actions">
-      <button class="btn-icon" id="themeBtn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+      <button class="btn-icon" id="themeBtn" onclick="toggleTheme()">🌙</button>
       <button class="btn-icon" id="langBtn" onclick="toggleLang()" style="font-size:11px;font-weight:900">EN</button>
       <div id="authHeaderZone"></div>
     </div>
@@ -144,26 +131,32 @@
 
 <main id="app"></main>
 
+<footer class="site-footer">
+  <span id="footCopy"></span>
+  <a id="footPriv" onclick="openLegalModal('privacy')"></a>
+  <a id="footTerms" onclick="openLegalModal('terms')"></a>
+</footer>
+
 <nav class="dock">
   <button class="dock-btn" data-v="home" onclick="nav('home')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10L12 3L21 10V20A1 1 0 0 1 20 21H4A1 1 0 0 1 3 20Z"/><path d="M9 21V12H15V21"/></svg>
-    <span data-i="home">الرئيسية</span>
+    <span data-i="home"></span>
   </button>
   <button class="dock-btn" data-v="explore" onclick="nav('explore')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21L16.5 16.5"/></svg>
-    <span data-i="explore">السوق</span>
+    <span data-i="explore"></span>
   </button>
   <button class="dock-btn" data-v="ai" onclick="nav('ai')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5Z"/></svg>
-    <span data-i="ai">المساعد</span>
+    <span data-i="ai"></span>
   </button>
   <button class="dock-btn" data-v="chat" onclick="nav('chat')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15A2 2 0 0 1 19 17H7L3 21V5A2 2 0 0 1 5 3H19A2 2 0 0 1 21 5Z"/></svg>
-    <span data-i="chats">الرسائل</span>
+    <span data-i="chats"></span>
   </button>
   <button class="dock-btn" data-v="me" onclick="nav('me')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21A8 8 0 0 1 20 21"/></svg>
-    <span data-i="me">حسابي</span>
+    <span data-i="me"></span>
   </button>
 </nav>
 
@@ -173,11 +166,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 // ============================================================================
-// 1. الإعدادات العامة (ضع رابط مشروع Supabase ومفتاح Anon Key هنا)
+// 1. الإعدادات الحية (Supabase Live Connection)
 // ============================================================================
 const SB_URL = "https://ujwgbhxkzxsyprjzhbqg.supabase.co";
 const SB_KEY = "sb_publishable_HMyAa6gMrVlG-F2ghmThMA_SOK3NYUp";
-const db = (SB_URL.includes("PROJECT") || !window.supabase) ? null : window.supabase.createClient(SB_URL, SB_KEY);
+const db = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -191,8 +184,346 @@ let activePeer = null;
 let activeOrderRoom = null;
 let rtChannel = null;
 let countdownTimer = null;
+let pendingVerifyEmail = "";
+let exploreState = { tab:"services", cat:"", q:"" };
 
-// القطاعات الـ 12 الكاملة (عربي / إنجليزي / فرنسي) + التخصصات الفرعية
+// ============================================================================
+// 2. قاموس الترجمة الكامل 100% (AR / EN / FR — صفر نصوص مختلطة!)
+// ============================================================================
+const I18N = {
+  ar: {
+
+  postProjectCta: "أضف مشروعك",
+  liveAuctionsCta: "المزادات الحية",
+  browseServicesCta: "تصفّح الخدمات",
+  statsFreelancers: "مستقل موثّق",
+  statsServices: "خدمة جاهزة",
+  statsJobs: "مشروع مفتوح",
+  statsAuctions: "مزاد حي",
+  statsOrders: "صفقة مكتملة",
+  homeJobsTitle: "أحدث المشاريع المطلوبة من العملاء",
+  homeAuctionsTitle: "مزادات حية الآن",
+  viewAll: "عرض الكل",
+  viewProposals: "عرض العروض",
+  noProposalsYet: "لا توجد عروض مقدمة على هذا المشروع بعد.",
+  acceptProposal: "قبول العرض وفتح غرفة الاتفاق",
+  proposalAccepted: "تم قبول العرض ✓",
+  proposalsCountLbl: "عروض",
+  deadlineDaysLbl: "مدة التنفيذ (أيام)",
+  skillsNeededLbl: "المهارات المطلوبة (مفصولة بفاصلة)",
+  jobTitleLbl: "عنوان المشروع",
+  jobDetailsLbl: "تفاصيل المشروع والمتطلبات",
+  jobCatLbl: "القطاع",
+  jobBudgetLbl: "الميزانية المتوقعة (دولار — اختياري)",
+  closeJob: "إغلاق المشروع",
+  reopenJob: "إعادة فتح",
+  jobClosedMsg: "تم تحديث حالة المشروع",
+  offerPriceLbl: "سعر عرضك (دولار)",
+  offerDaysLbl: "مدة التسليم (أيام)",
+  offerNoteLbl: "اشرح خبرتك وكيف ستنفّذ المشروع",
+  bidsHistory: "سجل المزايدات",
+  noBidsYet: "كن أول من يزايد على هذا العمل!",
+  antiSnipeBadge: "حماية من القنص (+5د)",
+  zeroCommBadge: "عمولة 0% على البيع",
+  aucTitleLbl: "عنوان العمل أو الأصل الرقمي",
+  aucDetailsLbl: "وصف العمل ومحتويات الملف الأصلي",
+  aucDurLbl: "مدة المزاد (رسم نشر ثابت)",
+  aucStartLbl: "سعر البداية (دولار)",
+  aucBuyNowLbl: "سعر الشراء الفوري (اختياري)",
+  aucPreviewLbl: "صورة المعاينة (تُحمى تلقائياً بعلامة مائية)",
+  aucOriginalLbl: "الملف الأصلي (يُحفظ في خزنة خاصة لا تُفتح إلا بعد إتمام الصفقة)",
+  svcTitleLbl: "عنوان الخدمة",
+  svcDetailsLbl: "وصف الخدمة وما سيتسلمه العميل",
+  svcPriceLbl: "السعر الثابت (إن اخترت سعراً ثابتاً)",
+  svcDaysLbl: "مدة التسليم (أيام)",
+  svcCoverLbl: "صورة غلاف الخدمة (اختياري — بعلامة مائية)",
+  svcVideoLbl: "فيديو تعريفي قصير (اختياري — حتى 30 ثانية)",
+  saveBtn: "حفظ",
+  savedMsg: "تم الحفظ في قائمتك",
+  unsavedMsg: "تمت الإزالة من المحفوظات",
+  reportBtn: "إبلاغ",
+  reportTitle: "إبلاغ عن مخالفة",
+  reportReasonLbl: "سبب البلاغ (يُرسل فوراً لفريق الأمان)",
+  reportSent: "تم إرسال البلاغ لفريق الأمان ✓",
+  needApproveSeller: "هذه الميزة للمستقلين الموثّقين بعد موافقة الإدارة.",
+  needApproveBuyer: "لنشر مشروعك، يرجى تسجيل الدخول وتوثيق حسابك كعميل.",
+  myJobsTitle: "مشاريعي المفتوحة",
+  mySavedTitle: "المحفوظات",
+  yourBidLabel: "قيمة مزايدتك (دولار)",
+  projectOpenBadge: "مفتوح للعروض",
+  projectAssignedBadge: "تم تعيين مستقل",
+
+    brand:"ثقة", title:"ثقة | THIQA — منصة العمل الحر الموثوق والمزادات المحمية",
+    home:"الرئيسية", explore:"السوق", ai:"المساعد", chats:"الرسائل", me:"حسابي",
+    login:"تسجيل الدخول", signup:"إنشاء حساب", logout:"خروج", search:"بحث", loading:"جاري التحميل...",
+    heroBadge:"منصة العمل الحر الموثوق • 0% عمولة على المزادات",
+    heroTitle:"سوق العمل الحر الموثوق والمزادات المحمية",
+    heroSub:"وظّف مستقلين موثّقي الهوية والشهادة الجامعية في 12 مجالاً، اطلب عروضاً تناسب ميزانيتك، وشارك في مزادات محمية.",
+    searchPh:"ابحث عن خدمة، لوجو، مهندس، عقد، مزاد...", allCat:"الكل (30 خدمة)",
+    st1:"هويات وشهادات موثّقة", st2:"حماية كاملة للملفات والحقوق", st3:"استلام وتسليم موثّق", st4:"عروض تناسب ميزانيتك",
+    p1t:"1. مستقلون في تخصصهم الحقيقي", p1d:"كل محترف يُعتمد وفق شهادته الجامعية الفعلية لضمان جودة حقيقية.",
+    p2t:"2. مزادات محمية بدون عمولة بيع", p2d:"زايد بعدالة مع حفظ حقوق البائع والمشتري حتى اعتماد التسليم.",
+    p3t:"3. مساحة عمل آمنة لكل صفقة", p3d:"اتفاق واضح، تسليم منظم للنسخ، ودعم تحكيم سريع عند أي خلاف.",
+    feedTitle:"مجتمع ثقة والإنجازات", newPost:"+ نشر مشاركة", emptyFeed:"لا توجد منشورات بعد — كن أول من يشارك إنجازه.",
+    tabServices:"الخدمات", tabFreelancers:"المستقلون", tabAuctions:"المزادات", tabJobs:"المشاريع",
+    all12:"كل القطاعات (12)", byBudget:"حسب الميزانية", protected:"معاينة محمية", message:"رسالة", buyCustom:"اشترِ / خصّص",
+    addService:"+ أضف خدمة", addAuction:"+ إطلاق مزاد", addJob:"+ انشر مشروعاً", submitOffer:"قدّم عرضك",
+    bidNow:"زايد الآن", buyNow:"شراء فوري", highestBid:"أعلى مزايدة", bidsCount:"المزايدات", minInc:"أقل زيادة",
+    ended:"انتهى", trustScore:"مؤشر الثقة", verified:"موثّق", pending:"قيد المراجعة", rejected:"مرفوض", unverified:"غير موثّق",
+    sellerRole:"مستقل محترف (بائع)", buyerRole:"صاحب عمل (مشتري)", uni:"الجامعة", major:"التخصص الجامعي",
+    gradYear:"سنة التخرج", birthYear:"سنة الميلاد (خاصة)", bio:"نبذة مهنية", save:"حفظ التعديلات",
+    skillsLbl:"المهارات الفرعية المسموحة حسب شهادتك", skillsWait:"تُفتح المهارات فور اعتماد شهادتك من الإدارة.",
+    myOrders:"طلباتي وغرف الصفقات", noOrders:"لا توجد صفقات حالياً.", openRoom:"فتح غرفة الصفقة",
+    aiTitle:"مساعد ثقة الذكي", aiSub:"يصوغ طلباتك، يساعدك في التسعير، ويرشدك لأفضل طريقة تسليم.",
+    aiWelcome:"أهلاً بك! أنا مساعد ثقة الذكي. كيف أساعدك اليوم؟", aiPh:"اكتب استفسارك هنا...", send:"إرسال",
+    chatAuthTitle:"منطقة المحادثات الآمنة", chatAuthSub:"سجّل دخولك للوصول إلى رسائلك وغرف صفقاتك.",
+    chatProtected:"محمي ضد الأرقام والروابط", back:"رجوع", dmTitle:"الرسائل المباشرة",
+    dmEmpty:"لا توجد محادثات بعد. افتح أي خدمة لمراسلة البائع.", dmPh:"اكتب رسالتك داخل بيئة ثقة...",
+    joinTitle:"انضم إلى مجتمع ثقة", joinSub:"حساب موثّق • حماية كاملة • مزادات بدون عمولة بيع",
+    email:"البريد الإلكتروني", password:"كلمة السر", fullName:"الاسم الكامل كما في الهوية", roleLbl:"نوع الحساب",
+    pwRule:"كلمة السر (10 خانات على الأقل + رقم + رمز)", forgot:"نسيت كلمة السر؟",
+    verifyTitle:"فعّل بريدك الإلكتروني أولاً", verifyBody:"أرسلنا رابط تفعيل إلى بريدك (تفقّد مجلد Spam أيضاً). افتح الرابط ثم سجّل الدخول.",
+    resendBtn:"إعادة إرسال رابط التفعيل",
+    kycTitle:"طلب التوثيق والتدقيق اليدوي", kycNote:"اكتب هذا الرمز على ورقة واحمله مع الهوية في السيلفي:",
+    uploadAvatar:"صورة البروفايل الشخصية (إلزامية للبائع)", idFront:"1. وجه الهوية", idBack:"2. ظهر الهوية",
+    selfie:"3. سيلفي مع الهوية + الرمز", deg:"4. الشهادة الجامعية (صورة/PDF)", degSelfie:"5. سيلفي حاملاً الشهادة",
+    submitKyc:"إرسال الوثائق للمراجعة", noFreelancers:"لا يوجد مستقلون معتمدون بعد.",
+    footCopy:"© 2026 منصة ثقة | THIQA — جميع الحقوق محفوظة", privacy:"سياسة الخصوصية", terms:"الشروط والأحكام",
+    privBody:"نحترم خصوصيتك بالكامل. تُحفظ وثائق الهوية والشهادات داخل مساحة تخزين خاصة ومقفولة لا تُعرض للعامة، ولا نبيع بيانات المستخدمين لأي جهة خارجية.",
+    termsBody:"يلتزم المستخدم بتقديم بيانات وصور حقيقية وإتمام الاتفاق والتسليم داخل منصة ثقة دون تبادل وسائل تواصل خارجية للتهرب من الحماية.",
+    step1:"تم الطلب", step2:"قيد التنفيذ", step3:"تم التسليم", step4:"مكتمل",
+    noJobs:"لا توجد مشاريع مفتوحة حالياً.", noAuctions:"لا توجد مزادات نشطة حالياً.",
+    orderCustomTitle:"تخصيص الطلب", briefLbl:"ما المطلوب بالضبط أو التعديلات؟", budgetOpt:"ميزانيتك المقترحة ($) — اختياري",
+    sendOpenRoom:"إرسال وفتح غرفة الصفقة", resetTitle:"استعادة كلمة السر", resetSend:"إرسال رابط الاستعادة",
+    newPwTitle:"تعيين كلمة سر جديدة", savePw:"حفظ كلمة السر الجديدة",
+    msgLoggedIn:"تم تسجيل الدخول بنجاح ✓", msgVerifySent:"أرسلنا رابط التفعيل لبريدك الإلكتروني ✓",
+    msgBadCreds:"البريد أو كلمة السر غير صحيحة — أو اضغط «نسيت كلمة السر؟»",
+    msgNotConfirmed:"بريدك غير مفعّل بعد — اضغط إعادة إرسال رابط التفعيل",
+    msgSaved:"تم حفظ التعديلات بنجاح ✓", msgNeedLogin:"يرجى تسجيل الدخول أولاً",
+  },
+  en: {
+
+  postProjectCta: "Post a Project",
+  liveAuctionsCta: "Live Auctions",
+  browseServicesCta: "Browse Services",
+  statsFreelancers: "Verified Freelancers",
+  statsServices: "Active Services",
+  statsJobs: "Open Projects",
+  statsAuctions: "Live Auctions",
+  statsOrders: "Completed Deals",
+  homeJobsTitle: "Latest Client Projects",
+  homeAuctionsTitle: "Live Auctions Right Now",
+  viewAll: "View All",
+  viewProposals: "View Proposals",
+  noProposalsYet: "No proposals submitted for this project yet.",
+  acceptProposal: "Accept & Open Deal Room",
+  proposalAccepted: "Proposal Accepted ✓",
+  proposalsCountLbl: "proposals",
+  deadlineDaysLbl: "Delivery Duration (days)",
+  skillsNeededLbl: "Required Skills (comma-separated)",
+  jobTitleLbl: "Project Title",
+  jobDetailsLbl: "Project Details & Requirements",
+  jobCatLbl: "Sector",
+  jobBudgetLbl: "Expected Budget (USD — optional)",
+  closeJob: "Close Project",
+  reopenJob: "Reopen",
+  jobClosedMsg: "Project status updated",
+  offerPriceLbl: "Your Offer Price (USD)",
+  offerDaysLbl: "Delivery Time (days)",
+  offerNoteLbl: "Explain your experience and execution plan",
+  bidsHistory: "Bid History",
+  noBidsYet: "Be the first to bid on this item!",
+  antiSnipeBadge: "Anti-Sniping (+5m)",
+  zeroCommBadge: "0% Sale Commission",
+  aucTitleLbl: "Work or Digital Asset Title",
+  aucDetailsLbl: "Work Description & Original File Contents",
+  aucDurLbl: "Auction Duration (flat listing fee)",
+  aucStartLbl: "Starting Price (USD)",
+  aucBuyNowLbl: "Buy Now Price (optional)",
+  aucPreviewLbl: "Preview Image (auto-watermarked)",
+  aucOriginalLbl: "Original File (locked vault until deal completes)",
+  svcTitleLbl: "Service Title",
+  svcDetailsLbl: "Service Description & Deliverables",
+  svcPriceLbl: "Fixed Price (if fixed selected)",
+  svcDaysLbl: "Delivery Time (days)",
+  svcCoverLbl: "Cover Image (optional — watermarked)",
+  svcVideoLbl: "Short Intro Video (optional — up to 30s)",
+  saveBtn: "Save",
+  savedMsg: "Saved to your list",
+  unsavedMsg: "Removed from saved",
+  reportBtn: "Report",
+  reportTitle: "Report Violation",
+  reportReasonLbl: "Reason (sent immediately to Trust & Safety)",
+  reportSent: "Report sent to Trust & Safety ✓",
+  needApproveSeller: "This action is for verified freelancers after admin approval.",
+  needApproveBuyer: "Please sign in and verify your client account to post a project.",
+  myJobsTitle: "My Open Projects",
+  mySavedTitle: "Saved Items",
+  yourBidLabel: "Your Bid Amount (USD)",
+  projectOpenBadge: "Open for Offers",
+  projectAssignedBadge: "Assigned",
+
+    brand:"THIQA", title:"THIQA — Trusted Freelance Market & Protected Auctions",
+    home:"Home", explore:"Market", ai:"AI Studio", chats:"Messages", me:"Account",
+    login:"Log In", signup:"Sign Up", logout:"Log Out", search:"Search", loading:"Loading...",
+    heroBadge:"Trusted Freelance Platform • 0% Auction Commission",
+    heroTitle:"Verified Freelance Market & Protected Auctions",
+    heroSub:"Hire identity- and degree-verified freelancers across 12 sectors, request budget-friendly quotes, and join protected auctions.",
+    searchPh:"Search services, logo, engineer, contract, auction...", allCat:"All (30 Services)",
+    st1:"Verified IDs & Degrees", st2:"Full File & Rights Protection", st3:"Trackable Delivery", st4:"Flexible Budget Offers",
+    p1t:"1. Specialists in Their Real Field", p1d:"Every seller is approved strictly within their verified university degree.",
+    p2t:"2. Protected Auctions, 0% Sale Fee", p2d:"Fair bidding that protects both buyer and seller until delivery is approved.",
+    p3t:"3. Dedicated Order Workspace", p3d:"Clear scope, versioned deliveries, and fast arbitration when needed.",
+    feedTitle:"Community & Milestones", newPost:"+ New Post", emptyFeed:"No posts yet — be the first to share your milestone.",
+    tabServices:"Services", tabFreelancers:"Freelancers", tabAuctions:"Auctions", tabJobs:"Projects",
+    all12:"All Sectors (12)", byBudget:"By Budget", protected:"Protected Preview", message:"Message", buyCustom:"Order / Customize",
+    addService:"+ Add Service", addAuction:"+ Launch Auction", addJob:"+ Post Project", submitOffer:"Submit Proposal",
+    bidNow:"Place Bid", buyNow:"Buy Now", highestBid:"Top Bid", bidsCount:"Bids", minInc:"Min Increment",
+    ended:"Ended", trustScore:"Trust Score", verified:"Verified", pending:"Under Review", rejected:"Rejected", unverified:"Unverified",
+    sellerRole:"Freelancer (Seller)", buyerRole:"Client (Buyer)", uni:"University", major:"Major / Degree",
+    gradYear:"Graduation Year", birthYear:"Birth Year (Private)", bio:"Professional Bio", save:"Save Changes",
+    skillsLbl:"Allowed sub-skills based on your degree", skillsWait:"Skills unlock after admin verifies your degree.",
+    myOrders:"My Orders & Deal Rooms", noOrders:"No orders yet.", openRoom:"Open Deal Room",
+    aiTitle:"THIQA AI Assistant", aiSub:"Drafts briefs, suggests fair budgets, and guides safe delivery.",
+    aiWelcome:"Welcome! I am the THIQA AI Assistant. How can I help today?", aiPh:"Type your question...", send:"Send",
+    chatAuthTitle:"Protected Messaging", chatAuthSub:"Log in to access your messages and deal rooms.",
+    chatProtected:"Protected against phone/link leaks", back:"Back", dmTitle:"Direct Messages",
+    dmEmpty:"No messages yet. Open any service to contact a seller.", dmPh:"Write your message inside THIQA...",
+    joinTitle:"Join THIQA", joinSub:"Verified profiles • Full protection • 0% auction commission",
+    email:"Email Address", password:"Password", fullName:"Full Name (as on ID)", roleLbl:"Account Type",
+    pwRule:"Password (10+ chars, number & symbol)", forgot:"Forgot password?",
+    verifyTitle:"Verify your email first", verifyBody:"We sent a verification link to your inbox (check Spam too). Open it, then log in.",
+    resendBtn:"Resend verification link",
+    kycTitle:"Manual Verification Request", kycNote:"Write this code on paper and hold it with your ID in the selfie:",
+    uploadAvatar:"Profile Photo (Mandatory for Sellers)", idFront:"1. ID Front", idBack:"2. ID Back",
+    selfie:"3. Selfie with ID + Code", deg:"4. University Degree (Image/PDF)", degSelfie:"5. Selfie holding Degree",
+    submitKyc:"Submit Documents for Review", noFreelancers:"No verified freelancers yet.",
+    footCopy:"© 2026 THIQA Platform — All rights reserved", privacy:"Privacy Policy", terms:"Terms of Use",
+    privBody:"We respect your privacy. ID and degree documents are stored in private restricted storage and are never shared or sold.",
+    termsBody:"Users agree to provide authentic documents and complete agreements and deliveries inside the THIQA platform.",
+    step1:"Requested", step2:"In Progress", step3:"Delivered", step4:"Completed",
+    noJobs:"No open projects yet.", noAuctions:"No active auctions right now.",
+    orderCustomTitle:"Customize Order", briefLbl:"What do you need or want adjusted?", budgetOpt:"Your budget ($) — Optional",
+    sendOpenRoom:"Send & Open Deal Room", resetTitle:"Reset Password", resetSend:"Send Reset Link",
+    newPwTitle:"Set New Password", savePw:"Save New Password",
+    msgLoggedIn:"Logged in successfully ✓", msgVerifySent:"Verification link sent to your email ✓",
+    msgBadCreds:"Invalid email or password — or click Forgot password?",
+    msgNotConfirmed:"Email not confirmed yet — click Resend verification link",
+    msgSaved:"Changes saved ✓", msgNeedLogin:"Please log in first",
+  },
+  fr: {
+
+  postProjectCta: "Publier un projet",
+  liveAuctionsCta: "Enchères en direct",
+  browseServicesCta: "Parcourir les services",
+  statsFreelancers: "Freelances vérifiés",
+  statsServices: "Services actifs",
+  statsJobs: "Projets ouverts",
+  statsAuctions: "Enchères actives",
+  statsOrders: "Deals conclus",
+  homeJobsTitle: "Derniers projets clients",
+  homeAuctionsTitle: "Enchères en direct",
+  viewAll: "Voir tout",
+  viewProposals: "Voir les offres",
+  noProposalsYet: "Aucune offre soumise pour ce projet.",
+  acceptProposal: "Accepter et ouvrir le Deal Room",
+  proposalAccepted: "Offre acceptée ✓",
+  proposalsCountLbl: "offres",
+  deadlineDaysLbl: "Délai souhaité (jours)",
+  skillsNeededLbl: "Compétences requises (séparées par virgule)",
+  jobTitleLbl: "Titre du projet",
+  jobDetailsLbl: "Détails et exigences du projet",
+  jobCatLbl: "Secteur",
+  jobBudgetLbl: "Budget estimé (USD — optionnel)",
+  closeJob: "Fermer le projet",
+  reopenJob: "Rouvrir",
+  jobClosedMsg: "Statut du projet mis à jour",
+  offerPriceLbl: "Votre tarif (USD)",
+  offerDaysLbl: "Délai de livraison (jours)",
+  offerNoteLbl: "Expliquez votre expérience et votre plan",
+  bidsHistory: "Historique des enchères",
+  noBidsYet: "Soyez le premier à enchérir !",
+  antiSnipeBadge: "Anti-Sniping (+5m)",
+  zeroCommBadge: "0% commission vente",
+  aucTitleLbl: "Titre de l'œuvre ou actif numérique",
+  aucDetailsLbl: "Description et contenu du fichier original",
+  aucDurLbl: "Durée (frais fixes de publication)",
+  aucStartLbl: "Prix de départ (USD)",
+  aucBuyNowLbl: "Achat immédiat (optionnel)",
+  aucPreviewLbl: "Image d'aperçu (filigrane automatique)",
+  aucOriginalLbl: "Fichier original (coffre privé jusqu'à la fin)",
+  svcTitleLbl: "Titre du service",
+  svcDetailsLbl: "Description et livrables",
+  svcPriceLbl: "Prix fixe (si option fixe)",
+  svcDaysLbl: "Délai de livraison (jours)",
+  svcCoverLbl: "Image de couverture (optionnel — filigranée)",
+  svcVideoLbl: "Vidéo de présentation (optionnel — max 30s)",
+  saveBtn: "Sauvegarder",
+  savedMsg: "Ajouté aux favoris",
+  unsavedMsg: "Retiré des favoris",
+  reportBtn: "Signaler",
+  reportTitle: "Signaler une infraction",
+  reportReasonLbl: "Motif (envoyé à l'équipe sécurité)",
+  reportSent: "Signalement envoyé ✓",
+  needApproveSeller: "Réservé aux freelances vérifiés par l'équipe.",
+  needApproveBuyer: "Connectez-vous et vérifiez votre compte client pour publier.",
+  myJobsTitle: "Mes projets",
+  mySavedTitle: "Favoris",
+  yourBidLabel: "Montant de votre enchère (USD)",
+  projectOpenBadge: "Ouvert aux offres",
+  projectAssignedBadge: "Attribué",
+
+    brand:"THIQA", title:"THIQA — Marché Freelance Vérifié & Enchères Protégées",
+    home:"Accueil", explore:"Marché", ai:"Studio IA", chats:"Messages", me:"Compte",
+    login:"Connexion", signup:"Inscription", logout:"Déconnexion", search:"Rechercher", loading:"Chargement...",
+    heroBadge:"Plateforme Vérifiée • 0% Commission sur Enchères",
+    heroTitle:"Freelances Vérifiés & Enchères Protégées",
+    heroSub:"Engagez des experts vérifiés (identité & diplôme) dans 12 secteurs, demandez selon votre budget et participez aux enchères protégées.",
+    searchPh:"Rechercher un service, logo, ingénieur, contrat...", allCat:"Tout (30 Services)",
+    st1:"Identités & Diplômes Vérifiés", st2:"Protection Complète des Fichiers", st3:"Livraison Suivie", st4:"Offres Selon Budget",
+    p1t:"1. Experts Dans Leur Vrai Domaine", p1d:"Chaque vendeur est validé selon son diplôme universitaire réel.",
+    p2t:"2. Enchères Protégées, 0% Commission", p2d:"Enchères équitables protégeant vendeur et acheteur jusqu'à livraison.",
+    p3t:"3. Espace Dédié Par Commande", p3d:"Accord clair, versions livrées et arbitrage rapide en cas de litige.",
+    feedTitle:"Communauté & Réalisations", newPost:"+ Publier", emptyFeed:"Aucune publication pour le moment.",
+    tabServices:"Services", tabFreelancers:"Freelances", tabAuctions:"Enchères", tabJobs:"Projets",
+    all12:"Tous les Secteurs (12)", byBudget:"Selon Budget", protected:"Aperçu Protégé", message:"Message", buyCustom:"Commander / Adapter",
+    addService:"+ Ajouter Service", addAuction:"+ Lancer Enchère", addJob:"+ Publier Projet", submitOffer:"Proposer",
+    bidNow:"Enchérir", buyNow:"Achat Immédiat", highestBid:"Meilleure Offre", bidsCount:"Enchères", minInc:"Pas Min",
+    ended:"Terminé", trustScore:"Score Confiance", verified:"Vérifié", pending:"En Examen", rejected:"Refusé", unverified:"Non vérifié",
+    sellerRole:"Freelance (Vendeur)", buyerRole:"Client (Acheteur)", uni:"Université", major:"Spécialité / Diplôme",
+    gradYear:"Année Diplôme", birthYear:"Année Naissance (Privé)", bio:"Bio Professionnelle", save:"Enregistrer",
+    skillsLbl:"Compétences autorisées selon votre diplôme", skillsWait:"Débloquées après validation de votre diplôme.",
+    myOrders:"Mes Commandes & Salles", noOrders:"Aucune commande pour le moment.", openRoom:"Ouvrir la Salle",
+    aiTitle:"Assistant IA THIQA", aiSub:"Rédige vos briefs, estime vos budgets et sécurise vos livraisons.",
+    aiWelcome:"Bienvenue ! Je suis l'assistant IA THIQA. Comment puis-je vous aider ?", aiPh:"Écrivez votre question...", send:"Envoyer",
+    chatAuthTitle:"Messagerie Protégée", chatAuthSub:"Connectez-vous pour accéder à vos messages et commandes.",
+    chatProtected:"Protégé contre les fuites de contacts", back:"Retour", dmTitle:"Messages Directs",
+    dmEmpty:"Aucun message. Contactez un prestataire depuis un service.", dmPh:"Écrivez dans THIQA...",
+    joinTitle:"Rejoindre THIQA", joinSub:"Comptes vérifiés • Protection complète • 0% commission enchères",
+    email:"Email", password:"Mot de passe", fullName:"Nom complet (sur la pièce d'identité)", roleLbl:"Type de compte",
+    pwRule:"Mot de passe (10+ caractères, chiffre & symbole)", forgot:"Mot de passe oublié ?",
+    verifyTitle:"Vérifiez d'abord votre email", verifyBody:"Nous avons envoyé un lien d'activation (vérifiez aussi les Spams). Ouvrez-le puis connectez-vous.",
+    resendBtn:"Renvoyer le lien d'activation",
+    kycTitle:"Demande de Vérification Manuelle", kycNote:"Écrivez ce code sur une feuille avec votre pièce d'identité :",
+    uploadAvatar:"Photo de Profil (Obligatoire pour vendeur)", idFront:"1. Recto Pièce", idBack:"2. Verso Pièce",
+    selfie:"3. Selfie avec Pièce + Code", deg:"4. Diplôme Universitaire (Image/PDF)", degSelfie:"5. Selfie avec Diplôme",
+    submitKyc:"Soumettre pour Examen", noFreelancers:"Aucun freelance vérifié pour le moment.",
+    footCopy:"© 2026 Plateforme THIQA — Tous droits réservés", privacy:"Confidentialité", terms:"Conditions",
+    privBody:"Vos pièces d'identité et diplômes sont conservés dans un espace privé sécurisé et ne sont jamais vendus.",
+    termsBody:"Les utilisateurs s'engagent à fournir des documents authentiques et à finaliser leurs accords sur THIQA.",
+    step1:"Demandé", step2:"En cours", step3:"Livré", step4:"Terminé",
+    noJobs:"Aucun projet ouvert.", noAuctions:"Aucune enchère active.",
+    orderCustomTitle:"Personnaliser la Commande", briefLbl:"De quoi avez-vous besoin ?", budgetOpt:"Votre budget ($) — Optionnel",
+    sendOpenRoom:"Envoyer & Ouvrir la Salle", resetTitle:"Réinitialiser le Mot de Passe", resetSend:"Envoyer le Lien",
+    newPwTitle:"Nouveau Mot de Passe", savePw:"Enregistrer",
+    msgLoggedIn:"Connexion réussie ✓", msgVerifySent:"Lien d'activation envoyé ✓",
+    msgBadCreds:"Email ou mot de passe invalide — ou cliquez Mot de passe oublié ?",
+    msgNotConfirmed:"Email non confirmé — cliquez Renvoyer le lien",
+    msgSaved:"Modifications enregistrées ✓", msgNeedLogin:"Veuillez vous connecter d'abord",
+  }
+};
+const t = k => I18N[currentLang]?.[k] || I18N.ar[k] || k;
+
 const CATS = [
   { slug:"dev", ar:"البرمجة والتطوير", en:"Development", fr:"Développement", subs:["مواقع شركات","متاجر إلكترونية","تطبيقات جوال","APIs وقواعد بيانات","Supabase / PostgreSQL","أتمتة برمجية"] },
   { slug:"ai",  ar:"الذكاء الاصطناعي", en:"AI & Data", fr:"IA & Données", subs:["شات بوت ذكي","وكلاء AI","أتمتة n8n / Make","تحليل بيانات","لوحات KPI","معالجة نصوص وصور"] },
@@ -207,75 +538,55 @@ const CATS = [
   { slug:"edu", ar:"التعليم والأبحاث", en:"Education", fr:"Éducation", subs:["تحكيم أبحاث","منهجيات علمية","ورش تدريبية","دروس خصوصية","تجهيز اختبارات","تدقيق رسائل"] },
   { slug:"sec", ar:"الأمن السيبراني", en:"Cybersecurity", fr:"Cybersécurité", subs:["فحص اختراق","مراجعة كود أمني","أمان Supabase","إعداد سيرفرات","نسخ احتياطي","حماية تطبيقات"] },
 ];
-const catLabel = slug => {
-  const c = CATS.find(x => x.slug === slug);
-  return c ? (c[currentLang] || c.ar) : slug;
-};
+const catLabel = slug => { const c = CATS.find(x => x.slug === slug); return c ? (c[currentLang] || c.ar) : slug; };
 
-// قوالب الـ 30 خدمة المعتمدة (تُعرض أيضاً كدليل حي حتى في وضع المعاينة)
 const SERVICE_TEMPLATES = [
-  { id:1, cat:"dev", sub:"مواقع شركات", title:"بناء موقع شركة تعريفي سريع (RTL/LTR)", type:"ثابتة", dur:"7 أيام" },
-  { id:2, cat:"dev", sub:"متاجر إلكترونية", title:"تطوير متجر إلكتروني متكامل مع بوابات دفع", type:"ثابتة", dur:"14 يوماً" },
-  { id:3, cat:"dev", sub:"APIs وقواعد بيانات", title:"تصميم وبرمجة API وقاعدة بيانات Supabase/PostgreSQL", type:"ثابتة", dur:"7 أيام" },
-  { id:4, cat:"ai",  sub:"شات بوت ذكي", title:"بناء مساعد ذكي / شات بوت مخصص لخدمة العملاء", type:"ثابتة", dur:"6 أيام" },
-  { id:5, cat:"ai",  sub:"أتمتة n8n / Make", title:"أتمتة سير العمل عبر n8n / Make وربط الأدوات", type:"ثابتة", dur:"4 أيام" },
-  { id:6, cat:"ai",  sub:"لوحات KPI", title:"تنظيف وتحليل البيانات وبناء لوحة مؤشرات KPI", type:"ثابتة", dur:"5 أيام" },
-  { id:7, cat:"eng", sub:"مخططات معمارية", title:"إعداد مخططات معمارية 2D/3D (AutoCAD/Revit)", type:"ثابتة", dur:"10 أيام" },
-  { id:8, cat:"eng", sub:"دراسة إنشائية", title:"دراسة إنشائية وفحص أحمال لمبنى سكني أو تجاري", type:"تدقيق", dur:"7 أيام" },
-  { id:9, cat:"eng", sub:"حساب كميات BOQ", title:"حساب الكميات وجداول التسعير (BOQ) لمشروع بناء", type:"ثابتة", dur:"5 أيام" },
-  { id:10, cat:"des", sub:"هوية بصرية", title:"تصميم هوية بصرية كاملة ودليل علامة تجارية", type:"ثابتة", dur:"10 أيام" },
-  { id:11, cat:"des", sub:"UI/UX Figma", title:"تصميم واجهات UI/UX لتطبيق أو منصة في Figma", type:"ثابتة", dur:"8 أيام" },
-  { id:12, cat:"des", sub:"عروض Pitch Deck", title:"تصميم عرض تقديمي احترافي للمستثمرين (Pitch Deck)", type:"ثابتة", dur:"4 أيام" },
-  { id:13, cat:"vid", sub:"مونتاج ريلز", title:"مونتاج ريلز وفيديوهات إعلانية (باقة 10 فيديوهات)", type:"ثابتة", dur:"5 أيام" },
-  { id:14, cat:"vid", sub:"موشن غرافيك", title:"إنتاج فيديو موشن غرافيك تعريفي 60 ثانية", type:"ثابتة", dur:"7 أيام" },
-  { id:15, cat:"wri", sub:"مقالات SEO", title:"كتابة مقالات متوافقة مع SEO (عربي/إنجليزي)", type:"ثابتة", dur:"3 أيام" },
-  { id:16, cat:"wri", sub:"ترجمة معتمدة", title:"ترجمة احترافية ومراجعة لغوية للمستندات الرسمية", type:"ثابتة", dur:"2 يوم" },
-  { id:17, cat:"mkt", sub:"حملات Meta / Google", title:"إدارة حملات إعلانية مدفوعة (Meta / Google Ads)", type:"اشتراك", dur:"شهري" },
-  { id:18, cat:"mkt", sub:"تدقيق SEO", title:"تدقيق SEO تقني وخطة تصدّر محركات البحث", type:"تدقيق", dur:"4 أيام" },
-  { id:19, cat:"mkt", sub:"استراتيجية إطلاق", title:"بناء استراتيجية تسويق وإطلاق منتج (Go-to-Market)", type:"ثابتة", dur:"6 أيام" },
-  { id:20, cat:"biz", sub:"دراسات جدوى", title:"إعداد دراسة جدوى اقتصادية وخطة عمل كاملة", type:"ثابتة", dur:"10 أيام" },
-  { id:21, cat:"biz", sub:"إدارة مشاريع", title:"جلسة استشارية 1:1 لإدارة المشاريع وتطوير الأعمال", type:"استشارة", dur:"60 دقيقة" },
-  { id:22, cat:"fin", sub:"مسك دفاتر", title:"مسك دفاتر محاسبية وتقارير مالية شهرية", type:"اشتراك", dur:"شهري" },
-  { id:23, cat:"fin", sub:"نماذج مالية", title:"إعداد نموذج مالي وتوقعات تدفق نقدي (Financial Model)", type:"ثابتة", dur:"6 أيام" },
-  { id:24, cat:"leg", sub:"صياغة عقود", title:"صياغة عقد شراكة أو تقديم خدمات عربي/إنجليزي", type:"ثابتة", dur:"3 أيام" },
-  { id:25, cat:"leg", sub:"مراجعة اتفاقيات", title:"مراجعة عقد قائم وتقرير مخاطر قانونية", type:"تدقيق", dur:"2 يوم" },
-  { id:26, cat:"leg", sub:"سياسات خصوصية", title:"إعداد سياسة خصوصية وشروط استخدام لمنصة أو متجر", type:"ثابتة", dur:"3 أيام" },
-  { id:27, cat:"edu", sub:"تحكيم أبحاث", title:"تدقيق وتحكيم بحث علمي أو رسالة جامعية ومنهجيتها", type:"تدقيق", dur:"5 أيام" },
-  { id:28, cat:"edu", sub:"ورش تدريبية", title:"ورشة تدريبية خاصة عن بُعد (برمجة / تصميم / AI)", type:"استشارة", dur:"90 دقيقة" },
-  { id:29, cat:"sec", sub:"فحص اختراق", title:"فحص اختراق وتقييم ثغرات لتطبيق ويب أو API", type:"تدقيق", dur:"7 أيام" },
-  { id:30, cat:"sec", sub:"أمان Supabase", title:"مراجعة كود وأمان Supabase وإعداد نسخ احتياطي", type:"تدقيق", dur:"4 أيام" },
+  { id:1, cat:"dev", sub:"مواقع شركات", ar:"بناء موقع شركة تعريفي سريع (RTL/LTR)", en:"Responsive Corporate Website (RTL/LTR)", fr:"Site Vitrine Professionnel (RTL/LTR)", dur:"7d" },
+  { id:2, cat:"dev", sub:"متاجر إلكترونية", ar:"تطوير متجر إلكتروني متكامل مع بوابات دفع", en:"Full E-Commerce Store with Payments", fr:"Boutique E-Commerce Complète", dur:"14d" },
+  { id:3, cat:"dev", sub:"APIs وقواعد بيانات", ar:"تصميم وبرمجة API وقاعدة بيانات Supabase/PostgreSQL", en:"API & Supabase/PostgreSQL Architecture", fr:"API & Base de Données Supabase", dur:"7d" },
+  { id:4, cat:"ai",  sub:"شات بوت ذكي", ar:"بناء مساعد ذكي / شات بوت مخصص لخدمة العملاء", en:"Custom AI Support Chatbot", fr:"Chatbot IA Sur Mesure", dur:"6d" },
+  { id:5, cat:"ai",  sub:"أتمتة n8n / Make", ar:"أتمتة سير العمل عبر n8n / Make وربط الأدوات", en:"Workflow Automation (n8n / Make)", fr:"Automatisation n8n / Make", dur:"4d" },
+  { id:6, cat:"ai",  sub:"لوحات KPI", ar:"تنظيف وتحليل البيانات وبناء لوحة مؤشرات KPI", en:"Data Cleaning & KPI Dashboard", fr:"Analyse de Données & KPI", dur:"5d" },
+  { id:7, cat:"eng", sub:"مخططات معمارية", ar:"إعداد مخططات معمارية 2D/3D (AutoCAD/Revit)", en:"2D/3D Architectural Plans (AutoCAD/Revit)", fr:"Plans Architecturaux 2D/3D", dur:"10d" },
+  { id:8, cat:"eng", sub:"دراسة إنشائية", ar:"دراسة إنشائية وفحص أحمال لمبنى سكني أو تجاري", en:"Structural Load Study & Audit", fr:"Étude Structurelle & Audit", dur:"7d" },
+  { id:9, cat:"eng", sub:"حساب كميات BOQ", ar:"حساب الكميات وجداول التسعير (BOQ) لمشروع بناء", en:"Bill of Quantities (BOQ) Estimation", fr:"Devis Quantitatif (BOQ)", dur:"5d" },
+  { id:10, cat:"des", sub:"هوية بصرية", ar:"تصميم هوية بصرية كاملة ودليل علامة تجارية", en:"Complete Brand Identity & Guidelines", fr:"Identité Visuelle Complète", dur:"10d" },
+  { id:11, cat:"des", sub:"UI/UX Figma", ar:"تصميم واجهات UI/UX لتطبيق أو منصة في Figma", en:"UI/UX App/Web Design in Figma", fr:"Design UI/UX sur Figma", dur:"8d" },
+  { id:12, cat:"des", sub:"عروض Pitch Deck", ar:"تصميم عرض تقديمي احترافي للمستثمرين (Pitch Deck)", en:"Investor Pitch Deck Design", fr:"Pitch Deck Investisseurs", dur:"4d" },
+  { id:13, cat:"vid", sub:"مونتاج ريلز", ar:"مونتاج ريلز وفيديوهات إعلانية (باقة 10 فيديوهات)", en:"Reels & Ad Editing (Pack of 10)", fr:"Montage Reels & Pubs (10 Vidéos)", dur:"5d" },
+  { id:14, cat:"vid", sub:"موشن غرافيك", ar:"إنتاج فيديو موشن غرافيك تعريفي 60 ثانية", en:"60s Explainer Motion Graphics Video", fr:"Vidéo Motion Design 60s", dur:"7d" },
+  { id:15, cat:"wri", sub:"مقالات SEO", ar:"كتابة مقالات متوافقة مع SEO (عربي/إنجليزي)", en:"SEO Articles (Arabic / English)", fr:"Articles SEO (AR / EN / FR)", dur:"3d" },
+  { id:16, cat:"wri", sub:"ترجمة معتمدة", ar:"ترجمة احترافية ومراجعة لغوية للمستندات الرسمية", en:"Certified Translation & Proofreading", fr:"Traduction & Relecture Pro", dur:"2d" },
+  { id:17, cat:"mkt", sub:"حملات Meta / Google", ar:"إدارة حملات إعلانية مدفوعة (Meta / Google Ads)", en:"Meta & Google Ads Management", fr:"Gestion Campagnes Meta / Google", dur:"30d" },
+  { id:18, cat:"mkt", sub:"تدقيق SEO", ar:"تدقيق SEO تقني وخطة تصدّر محركات البحث", en:"Technical SEO Audit & Roadmap", fr:"Audit SEO Technique", dur:"4d" },
+  { id:19, cat:"mkt", sub:"استراتيجية إطلاق", ar:"بناء استراتيجية تسويق وإطلاق منتج (Go-to-Market)", en:"Go-to-Market Launch Strategy", fr:"Stratégie Go-to-Market", dur:"6d" },
+  { id:20, cat:"biz", sub:"دراسات جدوى", ar:"إعداد دراسة جدوى اقتصادية وخطة عمل كاملة", en:"Feasibility Study & Business Plan", fr:"Étude de Faisabilité & Plan", dur:"10d" },
+  { id:21, cat:"biz", sub:"إدارة مشاريع", ar:"جلسة استشارية 1:1 لإدارة المشاريع وتطوير الأعمال", en:"1:1 Business & PM Consultation", fr:"Consultation 1:1 Business", dur:"60m" },
+  { id:22, cat:"fin", sub:"مسك دفاتر", ar:"مسك دفاتر محاسبية وتقارير مالية شهرية", en:"Monthly Bookkeeping & Reports", fr:"Comptabilité Mensuelle", dur:"30d" },
+  { id:23, cat:"fin", sub:"نماذج مالية", ar:"إعداد نموذج مالي وتوقعات تدفق نقدي", en:"Financial Model & Cashflow Forecast", fr:"Modèle Financier & Trésorerie", dur:"6d" },
+  { id:24, cat:"leg", sub:"صياغة عقود", ar:"صياغة عقد شراكة أو تقديم خدمات عربي/إنجليزي", en:"Partnership & Service Contract Drafting", fr:"Rédaction de Contrats", dur:"3d" },
+  { id:25, cat:"leg", sub:"مراجعة اتفاقيات", ar:"مراجعة عقد قائم وتقرير مخاطر قانونية", en:"Contract Review & Risk Audit", fr:"Audit Juridique de Contrat", dur:"2d" },
+  { id:26, cat:"leg", sub:"سياسات خصوصية", ar:"إعداد سياسة خصوصية وشروط استخدام لمنصة أو متجر", en:"Privacy Policy & Terms Drafting", fr:"Politique de Confidentialité & CGU", dur:"3d" },
+  { id:27, cat:"edu", sub:"تحكيم أبحاث", ar:"تدقيق وتحكيم بحث علمي أو رسالة جامعية ومنهجيتها", en:"Academic Research & Thesis Review", fr:"Revue Académique & Mémoire", dur:"5d" },
+  { id:28, cat:"edu", sub:"ورش تدريبية", ar:"ورشة تدريبية خاصة عن بُعد (برمجة / تصميم / AI)", en:"Private Online Workshop (Tech/AI)", fr:"Atelier en Ligne Privé", dur:"90m" },
+  { id:29, cat:"sec", sub:"فحص اختراق", ar:"فحص اختراق وتقييم ثغرات لتطبيق ويب أو API", en:"Web / API Penetration Test Audit", fr:"Test d'Intrusion Web / API", dur:"7d" },
+  { id:30, cat:"sec", sub:"أمان Supabase", ar:"مراجعة كود وأمان Supabase وإعداد نسخ احتياطي", en:"Supabase Security Review & Backup", fr:"Audit Sécurité Supabase", dur:"4d" },
 ];
 
-const I18N = {
-  ar: { home:"الرئيسية", explore:"السوق", ai:"المساعد", chats:"الرسائل", me:"حسابي", login:"تسجيل الدخول", heroTitle:"سوق العمل الحر الموثوق والمزادات المحمية", heroSub:"توثيق يدوي للشهادات والهويات، 12 قطاعاً بكل مجالات الأونلاين، أسعار اختيارية حسب ميزانيتك، ومزادات محمية بعلامة مائية بدون عمولة بيع.", searchPh:"ابحث عن خدمة، لوجو، مهندس، عقد، مزاد..." },
-  en: { home:"Home", explore:"Market", ai:"AI Studio", chats:"Messages", me:"Account", login:"Log In", heroTitle:"Verified Freelance Market & Protected Auctions", heroSub:"Manual ID & degree verification, 12 online sectors, flexible buyer-budget pricing, and watermarked auctions with 0% sales commission.", searchPh:"Search services, logo, engineer, contract, auction..." },
-  fr: { home:"Accueil", explore:"Marché", ai:"Studio IA", chats:"Messages", me:"Compte", login:"Connexion", heroTitle:"Freelances Vérifiés & Enchères Protégées", heroSub:"Vérification manuelle des diplômes, 12 secteurs, tarifs selon votre budget, et enchères filigranées sans commission.", searchPh:"Rechercher un service, logo, contrat, enchère..." },
-};
-const t = k => I18N[currentLang]?.[k] || I18N.ar[k] || k;
-
 // ============================================================================
-// 2. أدوات المساعدة + ضغط الصور الذكي + العلامة المائية + فحص الفيديو (15-30ث / 720p)
+// 3. أدوات المساعدة والضغط والعلامة المائية
 // ============================================================================
-
-function toast(msg) {
-  const b = $("toast");
-  b.textContent = msg;
-  b.hidden = false;
-  clearTimeout(b._t);
-  b._t = setTimeout(() => b.hidden = true, 3600);
+function applyStaticI18n() {
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  document.title = t("title");
+  if ($("brandName")) $("brandName").textContent = t("brand");
+  if ($("langBtn")) $("langBtn").textContent = currentLang === "ar" ? "EN" : (currentLang === "en" ? "FR" : "AR");
+  if ($("footCopy")) $("footCopy").textContent = t("footCopy");
+  if ($("footPriv")) $("footPriv").textContent = t("privacy");
+  if ($("footTerms")) $("footTerms").textContent = t("terms");
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
 }
-
-function openModal(title, html) {
-  $("modalRoot").innerHTML = `
-    <div class="modal-bg" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <div class="modal-hdr"><h3>${esc(title)}</h3><button class="btn-icon btn-sm" onclick="closeModal()">✕</button></div>
-        ${html}
-      </div>
-    </div>`;
-}
-function closeModal() { $("modalRoot").innerHTML = ""; }
-
 function toggleTheme() {
   currentTheme = currentTheme === "light" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", currentTheme);
@@ -284,77 +595,62 @@ function toggleTheme() {
 }
 function toggleLang() {
   currentLang = currentLang === "ar" ? "en" : (currentLang === "en" ? "fr" : "ar");
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
   localStorage.setItem("thiqa_lang", currentLang);
-  $("langBtn").textContent = currentLang.toUpperCase();
-  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  applyStaticI18n();
   renderHeader();
   nav(activeView);
 }
+function toast(msg) {
+  const b = $("toast"); b.textContent = msg; b.hidden = false;
+  clearTimeout(b._t); b._t = setTimeout(() => b.hidden = true, 3800);
+}
+function openModal(title, html) {
+  $("modalRoot").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-hdr"><h3>${esc(title)}</h3><button class="btn-icon btn-sm" onclick="closeModal()">✕</button></div>${html}</div></div>`;
+}
+function closeModal() { $("modalRoot").innerHTML = ""; }
+function togglePw(id, btn) { const inp = $(id); if (!inp) return; inp.type = inp.type === "password" ? "text" : "password"; btn.textContent = inp.type === "password" ? "👁" : "🙈"; }
+function avatarHtml(profile, big = false) {
+  const cls = big ? "avatar-lg" : "avatar-sm";
+  if (profile?.avatar) return `<img src="${esc(profile.avatar)}" class="${cls}" alt="${esc(profile.name||'')}">`;
+  return `<div class="${cls}">${esc((profile?.name || "T")[0])}</div>`;
+}
 
-// ضغط الصور إلى WebP مع الحفاظ على الوضوح + علامة مائية اختيارية لصور المعاينة/المزاد
 async function compressImage(file, { maxDim = 1600, maxKB = 450, watermark = false, quality = 0.84 } = {}) {
   if (!file || !file.type.startsWith("image/")) return file;
   const img = await createImageBitmap(file);
   const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(img.width * scale);
-  canvas.height = Math.round(img.height * scale);
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, c.width, c.height);
   if (watermark) {
-    ctx.save();
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(-Math.PI / 6);
-    ctx.font = `900 ${Math.max(22, Math.round(canvas.width / 15))}px Cairo, sans-serif`;
-    ctx.fillStyle = "rgba(13,148,136,0.32)";
-    ctx.textAlign = "center";
-    const step = Math.max(120, canvas.height / 3.2);
-    for (let y = -canvas.height; y <= canvas.height; y += step) {
-      ctx.fillText("ثقة • THIQA — معاينة محمية", 0, y);
-    }
+    ctx.save(); ctx.translate(c.width / 2, c.height / 2); ctx.rotate(-Math.PI / 6);
+    ctx.font = `900 ${Math.max(22, Math.round(c.width / 15))}px Cairo, sans-serif`;
+    ctx.fillStyle = "rgba(13,148,136,0.32)"; ctx.textAlign = "center";
+    const step = Math.max(120, c.height / 3.2);
+    for (let y = -c.height; y <= c.height; y += step) ctx.fillText("THIQA • ثقة", 0, y);
     ctx.restore();
   }
-
-  let q = quality;
-  let blob = await new Promise(r => canvas.toBlob(r, "image/webp", q));
-  while (blob && blob.size > maxKB * 1024 && q > 0.55) {
-    q -= 0.06;
-    blob = await new Promise(r => canvas.toBlob(r, "image/webp", q));
-  }
+  let q = quality, blob = await new Promise(r => c.toBlob(r, "image/webp", q));
+  while (blob && blob.size > maxKB * 1024 && q > 0.55) { q -= 0.06; blob = await new Promise(r => c.toBlob(r, "image/webp", q)); }
   return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
 }
 
-// فحص الفيديو الصارم: 15-30 ثانية max | 720p max | حجم 6MB max | استخراج غلاف WebP
 async function validateVideo(file) {
   if (!file) return null;
-  if (!["video/mp4", "video/webm", "video/quicktime"].includes(file.type)) {
-    throw new Error("يُسمح فقط بفيديو MP4 أو WebM أو MOV");
-  }
-  if (file.size > 6 * 1024 * 1024) {
-    throw new Error("حجم الفيديو يجب أن لا يتجاوز 6MB بعد الضغط (موصى به: 720p / 800-1200kbps)");
-  }
-  const url = URL.createObjectURL(file);
-  const v = document.createElement("video");
-  v.preload = "metadata";
-  v.src = url;
-  await new Promise((res, rej) => {
-    v.onloadedmetadata = res;
-    v.onerror = () => rej(new Error("تعذرت قراءة ملف الفيديو"));
-  });
-  const dur = Math.round(v.duration);
-  const minSide = Math.min(v.videoWidth, v.videoHeight);
+  if (!["video/mp4", "video/webm", "video/quicktime"].includes(file.type)) throw new Error("MP4 / WebM / MOV only");
+  if (file.size > 6 * 1024 * 1024) throw new Error("Max 6MB (720p / 15-30s)");
+  const url = URL.createObjectURL(file), v = document.createElement("video");
+  v.preload = "metadata"; v.src = url;
+  await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error("Invalid video")); });
+  const dur = Math.round(v.duration), minSide = Math.min(v.videoWidth, v.videoHeight);
   URL.revokeObjectURL(url);
-  if (dur > 30) throw new Error(`مدة الفيديو (${dur} ثانية) تتجاوز الحد الأقصى المسموح (30 ثانية)`);
-  if (minSide > 720) throw new Error("الدقة تتجاوز 720p — يرجى ضغط الفيديو إلى 720p قبل الرفع");
-  return { file, duration: dur, width: v.videoWidth, height: v.videoHeight };
+  if (dur > 30) throw new Error(`Max 30s (${dur}s)`);
+  if (minSide > 720) throw new Error("Max 720p");
+  return { file, duration: dur };
 }
 
 function renderHeader() {
-  const z = $("authHeaderZone");
-  if (!z) return;
+  const z = $("authHeaderZone"); if (!z) return;
   if (me) {
     const bCls = me.status === "approved" ? "badge-ok" : (me.status === "pending" ? "badge-gold" : "badge-gray");
     z.innerHTML = `<button class="btn-sm" onclick="nav('me')">${esc(me.name.split(" ")[0])} <span class="badge ${bCls}">${me.status === "approved" ? "✓" : "⏳"}</span></button>`;
@@ -364,929 +660,779 @@ function renderHeader() {
 }
 
 // ============================================================================
-// 3. إدارة التنقل (Router)
+// 4. التنقل (Router)
 // ============================================================================
 async function nav(view, param = null) {
-  activeView = view;
-  clearInterval(countdownTimer);
+  activeView = view; clearInterval(countdownTimer);
   document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("on", b.dataset.v === view));
   const app = $("app");
-  app.innerHTML = `<div class="card mut" style="text-align:center;padding:48px">جاري التحميل...</div>`;
+  app.innerHTML = `<div class="card mut" style="text-align:center;padding:44px">${t("loading")}</div>`;
   try {
-    if (view === "home") app.innerHTML = await renderHome();
+    if (view === "home") { app.innerHTML = await renderHome(); startCountdowns(); }
     else if (view === "explore") { app.innerHTML = await renderExplore(param); startCountdowns(); }
     else if (view === "ai") app.innerHTML = renderAi();
     else if (view === "chat") app.innerHTML = await renderChat(param);
     else if (view === "me") app.innerHTML = await renderAccount();
     else app.innerHTML = await renderHome();
   } catch (e) {
-    console.error(e);
-    app.innerHTML = `<div class="card" style="text-align:center"><h3>تنبيه</h3><p class="mut">${esc(e.message)}</p><button class="btn-pri" onclick="nav('home')">الرئيسية</button></div>`;
+    app.innerHTML = `<div class="card" style="text-align:center"><p class="mut">${esc(e.message)}</p><button class="btn-pri" onclick="nav('home')">${t("home")}</button></div>`;
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ============================================================================
-// 4. الصفحة الرئيسية (Marketing Hero + 12 قطاعاً + مجتمع ثقة)
+// 5. الرئيسية (Home — مترجمة 100%)
 // ============================================================================
 async function renderHome() {
-  let posts = [];
+  let posts = [], liveJobs = [], liveAuctions = [], stats = { freelancers:0, services:0, open_jobs:0, live_auctions:0, completed_orders:0 };
   if (db) {
-    const { data } = await db.from("posts").select("*, p:profiles!author(name,status,trust_score)").order("id", { ascending:false }).limit(15);
-    posts = data || [];
-  } else {
-    posts = [
-      { id:1, p:{ name:"م. عمر النجار", status:"approved", trust_score:94 }, body:"تم تسليم دراسة إنشائية كاملة لبرج سكني عبر غرفة الصفقة في ثقة — كل النسخ والتعديلات موثّقة.", created_at:new Date().toISOString() },
-      { id:2, p:{ name:"هند المعماري", status:"approved", trust_score:91 }, body:"أطلقت مزاداً لهوية بصرية كاملة مع علامة مائية تلقائية على صور المعاينة — بدون أي عمولة بيع.", created_at:new Date().toISOString() },
-    ];
+    const [pR, jR, aR, stR] = await Promise.all([
+      db.from("posts").select("*, p:profiles!author(name,avatar,university_name,status,trust_score)").order("id", { ascending:false }).limit(15),
+      db.from("jobs").select("*, p:profiles!buyer(name)").eq("open", true).order("id", { ascending:false }).limit(4),
+      db.from("auctions").select("*, p:profiles!seller(name,avatar,status)").eq("status", "active").order("ends_at", { ascending:true }).limit(4),
+      db.rpc("get_platform_stats"),
+    ]);
+    posts = pR.data || []; liveJobs = jR.data || []; liveAuctions = aR.data || [];
+    if (stR?.data) stats = stR.data;
   }
-
   return `
     <div class="hero-box">
-      <div class="badge-top">🛡️ منصة العمل الحر الموثوق • 0% عمولة على المزادات</div>
+      <div class="badge-top">🛡️ ${t("heroBadge")}</div>
       <h1>${t("heroTitle")}</h1>
       <p>${t("heroSub")}</p>
       <div class="hero-search">
         <input id="hSearch" placeholder="${t("searchPh")}" onkeydown="if(event.key==='Enter')doSearch(this.value)">
-        <button class="btn-pri" onclick="doSearch($('hSearch').value)">بحث</button>
+        <button class="btn-pri" onclick="doSearch($('hSearch').value)">${t("search")}</button>
       </div>
       <div class="chips" style="margin-top:12px">
-        <button class="chip on" onclick="nav('explore')">الكل (30+ خدمة)</button>
+        <button class="chip on" onclick="nav('explore')">${t("allCat")}</button>
         ${CATS.map(c => `<button class="chip" onclick="nav('explore',{cat:'${c.slug}'})">${esc(c[currentLang] || c.ar)}</button>`).join("")}
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button class="btn-pri" onclick="switchExplore('services')">${t("browseServicesCta")}</button>
+        <button class="btn-gold" onclick="switchExplore('jobs')">📋 ${t("postProjectCta")}</button>
+        <button class="btn-sm" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 16px;font-weight:700" onclick="switchExplore('auctions')">🔨 ${t("liveAuctionsCta")}</button>
+      </div>
       <div class="hero-stats">
-        <span>✅ توثيق يدوي 100% + فحص AI</span>
-        <span>🔒 ملفات أصلية مقفولة حتى الاستلام</span>
-        <span>🎬 فيديو 15–30ث مضغوط 720p</span>
-        <span>🤝 سعر اختياري حسب ميزانيتك</span>
+        <span>🛡️ ${t("st1")}</span><span>🔒 ${t("st2")}</span><span>⚡ ${t("st3")}</span><span>💬 ${t("st4")}</span>
       </div>
     </div>
-
     <div class="grid-3">
-      <div class="card"><b>1. قفل التخصص بالشهادة</b><p class="mut" style="font-size:12.5px">البائع ينشر فقط ضمن مجال شهادته الموثّقة وبحد أقصى 3 مهارات فرعية.</p></div>
-      <div class="card"><b>2. مزادات محمية بدون عمولة</b><p class="mut" style="font-size:12.5px">علامة مائية تلقائية على المعاينة، رسم نشر ثابت فقط، وحماية Anti-Sniping.</p></div>
-      <div class="card"><b>3. غرفة صفقة موحّدة</b><p class="mut" style="font-size:12.5px">محادثة معزولة برقم الطلب + تسليمات بإصدارات + تحكيم فوري عبر تلغرام.</p></div>
+      <div class="card"><b>${t("p1t")}</b><p class="mut" style="font-size:12.5px">${t("p1d")}</p></div>
+      <div class="card"><b>${t("p2t")}</b><p class="mut" style="font-size:12.5px">${t("p2d")}</p></div>
+      <div class="card"><b>${t("p3t")}</b><p class="mut" style="font-size:12.5px">${t("p3d")}</p></div>
     </div>
-
+    <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;text-align:center">
+      <div><b style="font-size:20px;color:var(--brand)">${stats.freelancers}</b><div class="mut" style="font-size:12px">${t("statsFreelancers")}</div></div>
+      <div><b style="font-size:20px;color:var(--brand)">${stats.services}</b><div class="mut" style="font-size:12px">${t("statsServices")}</div></div>
+      <div><b style="font-size:20px;color:var(--gold)">${stats.open_jobs}</b><div class="mut" style="font-size:12px">${t("statsJobs")}</div></div>
+      <div><b style="font-size:20px;color:var(--brand)">${stats.live_auctions}</b><div class="mut" style="font-size:12px">${t("statsAuctions")}</div></div>
+      <div><b style="font-size:20px;color:var(--ok)">${stats.completed_orders}</b><div class="mut" style="font-size:12px">${t("statsOrders")}</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <h3>📋 ${t("homeJobsTitle")}</h3>
+        <div style="display:flex;gap:6px">
+          <button class="btn-gold btn-sm" onclick="openAddJobModal()">+ ${t("postProjectCta")}</button>
+          <button class="btn-sm" onclick="switchExplore('jobs')">${t("viewAll")}</button>
+        </div>
+      </div>
+      ${liveJobs.length === 0 ? `<p class="mut" style="font-size:13px">${t("noJobs")}</p>` :
+        `<div class="grid-2">${liveJobs.map(j => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px">
+          <div style="display:flex;justify-content:space-between;gap:6px"><span class="badge badge-gold">${esc(catLabel(j.category))}</span><b style="color:var(--gold)">${j.budget?"$"+j.budget:t("byBudget")}</b></div>
+          <h4 style="margin:6px 0">${esc(j.title)}</h4>
+          <div class="mut" style="font-size:12px;margin-bottom:8px">💬 ${j.proposals_count||0} ${t("proposalsCountLbl")} • ⏱ ${j.deadline_days||14}d</div>
+          <div style="display:flex;justify-content:flex-end;gap:6px">
+            <button class="btn-sm" onclick="openJobProposalsModal(${j.id})">${t("viewProposals")}</button>
+            <button class="btn-pri btn-sm" onclick="openOfferModal(${j.id})">${t("submitOffer")}</button>
+          </div>
+        </div>`).join("")}</div>`}
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <h3>🔨 ${t("homeAuctionsTitle")}</h3>
+        <div style="display:flex;gap:6px">
+          <button class="btn-gold btn-sm" onclick="openAddAuctionModal()">+ ${t("addAuction")}</button>
+          <button class="btn-sm" onclick="switchExplore('auctions')">${t("viewAll")}</button>
+        </div>
+      </div>
+      ${liveAuctions.length === 0 ? `<p class="mut" style="font-size:13px">${t("noAuctions")}</p>` :
+        `<div class="grid-2">${liveAuctions.map(a => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px">
+          <div style="display:flex;justify-content:space-between;gap:6px"><span class="badge badge-ok">${t("zeroCommBadge")}</span><span class="badge badge-red cd" data-end="${esc(a.ends_at)}">--:--</span></div>
+          <h4 style="margin:6px 0">${esc(a.title)}</h4>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><span>${t("highestBid")}: <b style="color:var(--brand)">$${a.current_price}</b></span><span>${t("bidsCount")}: <b>${a.bid_count}</b></span></div>
+          <div style="display:flex;justify-content:flex-end;gap:6px">
+            <button class="btn-sm" onclick="openAuctionBidsModal(${a.id})">${t("bidsHistory")}</button>
+            <button class="btn-pri btn-sm" onclick="placeBidPrompt(${a.id},${Number(a.current_price)+Number(a.min_increment)})">${t("bidNow")}</button>
+          </div>
+        </div>`).join("")}</div>`}
+    </div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3>مجتمع ثقة والإنجازات</h3>
-        ${me?.status === "approved" ? `<button class="btn-pri btn-sm" onclick="openPostModal()">+ نشر مشاركة</button>` : ""}
+        <h3>${t("feedTitle")}</h3>
+        ${me?.status === "approved" ? `<button class="btn-pri btn-sm" onclick="openPostModal()">${t("newPost")}</button>` : ""}
       </div>
-      ${posts.map(p => `
-        <div style="padding:12px 0;border-bottom:1px solid var(--line)">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <b>${esc(p.p?.name || "مستقل ثقة")} ${p.p?.status === "approved" ? '<span class="badge badge-ok">موثّق ✓</span>' : ""}</b>
-            <span class="mut" style="font-size:11px">مؤشر الثقة: ${p.p?.trust_score ?? 80}/100</span>
+      ${(posts || []).length === 0 ? `<p class="mut" style="font-size:13px;text-align:center;padding:18px">${t("emptyFeed")}</p>` :
+        posts.map(p => `<div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)">
+          ${avatarHtml(p.p)}
+          <div style="flex:1">
+            <b>${esc(p.p?.name || "THIQA")} ${p.p?.status === "approved" ? `<span class="badge badge-ok">${t("verified")} ✓</span>` : ""}</b>
+            ${p.p?.university_name ? `<div class="mut" style="font-size:11.5px">🎓 ${esc(p.p.university_name)}</div>` : ""}
+            <p style="margin-top:4px;font-size:13.5px">${esc(p.body)}</p>
           </div>
-          <p style="margin-top:6px;font-size:13.5px">${esc(p.body)}</p>
         </div>`).join("")}
     </div>`;
 }
 
 // ============================================================================
-// 5. السوق الشامل (الخدمات + الـ 30 قالب + المشاريع + المزادات الحية)
+// 6. السوق (الخدمات + المستقلون بصورهم وجامعاتهم + المزادات + المشاريع)
 // ============================================================================
-let exploreState = { tab:"services", cat:"", q:"" };
-
 async function renderExplore(opts = null) {
   if (opts?.cat !== undefined) exploreState.cat = opts.cat;
   if (opts?.tab) exploreState.tab = opts.tab;
   if (opts?.q !== undefined) exploreState.q = opts.q;
 
-  let services = [], jobs = [], auctions = [];
+  let services = [], freelancers = [], jobs = [], auctions = [];
   if (db) {
-    let sQ = db.from("services").select("*, p:profiles!seller(name,status,trust_score)").eq("active", true).eq("status", "active").order("id", { ascending:false }).limit(40);
+    let sQ = db.from("services").select("*, p:profiles!seller(name,avatar,university_name,major,status,trust_score)").eq("active", true).eq("status", "active").order("id", { ascending:false }).limit(40);
     if (exploreState.cat) sQ = sQ.eq("category", exploreState.cat);
-    const [sR, jR, aR] = await Promise.all([
+    const [sR, fR, jR, aR] = await Promise.all([
       sQ,
+      db.from("profiles").select("id,name,avatar,university_name,major,bio,approved_categories,selected_skills,trust_score,completed_orders").eq("role","seller").eq("status","approved").order("trust_score",{ascending:false}).limit(40),
       db.from("jobs").select("*, p:profiles!buyer(name)").eq("open", true).order("id", { ascending:false }).limit(40),
-      db.from("auctions").select("*, p:profiles!seller(name,status)").eq("status", "active").order("ends_at", { ascending:true }).limit(40),
+      db.from("auctions").select("*, p:profiles!seller(name,avatar,status)").eq("status", "active").order("ends_at", { ascending:true }).limit(40),
     ]);
-    services = sR.data || [];
-    jobs = jR.data || [];
-    auctions = aR.data || [];
-  } else {
-    auctions = [
-      { id:101, title:"هوية بصرية كاملة وشعار لمتجر فاخر", category:"des", subcategory:"هوية بصرية", start_price:40, current_price:75, min_increment:5, buy_now_price:180, bid_count:5, ends_at:new Date(Date.now() + 2 * 3600 * 1000).toISOString(), p:{ name:"سارة ديزاين", status:"approved" } },
-      { id:102, title:"قالب تطبيق حجوزات متكامل Figma + UI Kit", category:"des", subcategory:"UI/UX Figma", start_price:60, current_price:95, min_increment:10, buy_now_price:220, bid_count:3, ends_at:new Date(Date.now() + 26 * 3600 * 1000).toISOString(), p:{ name:"كريم UX", status:"approved" } },
-    ];
-    jobs = [
-      { id:201, title:"مطلوب مهندس إنشائي لمراجعة مخططات برج تجاري", category:"eng", budget:null, details:"فحص أحمال وزلازل مع تقرير معتمد خلال 5 أيام.", p:{ name:"شركة الأفق" } },
-    ];
+    services = sR.data || []; freelancers = fR.data || []; jobs = jR.data || []; auctions = aR.data || [];
   }
-
-  const filteredTemplates = SERVICE_TEMPLATES.filter(x =>
-    (!exploreState.cat || x.cat === exploreState.cat) &&
-    (!exploreState.q || x.title.includes(exploreState.q) || x.sub.includes(exploreState.q))
-  );
-
-  const selectedCatObj = CATS.find(c => c.slug === exploreState.cat);
+  const tplList = SERVICE_TEMPLATES.filter(x => (!exploreState.cat || x.cat === exploreState.cat) && (!exploreState.q || (x[currentLang]||x.ar).toLowerCase().includes(exploreState.q.toLowerCase())));
 
   return `
     <div class="card">
-      <div class="chips" style="margin-bottom:10px">
-        <button class="chip ${exploreState.tab==='services'?'on':''}" onclick="switchExplore('services')">الخدمات (${services.length || filteredTemplates.length})</button>
-        <button class="chip ${exploreState.tab==='auctions'?'on':''}" onclick="switchExplore('auctions')">🔨 المزادات (${auctions.length})</button>
-        <button class="chip ${exploreState.tab==='jobs'?'on':''}" onclick="switchExplore('jobs')">المشاريع (${jobs.length})</button>
-      </div>
       <div class="chips" style="margin-bottom:8px">
-        <button class="chip ${!exploreState.cat?'on':''}" onclick="filterCat('')">كل القطاعات (12)</button>
+        <button class="chip ${exploreState.tab==='services'?'on':''}" onclick="switchExplore('services')">${t("tabServices")} (${services.length || tplList.length})</button>
+        <button class="chip ${exploreState.tab==='freelancers'?'on':''}" onclick="switchExplore('freelancers')">🎓 ${t("tabFreelancers")} (${freelancers.length})</button>
+        <button class="chip ${exploreState.tab==='auctions'?'on':''}" onclick="switchExplore('auctions')">🔨 ${t("tabAuctions")} (${auctions.length})</button>
+        <button class="chip ${exploreState.tab==='jobs'?'on':''}" onclick="switchExplore('jobs')">${t("tabJobs")} (${jobs.length})</button>
+      </div>
+      <div class="chips">
+        <button class="chip ${!exploreState.cat?'on':''}" onclick="filterCat('')">${t("all12")}</button>
         ${CATS.map(c => `<button class="chip ${exploreState.cat===c.slug?'on':''}" onclick="filterCat('${c.slug}')">${esc(c[currentLang] || c.ar)}</button>`).join("")}
       </div>
-      ${selectedCatObj ? `<div class="chips">${selectedCatObj.subs.map(s => `<span class="badge badge-gray" style="cursor:pointer" onclick="doSearch('${esc(s)}')">${esc(s)}</span>`).join("")}</div>` : ""}
     </div>
 
     ${exploreState.tab === "services" ? `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-        <h3>الخدمات المتاحة والكتالوج</h3>
-        ${me?.role === "seller" && me?.status === "approved" ? `<button class="btn-pri btn-sm" onclick="openAddServiceModal()">+ أضف خدمة (تُراجع بتلغرام)</button>` : ""}
-      </div>
-      <div class="grid-2">
-        ${services.map(s => `
-          <div class="card" style="margin-bottom:0">
-            <div class="preview-box">
-              ${s.cover_url ? `<img src="${esc(s.cover_url)}" loading="lazy">` : `<span>${esc(catLabel(s.category))}</span>`}
-              <div class="wm-overlay"><span>ثقة • معاينة محمية</span></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
-              <span class="badge badge-gold">${esc(catLabel(s.category))}${s.subcategory ? " • " + esc(s.subcategory) : ""}</span>
-              <b style="color:var(--brand);font-size:13px">${s.pricing_mode === "fixed" ? "$"+s.price : (s.pricing_mode === "range" ? "$"+s.min_price+" - $"+s.max_price : "حسب الميزانية")}</b>
-            </div>
-            <h4 style="margin:6px 0">${esc(s.title)}</h4>
-            <p class="mut" style="font-size:12.5px;margin-bottom:10px">${esc(s.details)}</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px">
-              <span style="font-size:12px;font-weight:700">${esc(s.p?.name || "بائع ثقة")} <span class="badge badge-ok">✓ ${s.p?.trust_score ?? 85}</span></span>
-              <div style="display:flex;gap:6px">
-                <button class="btn-sm" onclick="startDirectChat('${s.seller}')">رسالة</button>
-                <button class="btn-pri btn-sm" onclick="orderServiceDirect(${s.id},'${esc(s.title)}')">اشترِ / خصّص</button>
-              </div>
-            </div>
-          </div>`).join("")}
-
-        ${services.length === 0 ? filteredTemplates.map(tpl => `
-          <div class="card" style="margin-bottom:0">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span class="badge badge-gold">${esc(catLabel(tpl.cat))} • ${esc(tpl.sub)}</span>
-              <span class="badge badge-ok">حسب الميزانية</span>
-            </div>
-            <h4 style="margin-bottom:6px">${esc(tpl.title)}</h4>
-            <p class="mut" style="font-size:12px;margin-bottom:10px">نوع الخدمة: ${tpl.type} • مدة مقترحة: ${tpl.dur}</p>
-            <div style="display:flex;justify-content:flex-end;gap:6px">
-              <button class="btn-pri btn-sm" onclick="orderTemplateDemo('${esc(tpl.title)}')">اطلب حسب ميزانيتك</button>
-            </div>
-          </div>`).join("") : ""}
-      </div>
-    ` : ""}
-
-    ${exploreState.tab === "auctions" ? `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-        <div><h3>🔨 المزادات الحية (0% عمولة بيع)</h3><p class="mut" style="font-size:12px">علامة مائية تلقائية + قبو مقفول للملف الأصلي + Anti-Sniping</p></div>
-        ${me?.role === "seller" && me?.status === "approved" ? `<button class="btn-gold btn-sm" onclick="openAddAuctionModal()">+ إطلاق مزاد جديد</button>` : ""}
-      </div>
-      <div class="grid-2">
-        ${auctions.map(a => `
-          <div class="card" style="margin-bottom:0">
-            <div class="preview-box">
-              ${a.preview_url ? `<img src="${esc(a.preview_url)}" loading="lazy">` : `<span>معاينة محمية بعلامة ثقة</span>`}
-              <div class="wm-overlay"><span>ثقة • نسخة عرض غير قابلة للسرقة</span></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="badge badge-gold">${esc(catLabel(a.category))}</span>
-              <span class="badge badge-red cd" data-end="${esc(a.ends_at)}">--:--:--</span>
-            </div>
-            <h4 style="margin:6px 0">${esc(a.title)}</h4>
-            <div class="field-row" style="margin:8px 0;font-size:13px">
-              <div>أعلى مزايدة: <b style="color:var(--brand)">$${a.current_price}</b></div>
-              <div>عدد المزايدات: <b>${a.bid_count}</b></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:6px">
-              <span style="font-size:12px" class="mut">أقل زيادة: $${a.min_increment}</span>
-              <div style="display:flex;gap:6px">
-                ${a.buy_now_price ? `<button class="btn-gold btn-sm" onclick="placeBidPrompt(${a.id},${a.buy_now_price})">شراء فوري $${a.buy_now_price}</button>` : ""}
-                <button class="btn-pri btn-sm" onclick="placeBidPrompt(${a.id},${Number(a.current_price) + Number(a.min_increment)})">زايد الآن</button>
-              </div>
-            </div>
-          </div>`).join("")}
-      </div>
-    ` : ""}
-
-    ${exploreState.tab === "jobs" ? `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3>طلبات المشاريع المفتوحة</h3>
-        ${me?.role === "buyer" && me?.status === "approved" ? `<button class="btn-gold btn-sm" onclick="openAddJobModal()">+ انشر مشروعك</button>` : ""}
+        <h3>${t("tabServices")}</h3>
+        ${me?.role === "seller" && me?.status === "approved" ? `<button class="btn-pri btn-sm" onclick="openAddServiceModal()">${t("addService")}</button>` : ""}
       </div>
-      ${jobs.map(j => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;gap:8px">
-            <h4>${esc(j.title)}</h4>
-            <b style="color:var(--gold)">${j.budget ? "$"+j.budget : "حسب العروض"}</b>
-          </div>
-          <p class="mut" style="font-size:13px;margin:6px 0 10px">${esc(j.details)}</p>
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="mut" style="font-size:12px">بواسطة: ${esc(j.p?.name || "صاحب عمل")}</span>
-            <button class="btn-pri btn-sm" onclick="openOfferModal(${j.id})">قدّم عرضك</button>
+      <div class="grid-2">
+        ${services.map(s => `<div class="card" style="margin-bottom:0">
+          <div class="preview-box">${s.cover_url ? `<img src="${esc(s.cover_url)}" loading="lazy">` : `<span>${esc(catLabel(s.category))}</span>`}<div class="wm-overlay"><span>${t("protected")}</span></div></div>
+          <div style="display:flex;justify-content:space-between"><span class="badge badge-gold">${esc(catLabel(s.category))}</span><b style="color:var(--brand);font-size:13px">${s.pricing_mode==="fixed"?"$"+s.price:t("byBudget")}</b></div>
+          <h4 style="margin:6px 0">${esc(s.title)}</h4>
+          <p class="mut" style="font-size:12.5px;margin-bottom:10px">${esc(s.details)}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:6px">
+            <div style="display:flex;align-items:center;gap:8px">${avatarHtml(s.p)}<div><b style="font-size:12px">${esc(s.p?.name||"THIQA")}</b>${s.p?.university_name?`<div class="mut" style="font-size:11px">🎓 ${esc(s.p.university_name)}</div>`:""}</div></div>
+            <div style="display:flex;gap:6px"><button class="btn-sm" onclick="startDirectChat('${s.seller}')">${t("message")}</button><button class="btn-pri btn-sm" onclick="orderServiceDirect(${s.id},'${esc(s.title)}')">${t("buyCustom")}</button></div>
           </div>
         </div>`).join("")}
-    ` : ""}`;
-}
+        ${services.length === 0 ? tplList.map(tpl => `<div class="card" style="margin-bottom:0">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge badge-gold">${esc(catLabel(tpl.cat))}</span><span class="badge badge-ok">${t("byBudget")}</span></div>
+          <h4 style="margin-bottom:6px">${esc(tpl[currentLang] || tpl.ar)}</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px">${esc(tpl.dur)}</span><button class="btn-pri btn-sm" onclick="orderTemplateDemo('${esc(tpl[currentLang]||tpl.ar)}')">${t("buyCustom")}</button></div>
+        </div>`).join("") : ""}
+      </div>` : ""}
 
+    ${exploreState.tab === "freelancers" ? `
+      <h3 style="margin-bottom:10px">🎓 ${t("tabFreelancers")}</h3>
+      ${freelancers.length === 0 ? `<div class="card mut" style="text-align:center;padding:30px">${t("noFreelancers")}</div>` :
+        `<div class="grid-2">${freelancers.map(f => `<div class="card" style="margin-bottom:0;display:flex;gap:12px;align-items:flex-start">
+          ${avatarHtml(f, true)}
+          <div style="flex:1">
+            <b>${esc(f.name)} <span class="badge badge-ok">${t("verified")} ✓</span></b>
+            <div class="mut" style="font-size:12px;margin:3px 0">🎓 ${esc(f.university_name || "—")}${f.major ? " • " + esc(f.major) : ""}</div>
+            <p class="mut" style="font-size:12.5px;margin:6px 0">${esc(f.bio || "")}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">${(f.selected_skills||[]).map(sk=>`<span class="badge badge-gray">${esc(sk)}</span>`).join("")}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px">${t("trustScore")}: <b>${f.trust_score}/100</b></span><button class="btn-pri btn-sm" onclick="startDirectChat('${f.id}')">${t("message")}</button></div>
+          </div>
+        </div>`).join("")}</div>`}` : ""}
+
+    ${exploreState.tab === "auctions" ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <div>
+          <h3>🔨 ${t("tabAuctions")}</h3>
+          <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="badge badge-ok">${t("zeroCommBadge")}</span><span class="badge badge-gold">⏱ ${t("antiSnipeBadge")}</span></div>
+        </div>
+        <button class="btn-gold btn-sm" onclick="openAddAuctionModal()">+ ${t("addAuction")}</button>
+      </div>
+      ${auctions.length === 0 ? `<div class="card mut" style="text-align:center;padding:30px">${t("noAuctions")}</div>` :
+        `<div class="grid-2">${auctions.map(a => `<div class="card" style="margin-bottom:0">
+          <div class="preview-box">${a.preview_url ? `<img src="${esc(a.preview_url)}" loading="lazy">` : `<span>${t("protected")}</span>`}<div class="wm-overlay"><span>${t("protected")}</span></div></div>
+          <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><span class="badge badge-gold">${esc(catLabel(a.category))}</span><span class="badge badge-red cd" data-end="${esc(a.ends_at)}">--:--</span></div>
+          <h4 style="margin:6px 0">${esc(a.title)}</h4>
+          <p class="mut" style="font-size:12.5px;margin-bottom:8px">${esc(a.details || "")}</p>
+          <div class="field-row" style="font-size:13px;margin:6px 0"><div>${t("highestBid")}: <b style="color:var(--brand)">$${a.current_price}</b></div><div>${t("bidsCount")}: <b>${a.bid_count}</b></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:12px">
+            <div style="display:flex;align-items:center;gap:6px">${avatarHtml(a.p)}<b>${esc(a.p?.name || "THIQA")}</b></div>
+            <div style="display:flex;gap:4px">
+              <button class="btn-sm" onclick="toggleSaveItem('auction','${a.id}')">🔖</button>
+              <button class="btn-sm" onclick="openReportModal('auction','${a.id}')">⚑</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap">
+            <button class="btn-sm" onclick="openAuctionBidsModal(${a.id})">${t("bidsHistory")}</button>
+            <div style="display:flex;gap:6px">
+              ${a.buy_now_price ? `<button class="btn-gold btn-sm" onclick="placeBidPrompt(${a.id},${a.buy_now_price})">${t("buyNow")} $${a.buy_now_price}</button>` : ""}
+              <button class="btn-pri btn-sm" onclick="placeBidPrompt(${a.id},${Number(a.current_price)+Number(a.min_increment)})">${t("bidNow")}</button>
+            </div>
+          </div>
+        </div>`).join("")}</div>`}` : ""}
+
+    ${exploreState.tab === "jobs" ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <h3>📋 ${t("tabJobs")}</h3>
+        <button class="btn-gold btn-sm" onclick="openAddJobModal()">+ ${t("addJob")}</button>
+      </div>
+      ${jobs.length === 0 ? `<div class="card mut" style="text-align:center;padding:30px">${t("noJobs")}</div>` :
+        jobs.map(j => `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+            <div>
+              <span class="badge badge-gold">${esc(catLabel(j.category))}</span>
+              <span class="badge badge-ok" style="margin-inline-start:4px">${j.status === "assigned" ? t("projectAssignedBadge") : t("projectOpenBadge")}</span>
+              <h4 style="margin:6px 0">${esc(j.title)}</h4>
+            </div>
+            <b style="color:var(--gold);font-size:15px">${j.budget ? "$" + j.budget : t("byBudget")}</b>
+          </div>
+          <p class="mut" style="font-size:13px;margin:6px 0">${esc(j.details)}</p>
+          ${(j.skills_needed || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0">${j.skills_needed.map(sk => `<span class="badge badge-gray">${esc(sk)}</span>`).join("")}</div>` : ""}
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:8px;gap:8px;flex-wrap:wrap">
+            <div class="mut" style="font-size:12px">👤 ${esc(j.p?.name || "—")} • 💬 <b>${j.proposals_count || 0}</b> ${t("proposalsCountLbl")} • ⏱ ${j.deadline_days || 14}d</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn-sm" onclick="toggleSaveItem('job','${j.id}')">🔖</button>
+              <button class="btn-sm" onclick="openReportModal('job','${j.id}')">⚑</button>
+              <button class="btn-sm" onclick="openJobProposalsModal(${j.id})">${t("viewProposals")}</button>
+              ${me && me.id === j.buyer ? `<button class="btn-sm" onclick="toggleJobOpen(${j.id},${!j.open})">${j.open ? t("closeJob") : t("reopenJob")}</button>` : `<button class="btn-pri btn-sm" onclick="openOfferModal(${j.id})">${t("submitOffer")}</button>`}
+            </div>
+          </div>
+        </div>`).join("")}` : ""}`;
+}
 function switchExplore(tab) { exploreState.tab = tab; nav("explore"); }
 function filterCat(cat) { exploreState.cat = cat; nav("explore"); }
 function doSearch(q) { exploreState.q = q.trim(); exploreState.tab = "services"; nav("explore"); }
-
 function startCountdowns() {
-  const tick = () => {
-    document.querySelectorAll(".cd").forEach(el => {
-      const diff = new Date(el.dataset.end).getTime() - Date.now();
-      if (diff <= 0) { el.textContent = "انتهى"; return; }
-      const h = Math.floor(diff / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      el.textContent = `${h}س ${m}د ${s}ث`;
-    });
-  };
-  tick();
-  countdownTimer = setInterval(tick, 1000);
+  const tick = () => document.querySelectorAll(".cd").forEach(el => {
+    const d = new Date(el.dataset.end).getTime() - Date.now();
+    if (d <= 0) { el.textContent = t("ended"); return; }
+    el.textContent = `${Math.floor(d/3600000)}h ${Math.floor((d%3600000)/60000)}m ${Math.floor((d%60000)/1000)}s`;
+  });
+  tick(); countdownTimer = setInterval(tick, 1000);
 }
 
 // ============================================================================
-// 6. المساعد الذكي (AI Studio)
+// 7. المساعد الذكي والرسائل
 // ============================================================================
 function renderAi() {
   return `
-    <div class="hero-box" style="padding:22px;margin-bottom:14px">
-      <div class="badge-top">✨ Gemini AI Studio</div>
-      <h2 style="margin:6px 0">مساعد ثقة الذكي لصياغة الخدمات والتسعير</h2>
-      <p style="margin-bottom:0;font-size:13.5px">يكتب وصف مشروعك، يقترح نطاقاً سعرياً عادلاً لميزانيتك، ويساعدك في إدارة الاتفاق بأمان.</p>
-    </div>
+    <div class="hero-box" style="padding:22px"><div class="badge-top">✨ THIQA AI</div><h2 style="margin:6px 0">${t("aiTitle")}</h2><p style="margin:0;font-size:13.5px">${t("aiSub")}</p></div>
     <div class="card">
-      <div class="chips" style="margin-bottom:10px">
-        <button class="chip" onclick="sendAi('ساعدني أصيغ طلب تصميم هوية بصرية كاملة مع نطاق سعري')">💡 صياغة طلب تصميم</button>
-        <button class="chip" onclick="sendAi('اقترح خطة تسليم آمنة لمشروع برمجة متجر إلكتروني')">🛡️ خطة تسليم آمنة</button>
-      </div>
-      <div class="chat-win" id="aiWin">
-        <div class="bubble b-them">أهلاً بك! أنا مساعد <b>ثقة</b> الذكي. كيف أقدر أساعدك اليوم؟</div>
-        ${aiHistory.map(m => `<div class="bubble ${m.role==='user'?'b-me':'b-them'}">${esc(m.text)}</div>`).join("")}
-      </div>
-      <form onsubmit="event.preventDefault();sendAi($('aiIn').value)" style="display:flex;gap:8px">
-        <input id="aiIn" placeholder="اكتب استفسارك هنا..." required>
-        <button class="btn-pri" type="submit">إرسال</button>
-      </form>
+      <div class="chat-win" id="aiWin"><div class="bubble b-them">${t("aiWelcome")}</div>${aiHistory.map(m=>`<div class="bubble ${m.role==='user'?'b-me':'b-them'}">${esc(m.text)}</div>`).join("")}</div>
+      <form onsubmit="event.preventDefault();sendAi($('aiIn').value)" style="display:flex;gap:8px"><input id="aiIn" placeholder="${t("aiPh")}" required><button class="btn-pri" type="submit">${t("send")}</button></form>
     </div>`;
 }
-
 async function sendAi(q) {
-  q = (q || "").trim();
-  if (!q) return;
-  if ($("aiIn")) $("aiIn").value = "";
+  q = (q || "").trim(); if (!q) return; if ($("aiIn")) $("aiIn").value = "";
   aiHistory.push({ role:"user", text:q });
-  const win = $("aiWin");
-  if (win) win.innerHTML += `<div class="bubble b-me">${esc(q)}</div>`;
+  if ($("aiWin")) $("aiWin").innerHTML += `<div class="bubble b-me">${esc(q)}</div>`;
   try {
-    let reply = "للاستخدام الحي، اربط مفاتيح Supabase + Gemini API Key داخل الإعدادات. سأقوم حينها بصياغة خدماتك وتقدير الأسعار تلقائياً!";
-    if (db) {
-      const { data, error } = await db.functions.invoke("bot", { body: { chat: aiHistory } });
-      if (error) throw error;
-      reply = data?.text || "تعذر الحصول على إجابة";
-    }
+    const { data, error } = await db.functions.invoke("bot", { body: { chat: aiHistory } });
+    if (error) throw error;
+    const reply = data?.text || "...";
     aiHistory.push({ role:"model", text:reply });
-    if (win) { win.innerHTML += `<div class="bubble b-them">${esc(reply)}</div>`; win.scrollTop = win.scrollHeight; }
+    if ($("aiWin")) { $("aiWin").innerHTML += `<div class="bubble b-them">${esc(reply)}</div>`; $("aiWin").scrollTop = $("aiWin").scrollHeight; }
   } catch (e) {
-    if (win) win.innerHTML += `<div class="bubble b-them" style="color:var(--red)">${esc(e.message)}</div>`;
+    if ($("aiWin")) $("aiWin").innerHTML += `<div class="bubble b-them" style="color:var(--red)">${me ? esc(e.message) : t("msgNeedLogin")}</div>`;
   }
 }
 
-// ============================================================================
-// 7. الرسائل وغرفة الصفقة (Realtime + Order Workspace)
-// ============================================================================
 async function renderChat(peerId = null) {
-  if (!me) {
-    return `<div class="card" style="text-align:center;padding:40px"><h3>منطقة المحادثات الآمنة</h3><p class="mut" style="margin:8px 0 16px">سجّل دخولك للوصول لرسائلك وغرف صفقاتك.</p><button class="btn-pri" onclick="nav('me')">${t("login")}</button></div>`;
-  }
+  if (!me) return `<div class="card" style="text-align:center;padding:40px"><h3>${t("chatAuthTitle")}</h3><p class="mut" style="margin:8px 0 16px">${t("chatAuthSub")}</p><button class="btn-pri" onclick="nav('me')">${t("login")}</button></div>`;
   if (peerId) {
     activePeer = peerId;
-    activeOrderRoom = null;
-    subscribeChatRealtime();
-    const { data: peer } = db ? await db.from("profiles").select("name").eq("id", peerId).single() : { data:{ name:"مستخدم ثقة" } };
-    setTimeout(loadChatMessages, 100);
+    if (rtChannel) db.removeChannel(rtChannel);
+    rtChannel = db.channel("thiqa-dm").on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" }, () => loadChatMessages()).subscribe();
+    const { data: peer } = await db.from("profiles").select("name").eq("id", peerId).single();
+    setTimeout(loadChatMessages, 80);
     return `
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
-        <div style="display:flex;align-items:center;gap:8px">
-          <button class="btn-sm" onclick="nav('chat')">→ رجوع</button>
-          <b>${esc(peer?.name || "محادثة موثّقة")}</b>
-        </div>
-        <span class="badge badge-ok">🔒 محمي ضد الأرقام والروابط</span>
-      </div>
-      <div class="card">
-        <div class="chat-win" id="dmWin" style="min-height:280px"></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px"><div style="display:flex;align-items:center;gap:8px"><button class="btn-sm" onclick="nav('chat')">${t("back")}</button><b>${esc(peer?.name||"THIQA")}</b></div><span class="badge badge-ok">🔒 ${t("chatProtected")}</span></div>
+      <div class="card"><div class="chat-win" id="dmWin" style="min-height:260px"></div>
         <form onsubmit="event.preventDefault();sendDm()" style="display:flex;gap:6px;align-items:center">
           <input type="file" id="chatFile" accept="image/*,application/pdf" style="display:none" onchange="uploadChatAttachment(this)">
-          <button type="button" class="btn-icon" onclick="$('chatFile').click()" title="إرفاق ملف">📎</button>
-          <input id="dmIn" placeholder="اكتب رسالتك داخل بيئة ثقة..." required>
-          <button type="submit" class="btn-pri btn-sm">إرسال</button>
+          <button type="button" class="btn-icon" onclick="$('chatFile').click()">📎</button>
+          <input id="dmIn" placeholder="${t("dmPh")}" required>
+          <button type="submit" class="btn-pri btn-sm">${t("send")}</button>
         </form>
       </div>`;
   }
-
-  let inbox = [];
-  if (db) {
-    const { data } = await db.from("messages").select("*, s:profiles!sender(name), r:profiles!receiver(name)")
-      .or(`sender.eq.${me.id},receiver.eq.${me.id}`).is("order_id", null).order("id", { ascending:false }).limit(50);
-    const m = new Map();
-    (data || []).forEach(x => { const o = x.sender === me.id ? x.receiver : x.sender; if (!m.has(o)) m.set(o, x); });
-    inbox = Array.from(m.values());
-  }
-
-  return `
-    <div class="card">
-      <h3 style="margin-bottom:10px">الرسائل المباشرة</h3>
-      ${inbox.length === 0 ? `<p class="mut" style="text-align:center;padding:24px">لا توجد محادثات بعد. افتح أي خدمة لمراسلة البائع أو ادخل لغرف صفقاتك من «حسابي».</p>` :
-        inbox.map(x => {
-          const peer = x.sender === me.id ? x.r : x.s;
-          const pid = x.sender === me.id ? x.receiver : x.sender;
-          return `<div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer" onclick="nav('chat','${pid}')">
-            <b>👤 ${esc(peer?.name || "مستخدم")}</b>
-            <p class="mut" style="font-size:12.5px;margin-top:4px">${esc(x.body)}</p>
-          </div>`;
-        }).join("")}
-    </div>`;
+  const { data } = await db.from("messages").select("*, s:profiles!sender(name,avatar), r:profiles!receiver(name,avatar)").or(`sender.eq.${me.id},receiver.eq.${me.id}`).is("order_id", null).order("id", { ascending:false }).limit(50);
+  const map = new Map(); (data || []).forEach(x => { const o = x.sender === me.id ? x.receiver : x.sender; if (!map.has(o)) map.set(o, x); });
+  const inbox = Array.from(map.values());
+  return `<div class="card"><h3 style="margin-bottom:10px">${t("dmTitle")}</h3>${inbox.length===0?`<p class="mut" style="text-align:center;padding:24px">${t("dmEmpty")}</p>`:inbox.map(x=>{const p=x.sender===me.id?x.r:x.s;const pid=x.sender===me.id?x.receiver:x.sender;return `<div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;align-items:center" onclick="nav('chat','${pid}')">${avatarHtml(p)}<div><b>${esc(p?.name||"THIQA")}</b><div class="mut" style="font-size:12px">${esc(x.body)}</div></div></div>`;}).join("")}</div>`;
 }
-
-function subscribeChatRealtime() {
-  if (!db) return;
-  if (rtChannel) db.removeChannel(rtChannel);
-  rtChannel = db.channel("thiqa-dm")
-    .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" }, () => loadChatMessages())
-    .subscribe();
-}
-
 async function loadChatMessages() {
-  if (!db || !activePeer || !$("dmWin")) return;
-  const { data } = await db.from("messages").select("*")
-    .is("order_id", activeOrderRoom)
-    .or(`and(sender.eq.${me.id},receiver.eq.${activePeer}),and(sender.eq.${activePeer},receiver.eq.${me.id})`)
-    .order("id", { ascending:true });
-  $("dmWin").innerHTML = (data || []).map(m => `
-    <div class="bubble ${m.sender===me.id?'b-me':'b-them'}">
-      ${m.file ? `<a href="#" style="color:inherit;font-weight:800" onclick="openSignedFile('chat','${esc(m.file)}');return false">📎 فتح الملف المرفق</a>` : esc(m.body)}
-    </div>`).join("");
+  if (!activePeer || !$("dmWin")) return;
+  let q = db.from("messages").select("*").or(`and(sender.eq.${me.id},receiver.eq.${activePeer}),and(sender.eq.${activePeer},receiver.eq.${me.id})`).order("id", { ascending:true });
+  q = activeOrderRoom ? q.eq("order_id", activeOrderRoom) : q.is("order_id", null);
+  const { data } = await q;
+  $("dmWin").innerHTML = (data || []).map(m => `<div class="bubble ${m.sender===me.id?'b-me':'b-them'}">${m.file ? `<a href="#" style="color:inherit;font-weight:800" onclick="openSignedFile('chat','${esc(m.file)}');return false">📎 File</a>` : esc(m.body)}</div>`).join("");
   $("dmWin").scrollTop = $("dmWin").scrollHeight;
 }
-
 async function sendDm() {
-  const txt = $("dmIn").value.trim();
-  if (!txt || !db) return;
-  $("dmIn").value = "";
+  const txt = $("dmIn").value.trim(); if (!txt) return; $("dmIn").value = "";
   const { error } = await db.rpc("send_dm", { other: activePeer, msg: txt, p_order_id: activeOrderRoom });
-  if (error) return toast("تنبيه أمان: " + error.message);
-  loadChatMessages();
+  if (error) return toast(error.message); loadChatMessages();
 }
-
 async function uploadChatAttachment(inp) {
-  const raw = inp.files?.[0];
-  if (!raw || !db || !me) return;
+  const raw = inp.files?.[0]; if (!raw || !me) return;
   try {
     const file = raw.type.startsWith("image/") ? await compressImage(raw, { maxDim:1400, maxKB:400 }) : raw;
     const path = `${me.id}/${Date.now()}_${file.name}`;
-    const { error } = await db.storage.from("chat").upload(path, file);
-    if (error) throw error;
-    await db.rpc("send_file", { other: activePeer, path, p_order_id: activeOrderRoom });
-    toast("تم رفع الملف بأمان ✓");
-    loadChatMessages();
+    const { error } = await db.storage.from("chat").upload(path, file); if (error) throw error;
+    await db.rpc("send_file", { other: activePeer, path, p_order_id: activeOrderRoom }); loadChatMessages();
   } catch (e) { toast(e.message); }
 }
-
 async function openSignedFile(bucket, path) {
-  if (!db) return toast("متاح بعد ربط Supabase");
   const { data, error } = await db.storage.from(bucket).createSignedUrl(path, 300);
-  if (error || !data?.signedUrl) return toast("هذا الملف مقفول حتى اكتمال الصفقة");
-  window.open(data.signedUrl, "_blank");
+  if (error || !data?.signedUrl) return toast("Locked"); window.open(data.signedUrl, "_blank");
 }
-
-function startDirectChat(peerId) {
-  if (!me) { toast("يرجى تسجيل الدخول أولاً"); return nav("me"); }
-  nav("chat", peerId);
-}
+function startDirectChat(peerId) { if (!me) { toast(t("msgNeedLogin")); return nav("me"); } activeOrderRoom = null; nav("chat", peerId); }
 
 // ============================================================================
-// 8. حسابي + الملف الشخصي الغني + قفل الشهادة (3 مهارات) + KYC + غرفة الصفقة
+// 8. حسابي (تسجيل بالجامعة والتخصص الإلزامي + صورة بروفايل إلزامية + Auth كامل)
 // ============================================================================
 async function renderAccount() {
   if (!me) {
     return `
-      <div class="hero-box" style="text-align:center;padding:28px 18px;margin-bottom:14px">
-        <h2>انضم إلى مجتمع ثقة</h2>
-        <p style="margin:6px auto 0">حساب موثّق • حماية كاملة • مزادات بدون عمولة بيع</p>
-      </div>
+      <div class="hero-box" style="text-align:center;padding:26px 18px"><h2>${t("joinTitle")}</h2><p style="margin:6px auto 0">${t("joinSub")}</p></div>
       <div class="card">
         <div class="chips" style="justify-content:center;margin-bottom:14px">
-          <button class="chip on" id="tLog" onclick="toggleAuthTab('login')">تسجيل الدخول</button>
-          <button class="chip" id="tSig" onclick="toggleAuthTab('signup')">إنشاء حساب جديد</button>
+          <button class="chip on" id="tLog" onclick="toggleAuthTab('login')">${t("login")}</button>
+          <button class="chip" id="tSig" onclick="toggleAuthTab('signup')">${t("signup")}</button>
+        </div>
+        <div id="verifyEmailBox" hidden style="background:var(--brand-light);border:1px solid var(--brand);border-radius:16px;padding:16px;text-align:center;margin-bottom:14px">
+          <h4 style="color:var(--brand);margin-bottom:6px">📩 ${t("verifyTitle")}</h4>
+          <p style="font-size:13px;margin-bottom:10px"><b id="verifyEmailAddr"></b><br>${t("verifyBody")}</p>
+          <button type="button" class="btn-pri btn-sm" onclick="resendVerification()">${t("resendBtn")}</button>
         </div>
         <form id="fLog" onsubmit="event.preventDefault();doLogin(this)">
-          <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
-          <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" required></div>
-          <button class="btn-pri" style="width:100%">دخول</button>
+          <div class="form-group"><label>${t("email")}</label><input type="email" name="email" id="loginEmail" required></div>
+          <div class="form-group"><label>${t("password")}</label><div class="pw-wrap"><input type="password" name="password" id="loginPw" required><button type="button" class="pw-eye" onclick="togglePw('loginPw',this)">👁</button></div></div>
+          <div style="text-align:end;margin:-6px 0 12px"><a href="#" style="font-size:12.5px;color:var(--brand);font-weight:700;text-decoration:none" onclick="openForgotPwModal();return false">${t("forgot")}</a></div>
+          <button class="btn-pri" style="width:100%">${t("login")}</button>
         </form>
         <form id="fSig" hidden onsubmit="event.preventDefault();doSignup(this)">
-          <div class="form-group"><label>الاسم الكامل كما في الهوية</label><input type="text" name="name" required></div>
-          <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
-          <div class="form-group"><label>نوع الحساب</label>
-            <select name="role"><option value="buyer">صاحب عمل (مشتري)</option><option value="seller">مستقل محترف (بائع — يتطلب شهادة)</option></select>
+          <div class="form-group"><label>${t("fullName")}</label><input type="text" name="name" required></div>
+          <div class="form-group"><label>${t("email")}</label><input type="email" name="email" required></div>
+          <div class="form-group"><label>${t("roleLbl")}</label><select name="role" id="sigRole" onchange="toggleSellerUni(this.value)"><option value="buyer">${t("buyerRole")}</option><option value="seller">${t("sellerRole")}</option></select></div>
+          <div id="sellerUniZone" hidden>
+            <div class="field-row">
+              <div class="form-group"><label>${t("uni")} *</label><input type="text" name="university_name" id="sigUni"></div>
+              <div class="form-group"><label>${t("major")} *</label><input type="text" name="major" id="sigMajor"></div>
+            </div>
           </div>
-          <div class="form-group"><label>كلمة المرور (10 خانات على الأقل + رقم + رمز)</label><input type="password" name="password" minlength="10" required></div>
-          <button class="btn-pri" style="width:100%">إنشاء الحساب</button>
+          <div class="form-group"><label>${t("pwRule")}</label><div class="pw-wrap"><input type="password" name="password" id="signupPw" minlength="10" required><button type="button" class="pw-eye" onclick="togglePw('signupPw',this)">👁</button></div></div>
+          <button class="btn-pri" style="width:100%">${t("signup")}</button>
         </form>
       </div>`;
   }
 
-  const allowed = me.approved_categories || [];
-  const selected = me.selected_skills || [];
+  const allowed = me.approved_categories || [], selected = me.selected_skills || [];
   const kycCode = (me.id || "0000").slice(-4).toUpperCase();
-  const statusMap = {
-    approved:'<span class="badge badge-ok">موثّق ✓</span>',
-    pending:'<span class="badge badge-gold">قيد المراجعة ⏳</span>',
-    rejected:`<span class="badge badge-red">مرفوض: ${esc(me.reason||"")}</span>`,
-    new:'<span class="badge badge-gray">غير موثّق بعد</span>'
-  };
-
-  let orders = [];
-  if (db) {
-    const { data } = await db.from("orders").select("*, b:profiles!buyer(name), s:profiles!seller(name)")
-      .or(`buyer.eq.${me.id},seller.eq.${me.id}`).order("id", { ascending:false }).limit(25);
-    orders = data || [];
-  }
+  const sBadge = { approved:`<span class="badge badge-ok">${t("verified")} ✓</span>`, pending:`<span class="badge badge-gold">${t("pending")} ⏳</span>`, rejected:`<span class="badge badge-red">${t("rejected")}: ${esc(me.reason||"")}</span>`, new:`<span class="badge badge-gray">${t("unverified")}</span>` }[me.status] || "";
+  const { data: orders } = await db.from("orders").select("*").or(`buyer.eq.${me.id},seller.eq.${me.id}`).order("id", { ascending:false }).limit(25);
 
   return `
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-      <div>
-        <h2>${esc(me.name)} ${statusMap[me.status] || ""}</h2>
-        <div class="mut" style="font-size:12.5px">${me.role==='seller'?'بائع محترف':'صاحب عمل (مشتري)'} • مؤشر الثقة: <b>${me.trust_score ?? 0}/100</b></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        ${avatarHtml(me, true)}
+        <div>
+          <h2>${esc(me.name)} ${sBadge}</h2>
+          <div class="mut" style="font-size:12.5px">${me.role==='seller'?t("sellerRole"):t("buyerRole")} • ${t("trustScore")}: <b>${me.trust_score??0}/100</b></div>
+          ${me.university_name ? `<div class="mut" style="font-size:12px">🎓 ${esc(me.university_name)}${me.major?" • "+esc(me.major):""}</div>` : ""}
+        </div>
       </div>
-      <button class="btn-sm" onclick="doSignOut()">خروج</button>
+      <button class="btn-sm" onclick="doSignOut()">${t("logout")}</button>
     </div>
 
     ${(me.status === "new" || me.status === "rejected") ? `
       <div class="card" style="border:2px solid var(--gold)">
-        <h3>🛡 طلب التوثيق والتدقيق اليدوي</h3>
-        <p class="mut" style="font-size:12.5px">تُضغط الصور تلقائياً داخل جهازك بصيغة WebP عالية الوضوح قبل الرفع.</p>
+        <h3>🛡 ${t("kycTitle")}</h3>
         <div style="text-align:center;background:var(--bg);border-radius:14px;padding:12px;margin:10px 0">
-          <div style="font-size:12px;font-weight:700">اكتب هذا الرمز على ورقة واحمله مع الهوية في السيلفي:</div>
-          <div class="sec-code">${kycCode}</div>
+          <div style="font-size:12px;font-weight:700">${t("kycNote")}</div><div class="sec-code">${kycCode}</div>
         </div>
-        <form onsubmit="event.preventDefault();uploadKyc(this)">
-          <div class="upload-box" onclick="$('fIdF').click()"><b>1. وجه الهوية</b><div class="mut" id="lIdF">اضغط لاختيار الصورة</div><input id="fIdF" type="file" accept="image/*" required onchange="showPicked(this,'lIdF')"></div>
-          <div class="upload-box" onclick="$('fIdB').click()"><b>2. ظهر الهوية</b><div class="mut" id="lIdB">اضغط لاختيار الصورة</div><input id="fIdB" type="file" accept="image/*" required onchange="showPicked(this,'lIdB')"></div>
-          <div class="upload-box" onclick="$('fSf').click()"><b>3. سيلفي مع الهوية + رمز الأمان</b><div class="mut" id="lSf">اضغط لاختيار الصورة</div><input id="fSf" type="file" accept="image/*" required onchange="showPicked(this,'lSf')"></div>
+        <form onsubmit="event.preventDefault();uploadKyc()">
+          ${me.role === "seller" ? `<div class="upload-box" onclick="$('fAv').click()"><b>📷 ${t("uploadAvatar")}</b><div class="mut" id="lAv"></div><input id="fAv" type="file" accept="image/*" ${me.avatar?'':'required'} onchange="showPicked(this,'lAv')"></div>` : ""}
+          <div class="upload-box" onclick="$('fIdF').click()"><b>${t("idFront")}</b><div class="mut" id="lIdF"></div><input id="fIdF" type="file" accept="image/*" required onchange="showPicked(this,'lIdF')"></div>
+          <div class="upload-box" onclick="$('fIdB').click()"><b>${t("idBack")}</b><div class="mut" id="lIdB"></div><input id="fIdB" type="file" accept="image/*" required onchange="showPicked(this,'lIdB')"></div>
+          <div class="upload-box" onclick="$('fSf').click()"><b>${t("selfie")}</b><div class="mut" id="lSf"></div><input id="fSf" type="file" accept="image/*" required onchange="showPicked(this,'lSf')"></div>
           ${me.role === "seller" ? `
-            <div class="upload-box" onclick="$('fDeg').click()"><b>4. الشهادة الجامعية</b><div class="mut" id="lDeg">صورة أو PDF</div><input id="fDeg" type="file" accept="image/*,.pdf" required onchange="showPicked(this,'lDeg')"></div>
-            <div class="upload-box" onclick="$('fDegS').click()"><b>5. سيلفي حاملاً الشهادة</b><div class="mut" id="lDegS">اضغط لاختيار الصورة</div><input id="fDegS" type="file" accept="image/*" required onchange="showPicked(this,'lDegS')"></div>
+            <div class="upload-box" onclick="$('fDeg').click()"><b>${t("deg")}</b><div class="mut" id="lDeg"></div><input id="fDeg" type="file" accept="image/*,.pdf" required onchange="showPicked(this,'lDeg')"></div>
+            <div class="upload-box" onclick="$('fDegS').click()"><b>${t("degSelfie")}</b><div class="mut" id="lDegS"></div><input id="fDegS" type="file" accept="image/*" required onchange="showPicked(this,'lDegS')"></div>
           ` : ""}
-          <button id="kycBtn" class="btn-gold" style="width:100%">إرسال الوثائق للمراجعة</button>
+          <button id="kycBtn" class="btn-gold" style="width:100%">${t("submitKyc")}</button>
         </form>
       </div>` : ""}
 
     <div class="card">
-      <h3 style="margin-bottom:8px">بيانات الملف الشخصي والجامعة والمهارات (بحد أقصى 3)</h3>
       <form onsubmit="event.preventDefault();saveProfile(this)">
         <div class="field-row">
-          <div class="form-group"><label>الجامعة</label><input name="university_name" value="${esc(me.university_name||"")}" placeholder="مثال: الجامعة اللبنانية"></div>
-          <div class="form-group"><label>التخصص الجامعي</label><input name="major" value="${esc(me.major||"")}" placeholder="مثال: تصميم غرافيكي"></div>
+          <div class="form-group"><label>${t("uni")}</label><input name="university_name" value="${esc(me.university_name||"")}" ${me.role==='seller'?'required':''}></div>
+          <div class="form-group"><label>${t("major")}</label><input name="major" value="${esc(me.major||"")}" ${me.role==='seller'?'required':''}></div>
         </div>
         <div class="field-row">
-          <div class="form-group"><label>سنة التخرج</label><input type="number" name="grad_year" value="${esc(me.grad_year||"")}" placeholder="2023"></div>
-          <div class="form-group"><label>سنة الميلاد (خاصة)</label><input type="number" name="birth_year" value="${esc(me.birth_year||"")}" placeholder="1999"></div>
+          <div class="form-group"><label>${t("gradYear")}</label><input type="number" name="grad_year" value="${esc(me.grad_year||"")}"></div>
+          <div class="form-group"><label>${t("birthYear")}</label><input type="number" name="birth_year" value="${esc(me.birth_year||"")}"></div>
         </div>
-        <div class="form-group"><label>نبذة مهنية</label><textarea name="bio" rows="2">${esc(me.bio||"")}</textarea></div>
-        ${me.role === "seller" ? `
-          <div class="form-group">
-            <label>المهارات الفرعية المسموحة حسب شهادتك (${selected.length}/3)</label>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px" id="skillsPicker">
-              ${allowed.length === 0 ? `<span class="mut" style="font-size:12px">تُفتح المهارات تلقائياً فور اعتماد شهادتك وتخصصك من الإدارة عبر تلغرام.</span>` :
-                CATS.filter(c => allowed.includes(c.slug)).flatMap(c => c.subs.map(sub => {
-                  const on = selected.includes(sub);
-                  return `<span class="skill-pill ${on?'on':''}" onclick="toggleSkill(this,'${esc(sub)}')">${esc(sub)}</span>`;
-                })).join("")}
-            </div>
-          </div>` : ""}
-        <button class="btn-pri">حفظ التعديلات</button>
+        <div class="form-group"><label>${t("bio")}</label><textarea name="bio" rows="2">${esc(me.bio||"")}</textarea></div>
+        ${me.role === "seller" ? `<div class="form-group"><label>${t("skillsLbl")} (${selected.length}/3)</label><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+          ${allowed.length===0 ? `<span class="mut" style="font-size:12px">${t("skillsWait")}</span>` : CATS.filter(c=>allowed.includes(c.slug)).flatMap(c=>c.subs.map(sub=>`<span class="skill-pill ${selected.includes(sub)?'on':''}" onclick="toggleSkill(this,'${esc(sub)}')">${esc(sub)}</span>`)).join("")}
+        </div></div>` : ""}
+        <button class="btn-pri">${t("save")}</button>
       </form>
     </div>
 
     <div class="card">
-      <h3 style="margin-bottom:10px">طلباتي وغرف الصفقات (${orders.length})</h3>
-      ${orders.length === 0 ? `<p class="mut" style="font-size:13px">لا توجد صفقات حالياً.</p>` :
-        orders.map(o => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap">
-            <div>
-              <b>#${o.id} • ${esc(o.title)}</b>
-              <div class="mut" style="font-size:12px">$${o.price} • <span class="badge badge-ok">${esc(o.status)}</span></div>
-            </div>
-            <button class="btn-pri btn-sm" onclick="openOrderRoom(${o.id})">فتح غرفة الصفقة</button>
-          </div>`).join("")}
+      <h3 style="margin-bottom:10px">${t("myOrders")} (${(orders||[]).length})</h3>
+      ${(orders||[]).length===0 ? `<p class="mut" style="font-size:13px">${t("noOrders")}</p>` :
+        orders.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap"><div><b>#${o.id} • ${esc(o.title)}</b><div class="mut" style="font-size:12px">$${o.price} • <span class="badge badge-ok">${esc(o.status)}</span></div></div><button class="btn-pri btn-sm" onclick="openOrderRoom(${o.id})">${t("openRoom")}</button></div>`).join("")}
     </div>`;
 }
 
-let tempSkills = [];
+function toggleSellerUni(val) {
+  const show = val === "seller";
+  $("sellerUniZone").hidden = !show;
+  $("sigUni").required = show;
+  $("sigMajor").required = show;
+}
+function toggleAuthTab(which) {
+  $("tLog").classList.toggle("on", which === "login"); $("tSig").classList.toggle("on", which === "signup");
+  $("fLog").hidden = which !== "login"; $("fSig").hidden = which !== "signup";
+}
+function showPicked(inp, lid) { if (inp.files?.[0]) $(lid).textContent = "✓ " + inp.files[0].name; }
 function toggleSkill(el, sub) {
   const cur = new Set(me.selected_skills || []);
-  if (cur.has(sub)) cur.delete(sub);
-  else {
-    if (cur.size >= 3) return toast("الحد الأقصى 3 مهارات فرعية فقط");
-    cur.add(sub);
-  }
-  me.selected_skills = Array.from(cur);
-  el.classList.toggle("on");
+  if (cur.has(sub)) cur.delete(sub); else { if (cur.size >= 3) return toast("Max 3"); cur.add(sub); }
+  me.selected_skills = Array.from(cur); el.classList.toggle("on");
 }
-
-function toggleAuthTab(which) {
-  $("tLog").classList.toggle("on", which === "login");
-  $("tSig").classList.toggle("on", which === "signup");
-  $("fLog").hidden = which !== "login";
-  $("fSig").hidden = which !== "signup";
+function showVerifyBox(email) { pendingVerifyEmail = email; if ($("verifyEmailAddr")) $("verifyEmailAddr").textContent = email; if ($("verifyEmailBox")) $("verifyEmailBox").hidden = false; }
+async function resendVerification() {
+  if (!pendingVerifyEmail) return;
+  const { error } = await db.auth.resend({ type: "signup", email: pendingVerifyEmail, options: { emailRedirectTo: location.origin } });
+  toast(error ? error.message : t("msgVerifySent"));
 }
-function showPicked(inp, lid) {
-  if (inp.files?.[0]) $(lid).textContent = "✓ " + inp.files[0].name;
+function openForgotPwModal() {
+  openModal(t("resetTitle"), `<form onsubmit="event.preventDefault();sendPasswordReset(this)"><div class="form-group"><label>${t("email")}</label><input type="email" name="email" value="${esc($('loginEmail')?.value||'')}" required></div><button class="btn-pri" style="width:100%">${t("resetSend")}</button></form>`);
 }
-
+async function sendPasswordReset(f) {
+  const { error } = await db.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: location.origin });
+  if (error) return toast(error.message); closeModal(); toast(t("msgVerifySent"));
+}
+function openNewPasswordModal() {
+  openModal(t("newPwTitle"), `<form onsubmit="event.preventDefault();saveNewPassword(this)"><div class="form-group"><label>${t("pwRule")}</label><div class="pw-wrap"><input type="password" name="password" id="newResetPw" minlength="10" required><button type="button" class="pw-eye" onclick="togglePw('newResetPw',this)">👁</button></div></div><button class="btn-pri" style="width:100%">${t("savePw")}</button></form>`);
+}
+async function saveNewPassword(f) {
+  const pw = f.password.value;
+  if (!/(?=.*[0-9])(?=.*[^A-Za-z0-9]).{10,}/.test(pw)) return toast(t("pwRule"));
+  const { error } = await db.auth.updateUser({ password: pw }); if (error) return toast(error.message);
+  closeModal(); await loadMe(); toast(t("msgSaved")); nav("me");
+}
 async function doLogin(form) {
-  if (!db) return toast("أضف مفاتيح Supabase في الكود لتفعيل الدخول");
-  const { error } = await db.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
-  if (error) return toast(error.message);
-  await loadMe(); toast("تم تسجيل الدخول بنجاح ✓"); nav("me");
+  const email = form.email.value.trim();
+  const { error } = await db.auth.signInWithPassword({ email, password: form.password.value });
+  if (error) {
+    const m = String(error.message || "").toLowerCase();
+    if (m.includes("email not confirmed")) { showVerifyBox(email); return toast(t("msgNotConfirmed")); }
+    if (m.includes("invalid login credentials")) return toast(t("msgBadCreds"));
+    return toast(error.message);
+  }
+  await loadMe(); toast(t("msgLoggedIn")); nav("me");
 }
-
 async function doSignup(form) {
-  if (!db) return toast("أضف مفاتيح Supabase في الكود لتفعيل التسجيل");
-  const pw = form.password.value;
-  if (!/(?=.*[0-9])(?=.*[^A-Za-z0-9]).{10,}/.test(pw)) return toast("كلمة المرور يجب أن تكون 10 خانات مع رقم ورمز خاص");
-  const { error } = await db.auth.signUp({
-    email: form.email.value.trim(), password: pw,
-    options: { data: { name: form.name.value.trim(), role: form.role.value } }
+  const email = form.email.value.trim(), pw = form.password.value;
+  if (!/(?=.*[0-9])(?=.*[^A-Za-z0-9]).{10,}/.test(pw)) return toast(t("pwRule"));
+  const role = form.role.value;
+  const { data, error } = await db.auth.signUp({
+    email, password: pw,
+    options: {
+      emailRedirectTo: location.origin,
+      data: {
+        name: form.name.value.trim(), role,
+        university_name: role === "seller" ? form.university_name.value.trim() : "",
+        major: role === "seller" ? form.major.value.trim() : "",
+      }
+    }
   });
   if (error) return toast(error.message);
-  await loadMe(); toast("تم إنشاء الحساب ✓"); nav("me");
+  if (!data?.session) { showVerifyBox(email); form.reset(); return toast(t("msgVerifySent")); }
+  await loadMe(); toast(t("msgLoggedIn")); nav("me");
 }
-
-async function doSignOut() {
-  if (db) await db.auth.signOut();
-  me = null; renderHeader(); nav("home");
-}
-
-async function saveProfile(form) {
-  if (!db || !me) return toast("متاح بعد ربط Supabase");
+async function doSignOut() { await db.auth.signOut(); me = null; renderHeader(); nav("home"); }
+async function saveProfile(f) {
   const { error } = await db.from("profiles").update({
-    university_name: form.university_name.value.trim() || null,
-    major: form.major.value.trim() || null,
-    grad_year: form.grad_year.value ? Number(form.grad_year.value) : null,
-    birth_year: form.birth_year.value ? Number(form.birth_year.value) : null,
-    bio: form.bio.value.trim() || null,
-    selected_skills: (me.selected_skills || []).slice(0, 3),
+    university_name: f.university_name.value.trim() || null, major: f.major.value.trim() || null,
+    grad_year: f.grad_year.value ? Number(f.grad_year.value) : null, birth_year: f.birth_year.value ? Number(f.birth_year.value) : null,
+    bio: f.bio.value.trim() || null, selected_skills: (me.selected_skills || []).slice(0, 3),
   }).eq("id", me.id);
-  if (error) return toast(error.message);
-  await loadMe(); toast("تم تحديث ملفك بنجاح ✓"); nav("me");
+  if (error) return toast(error.message); await loadMe(); toast(t("msgSaved")); nav("me");
 }
-
 async function uploadKyc() {
-  if (!db || !me) return;
-  const btn = $("kycBtn");
-  btn.disabled = true; btn.textContent = "جاري ضغط ورفع الملفات...";
+  const btn = $("kycBtn"); btn.disabled = true; btn.textContent = t("loading");
   try {
-    const items = [
-      { name:"id_front", f:$("fIdF").files[0] },
-      { name:"id_back", f:$("fIdB").files[0] },
-      { name:"selfie", f:$("fSf").files[0] },
-    ];
-    if (me.role === "seller") {
-      items.push({ name:"degree", f:$("fDeg").files[0] });
-      items.push({ name:"degree_selfie", f:$("fDegS").files[0] });
+    if (me.role === "seller" && $("fAv")?.files?.[0]) {
+      const av = await compressImage($("fAv").files[0], { maxDim:600, maxKB:180, quality:0.84 });
+      const avPath = `${me.id}/avatar.webp`;
+      const { error: aErr } = await db.storage.from("avatars").upload(avPath, av, { upsert:true }); if (aErr) throw aErr;
+      const avUrl = db.storage.from("avatars").getPublicUrl(avPath).data.publicUrl;
+      await db.from("profiles").update({ avatar: avUrl }).eq("id", me.id);
     }
+    const items = [{ name:"id_front", f:$("fIdF").files[0] }, { name:"id_back", f:$("fIdB").files[0] }, { name:"selfie", f:$("fSf").files[0] }];
+    if (me.role === "seller") { items.push({ name:"degree", f:$("fDeg").files[0] }); items.push({ name:"degree_selfie", f:$("fDegS").files[0] }); }
     for (const it of items) {
       if (!it.f) continue;
       const ready = it.f.type.startsWith("image/") ? await compressImage(it.f, { maxDim:1920, maxKB:800, quality:0.85 }) : it.f;
-      const { error } = await db.storage.from("docs").upload(`${me.id}/${it.name}`, ready, { upsert:true });
-      if (error) throw error;
+      const { error } = await db.storage.from("docs").upload(`${me.id}/${it.name}`, ready, { upsert:true }); if (error) throw error;
     }
-    const { error: rErr } = await db.rpc("submit_verification");
-    if (rErr) throw rErr;
-    toast("تم تسليم الوثائق بنجاح — سيصلك القرار بعد المراجعة ✓");
-    await loadMe(); nav("me");
-  } catch (e) { toast(e.message); }
-  finally { btn.disabled = false; btn.textContent = "إرسال الوثائق للمراجعة"; }
+    const { error: rErr } = await db.rpc("submit_verification"); if (rErr) throw rErr;
+    toast(t("msgSaved")); await loadMe(); nav("me");
+  } catch (e) { toast(e.message); } finally { btn.disabled = false; btn.textContent = t("submitKyc"); }
 }
 
-// ============================================================================
-// 9. النوافذ المنبثقة: إضافة خدمة / مزاد / مشروع / عرض / منشور / غرفة الصفقة
-// ============================================================================
-function openPostModal() {
-  openModal("نشر مشاركة في مجتمع ثقة", `
-    <form onsubmit="event.preventDefault();submitPost(this)">
-      <div class="form-group"><textarea name="body" rows="3" placeholder="شارك إنجازك أو خبرتك..." required></textarea></div>
-      <button class="btn-pri" style="width:100%">نشر</button>
-    </form>`);
-}
-async function submitPost(f) {
-  if (!db) return toast("متاح بعد ربط Supabase");
-  const { error } = await db.from("posts").insert({ body: f.body.value.trim() });
-  if (error) return toast(error.message);
-  closeModal(); toast("تم النشر ✓"); nav("home");
-}
-
+// النوافذ المنبثقة
+function openPostModal() { openModal(t("newPost"), `<form onsubmit="event.preventDefault();submitPost(this)"><div class="form-group"><textarea name="body" rows="3" required></textarea></div><button class="btn-pri" style="width:100%">${t("send")}</button></form>`); }
+async function submitPost(f) { const { error } = await db.from("posts").insert({ body:f.body.value.trim() }); if (error) return toast(error.message); closeModal(); nav("home"); }
 function openAddServiceModal() {
-  const allowed = me?.approved_categories || [];
-  const opts = CATS.filter(c => allowed.includes(c.slug));
-  openModal("إضافة خدمة جديدة (تُراجع عبر تلغرام)", `
-    <form onsubmit="event.preventDefault();submitNewService(this)">
-      <div class="form-group"><label>عنوان الخدمة</label><input name="title" required></div>
-      <div class="form-group"><label>وصف المخرجات بالتفصيل</label><textarea name="details" rows="3" required></textarea></div>
-      <div class="field-row">
-        <div class="form-group"><label>القطاع (حسب شهادتك)</label>
-          <select name="category" required>${opts.map(c => `<option value="${c.slug}">${esc(c.ar)}</option>`).join("") || `<option value="">بانتظار اعتماد التخصص</option>`}</select>
-        </div>
-        <div class="form-group"><label>نظام التسعير</label>
-          <select name="pricing_mode"><option value="by_budget">حسب ميزانية المشتري</option><option value="fixed">سعر ثابت</option></select>
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="form-group"><label>السعر (اختياري)</label><input type="number" name="price" min="5" placeholder="اتركه فارغاً لوضع الميزانية"></div>
-        <div class="form-group"><label>مدة التسليم (أيام)</label><input type="number" name="delivery_days" value="7" min="1"></div>
-      </div>
-      <div class="form-group"><label>صورة الغلاف (تُضغط وتُدمغ بعلامة ثقة تلقائياً)</label><input type="file" name="cover" accept="image/*"></div>
-      <div class="form-group"><label>فيديو تعريفي (اختياري: 15–30 ثانية / 720p / 6MB max)</label><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></div>
-      <button class="btn-pri" style="width:100%">إرسال للموافقة عبر تلغرام</button>
-    </form>`);
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  if (me.role !== "seller" || me.status !== "approved") return toast(t("needApproveSeller"));
+  const opts = CATS.filter(c => (me?.approved_categories || []).includes(c.slug));
+  openModal(t("addService"), `<form onsubmit="event.preventDefault();submitNewService(this)">
+    <div class="form-group"><label>${t("svcTitleLbl")}</label><input name="title" required></div>
+    <div class="form-group"><label>${t("svcDetailsLbl")}</label><textarea name="details" rows="3" required></textarea></div>
+    <div class="field-row">
+      <div class="form-group"><label>${t("jobCatLbl")}</label><select name="category">${opts.map(c=>`<option value="${c.slug}">${esc(c[currentLang]||c.ar)}</option>`).join("")}</select></div>
+      <div class="form-group"><label>${t("byBudget")}</label><select name="pricing_mode"><option value="by_budget">${t("byBudget")}</option><option value="fixed">Fixed</option></select></div>
+    </div>
+    <div class="field-row">
+      <div class="form-group"><label>${t("svcPriceLbl")}</label><input type="number" name="price" min="5" placeholder="$"></div>
+      <div class="form-group"><label>${t("svcDaysLbl")}</label><input type="number" name="delivery_days" value="7" min="1"></div>
+    </div>
+    <div class="form-group"><label>${t("svcCoverLbl")}</label><input type="file" name="cover" accept="image/*"></div>
+    <div class="form-group"><label>${t("svcVideoLbl")}</label><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></div>
+    <button class="btn-pri" style="width:100%">${t("send")}</button>
+  </form>`);
 }
 async function submitNewService(f) {
-  if (!db) return toast("متاح بعد ربط Supabase");
   try {
     let coverUrl = null, videoUrl = null, videoDur = null;
-    if (f.cover.files[0]) {
-      const img = await compressImage(f.cover.files[0], { maxDim:1600, maxKB:450, watermark:true });
-      const path = `${me.id}/svc_${Date.now()}.webp`;
-      await db.storage.from("previews").upload(path, img);
-      coverUrl = db.storage.from("previews").getPublicUrl(path).data.publicUrl;
-    }
-    if (f.video.files[0]) {
-      const vInfo = await validateVideo(f.video.files[0]);
-      const vPath = `${me.id}/svcv_${Date.now()}.mp4`;
-      await db.storage.from("previews").upload(vPath, vInfo.file);
-      videoUrl = db.storage.from("previews").getPublicUrl(vPath).data.publicUrl;
-      videoDur = vInfo.duration;
-    }
-    const mode = f.pricing_mode.value;
-    const { error } = await db.rpc("submit_service", {
-      p_title: f.title.value, p_details: f.details.value, p_category: f.category.value,
-      p_pricing_mode: mode, p_price: mode === "fixed" && f.price.value ? Number(f.price.value) : null,
-      p_delivery_days: Number(f.delivery_days.value || 7),
-      p_cover_url: coverUrl, p_video_url: videoUrl, p_video_duration_sec: videoDur,
-    });
-    if (error) throw error;
-    closeModal(); toast("وصلت خدمتك للإدارة عبر تلغرام للموافقة ✓"); nav("explore");
+    if (f.cover.files[0]) { const img = await compressImage(f.cover.files[0], { maxDim:1600, maxKB:450, watermark:true }); const path = `${me.id}/svc_${Date.now()}.webp`; await db.storage.from("previews").upload(path, img); coverUrl = db.storage.from("previews").getPublicUrl(path).data.publicUrl; }
+    if (f.video.files[0]) { const vi = await validateVideo(f.video.files[0]); const vp = `${me.id}/svcv_${Date.now()}.mp4`; await db.storage.from("previews").upload(vp, vi.file); videoUrl = db.storage.from("previews").getPublicUrl(vp).data.publicUrl; videoDur = vi.duration; }
+    const { error } = await db.rpc("submit_service", { p_title:f.title.value, p_details:f.details.value, p_category:f.category.value, p_pricing_mode:f.pricing_mode.value, p_price:f.pricing_mode.value==="fixed"&&f.price.value?Number(f.price.value):null, p_delivery_days:Number(f.delivery_days.value||7), p_cover_url:coverUrl, p_video_url:videoUrl, p_video_duration_sec:videoDur });
+    if (error) throw error; closeModal(); toast(t("msgSaved")); nav("explore", { tab:"services" });
   } catch (e) { toast(e.message); }
 }
-
 function openAddAuctionModal() {
-  const allowed = me?.approved_categories || [];
-  const opts = CATS.filter(c => allowed.includes(c.slug));
-  openModal("إطلاق مزاد جديد (0% عمولة بيع)", `
-    <form onsubmit="event.preventDefault();submitNewAuction(this)">
-      <div class="form-group"><label>عنوان المزاد</label><input name="title" required></div>
-      <div class="form-group"><label>المواصفات فقط (لا تضع الملف الكامل هنا)</label><textarea name="details" rows="3" required></textarea></div>
-      <div class="field-row">
-        <div class="form-group"><label>القطاع</label><select name="category">${opts.map(c => `<option value="${c.slug}">${esc(c.ar)}</option>`).join("")}</select></div>
-        <div class="form-group"><label>مدة المزاد (رسم نشر ثابت)</label><select name="duration_hours"><option value="24">24 ساعة ($3)</option><option value="72" selected>3 أيام ($5)</option><option value="168">7 أيام ($8)</option></select></div>
-      </div>
-      <div class="field-row">
-        <div class="form-group"><label>سعر البداية ($)</label><input type="number" name="start_price" value="25" min="5" required></div>
-        <div class="form-group"><label>شراء فوري (اختياري $)</label><input type="number" name="buy_now_price" min="10"></div>
-      </div>
-      <div class="form-group"><label>صورة المعاينة (تُدمغ بشعار ثقة تلقائياً)</label><input type="file" name="preview" accept="image/*" required></div>
-      <div class="form-group"><label>الملف الأصلي عالي الجودة (يُقفل في قبو خاص)</label><input type="file" name="original"></div>
-      <button class="btn-gold" style="width:100%">إرسال المزاد للمراجعة عبر تلغرام</button>
-    </form>`);
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  if (me.role !== "seller" || me.status !== "approved") return toast(t("needApproveSeller"));
+  const opts = CATS.filter(c => (me?.approved_categories || []).includes(c.slug));
+  openModal(t("addAuction"), `<form onsubmit="event.preventDefault();submitNewAuction(this)">
+    <div class="badge badge-ok" style="margin-bottom:10px">${t("zeroCommBadge")} • ${t("antiSnipeBadge")}</div>
+    <div class="form-group"><label>${t("aucTitleLbl")}</label><input name="title" required></div>
+    <div class="form-group"><label>${t("aucDetailsLbl")}</label><textarea name="details" rows="3" required></textarea></div>
+    <div class="field-row">
+      <div class="form-group"><label>${t("jobCatLbl")}</label><select name="category">${opts.map(c=>`<option value="${c.slug}">${esc(c[currentLang]||c.ar)}</option>`).join("")}</select></div>
+      <div class="form-group"><label>${t("aucDurLbl")}</label><select name="duration_hours"><option value="24">24h ($3)</option><option value="72" selected>72h ($5)</option><option value="168">7d ($8)</option></select></div>
+    </div>
+    <div class="field-row">
+      <div class="form-group"><label>${t("aucStartLbl")}</label><input type="number" name="start_price" value="25" min="5" required></div>
+      <div class="form-group"><label>${t("aucBuyNowLbl")}</label><input type="number" name="buy_now_price" min="10"></div>
+    </div>
+    <div class="form-group"><label>${t("aucPreviewLbl")}</label><input type="file" name="preview" accept="image/*" required></div>
+    <div class="form-group"><label>${t("aucOriginalLbl")}</label><input type="file" name="original"></div>
+    <button class="btn-gold" style="width:100%">${t("send")}</button>
+  </form>`);
 }
 async function submitNewAuction(f) {
-  if (!db) return toast("متاح بعد ربط Supabase");
   try {
     const pImg = await compressImage(f.preview.files[0], { maxDim:1600, maxKB:450, watermark:true });
-    const pPath = `${me.id}/auc_${Date.now()}.webp`;
-    await db.storage.from("previews").upload(pPath, pImg);
+    const pPath = `${me.id}/auc_${Date.now()}.webp`; await db.storage.from("previews").upload(pPath, pImg);
     const previewUrl = db.storage.from("previews").getPublicUrl(pPath).data.publicUrl;
-
-    let origPath = null;
-    if (f.original.files[0]) {
-      origPath = `${me.id}/orig_${Date.now()}_${f.original.files[0].name}`;
-      await db.storage.from("originals").upload(origPath, f.original.files[0]);
-    }
-    const { error } = await db.rpc("create_auction", {
-      p_title: f.title.value, p_details: f.details.value, p_category: f.category.value,
-      p_start_price: Number(f.start_price.value), p_min_increment: 5,
-      p_buy_now_price: f.buy_now_price.value ? Number(f.buy_now_price.value) : null,
-      p_duration_hours: Number(f.duration_hours.value),
-      p_preview_url: previewUrl, p_original_file_path: origPath,
-    });
-    if (error) throw error;
-    closeModal(); toast("تم إرسال المزاد إلى تلغرام للموافقة ✓"); nav("explore", { tab:"auctions" });
+    let origPath = null; if (f.original.files[0]) { origPath = `${me.id}/orig_${Date.now()}_${f.original.files[0].name}`; await db.storage.from("originals").upload(origPath, f.original.files[0]); }
+    const { error } = await db.rpc("create_auction", { p_title:f.title.value, p_details:f.details.value, p_category:f.category.value, p_start_price:Number(f.start_price.value), p_min_increment:5, p_buy_now_price:f.buy_now_price.value?Number(f.buy_now_price.value):null, p_duration_hours:Number(f.duration_hours.value), p_preview_url:previewUrl, p_original_file_path:origPath });
+    if (error) throw error; closeModal(); toast(t("msgSaved")); nav("explore", { tab:"auctions" });
   } catch (e) { toast(e.message); }
 }
-
-async function placeBidPrompt(aid, suggested) {
-  if (!me) { toast("يرجى تسجيل الدخول للمزايدة"); return nav("me"); }
-  openModal("تقديم مزايدة", `
-    <form onsubmit="event.preventDefault();confirmBid(${aid},this)">
-      <div class="form-group"><label>قيمة مزايدتك ($)</label><input type="number" name="amount" value="${suggested}" min="${suggested}" required></div>
-      <p class="mut" style="font-size:12px;margin-bottom:10px">تتم حماية آخر دقيقتين بتمديد تلقائي (+5 دقائق Anti-Sniping).</p>
-      <button class="btn-pri" style="width:100%">تأكيد المزايدة</button>
-    </form>`);
+function placeBidPrompt(aid, s) {
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  openModal(t("bidNow"), `<form onsubmit="event.preventDefault();confirmBid(${aid},this)">
+    <div class="badge badge-gold" style="margin-bottom:10px">⏱ ${t("antiSnipeBadge")}</div>
+    <div class="form-group"><label>${t("yourBidLabel")}</label><input type="number" name="amount" value="${s}" min="${s}" required></div>
+    <button class="btn-pri" style="width:100%">${t("bidNow")}</button>
+  </form>`);
 }
-async function confirmBid(aid, f) {
-  if (!db) { closeModal(); return toast("في الوضع الحي تُثبَّت مزايدتك فوراً عبر Realtime ✓"); }
-  const { data, error } = await db.rpc("place_bid", { p_auction_id: aid, p_amount: Number(f.amount.value) });
+async function confirmBid(aid, f) { const { error } = await db.rpc("place_bid", { p_auction_id:aid, p_amount:Number(f.amount.value) }); if (error) return toast(error.message); closeModal(); toast(t("msgSaved")); nav("explore", { tab:"auctions" }); }
+async function openAuctionBidsModal(aid) {
+  if (!db) return toast(t("noAuctions"));
+  const { data, error } = await db.rpc("get_auction_bids", { p_auction_id: aid });
   if (error) return toast(error.message);
-  closeModal();
-  toast(data?.sold ? "مبروك! ربحت المزاد وتم فتح غرفة الصفقة 🎉" : (data?.extended ? "تمت المزايدة وتمديد المزاد +5 دقائق ⏱" : "تم تثبيت مزايدتك ✓"));
-  nav("explore", { tab:"auctions" });
+  const rows = data || [];
+  openModal(`🔨 ${t("bidsHistory")} #${aid}`, rows.length === 0 ? `<p class="mut" style="text-align:center;padding:20px">${t("noBidsYet")}</p>` :
+    rows.map(b => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;align-items:center;gap:8px">${avatarHtml({ avatar:b.bidder_avatar, name:b.bidder_label })}<div><b>${esc(b.bidder_label)} ${b.is_me ? `<span class="badge badge-ok">✓</span>` : ""}</b><div class="mut" style="font-size:11px">${new Date(b.created_at).toLocaleString()}</div></div></div>
+      <b style="color:var(--brand);font-size:15px">$${b.amount}</b>
+    </div>`).join(""));
 }
-
-function orderServiceDirect(sid, title) {
-  if (!me) { toast("يرجى تسجيل الدخول أولاً"); return nav("me"); }
-  openModal("تخصيص الطلب — " + title, `
-    <form onsubmit="event.preventDefault();confirmOrder(${sid},this)">
-      <div class="form-group"><label>شو المطلوب بالضبط؟ أو أي تعديلات على الخدمة؟</label><textarea name="brief" rows="3" required></textarea></div>
-      <div class="form-group"><label>ميزانيتك المقترحة ($) — اختياري</label><input type="number" name="budget" min="5" placeholder="مثال: 120"></div>
-      <button class="btn-pri" style="width:100%">إرسال وفتح غرفة الصفقة</button>
-    </form>`);
-}
-function orderTemplateDemo(title) {
-  openModal("طلب خدمة حسب ميزانيتك", `
-    <form onsubmit="event.preventDefault();closeModal();toast('في الوضع الحي يُفتح لك طلب مباشر مع أقرب خبير موثّق ✓')">
-      <p style="font-weight:800;margin-bottom:8px">${esc(title)}</p>
-      <div class="form-group"><label>تفاصيل طلبك</label><textarea rows="3" required placeholder="اشرح ما تحتاجه..."></textarea></div>
-      <div class="form-group"><label>ميزانيتك المتاحة ($)</label><input type="number" min="5" placeholder="اختياري"></div>
-      <button class="btn-pri" style="width:100%">إرسال الطلب</button>
-    </form>`);
-}
-async function confirmOrder(sid, f) {
-  const { data: oid, error } = await db.rpc("order_service", {
-    sid, p_brief: f.brief.value.trim(), p_buyer_budget: f.budget.value ? Number(f.budget.value) : null
-  });
-  if (error) return toast(error.message);
-  closeModal(); toast("تم فتح غرفة الصفقة ✓"); openOrderRoom(oid);
-}
-
+function orderServiceDirect(sid, title) { if (!me) { toast(t("msgNeedLogin")); return nav("me"); } openModal(t("orderCustomTitle") + " — " + title, `<form onsubmit="event.preventDefault();confirmOrder(${sid},this)"><div class="form-group"><label>${t("briefLbl")}</label><textarea name="brief" rows="3" required></textarea></div><div class="form-group"><label>${t("budgetOpt")}</label><input type="number" name="budget" min="5"></div><button class="btn-pri" style="width:100%">${t("sendOpenRoom")}</button></form>`); }
+function orderTemplateDemo(title) { if (!me) { toast(t("msgNeedLogin")); return nav("me"); } openModal(t("orderCustomTitle"), `<p style="font-weight:800;margin-bottom:8px">${esc(title)}</p><form onsubmit="event.preventDefault();closeModal();toast(t('msgSaved'))"><div class="form-group"><label>${t("briefLbl")}</label><textarea rows="3" required></textarea></div><div class="form-group"><label>${t("budgetOpt")}</label><input type="number" min="5"></div><button class="btn-pri" style="width:100%">${t("send")}</button></form>`); }
+async function confirmOrder(sid, f) { const { data:oid, error } = await db.rpc("order_service", { sid, p_brief:f.brief.value.trim(), p_buyer_budget:f.budget.value?Number(f.budget.value):null }); if (error) return toast(error.message); closeModal(); openOrderRoom(oid); }
 function openAddJobModal() {
-  openModal("نشر مشروع جديد", `
-    <form onsubmit="event.preventDefault();submitJob(this)">
-      <div class="form-group"><label>عنوان المشروع</label><input name="title" required></div>
-      <div class="form-group"><label>التفاصيل</label><textarea name="details" rows="3" required></textarea></div>
-      <div class="field-row">
-        <div class="form-group"><label>القطاع</label><select name="category">${CATS.map(c => `<option value="${c.slug}">${esc(c.ar)}</option>`).join("")}</select></div>
-        <div class="form-group"><label>الميزانية (اختياري $)</label><input type="number" name="budget" min="5"></div>
-      </div>
-      <button class="btn-gold" style="width:100%">نشر المشروع</button>
-    </form>`);
+  if (!me) { toast(t("needApproveBuyer")); return nav("me"); }
+  if (me.status !== "approved") return toast(t("needApproveBuyer"));
+  openModal(t("addJob"), `<form onsubmit="event.preventDefault();submitJob(this)">
+    <div class="form-group"><label>${t("jobTitleLbl")}</label><input name="title" required></div>
+    <div class="form-group"><label>${t("jobDetailsLbl")}</label><textarea name="details" rows="4" required></textarea></div>
+    <div class="field-row">
+      <div class="form-group"><label>${t("jobCatLbl")}</label><select name="category">${CATS.map(c=>`<option value="${c.slug}">${esc(c[currentLang]||c.ar)}</option>`).join("")}</select></div>
+      <div class="form-group"><label>${t("jobBudgetLbl")}</label><input type="number" name="budget" min="5" placeholder="$"></div>
+    </div>
+    <div class="field-row">
+      <div class="form-group"><label>${t("deadlineDaysLbl")}</label><input type="number" name="deadline_days" value="14" min="1"></div>
+      <div class="form-group"><label>${t("skillsNeededLbl")}</label><input name="skills_needed" placeholder="React, UI, SQL"></div>
+    </div>
+    <button class="btn-gold" style="width:100%">${t("send")}</button>
+  </form>`);
 }
 async function submitJob(f) {
-  if (!db) return toast("متاح بعد ربط Supabase");
+  const skills = f.skills_needed.value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 6);
   const { error } = await db.from("jobs").insert({
-    title: f.title.value.trim(), details: f.details.value.trim(),
-    category: f.category.value, budget: f.budget.value ? Number(f.budget.value) : null
+    title: f.title.value.trim(),
+    details: f.details.value.trim(),
+    category: f.category.value,
+    budget: f.budget.value ? Number(f.budget.value) : null,
+    deadline_days: Number(f.deadline_days.value || 14),
+    skills_needed: skills,
   });
   if (error) return toast(error.message);
-  closeModal(); toast("تم نشر المشروع ✓"); nav("explore", { tab:"jobs" });
+  closeModal(); toast(t("msgSaved")); nav("explore", { tab:"jobs" });
 }
-
+async function toggleJobOpen(jid, openVal) {
+  const { error } = await db.rpc("close_job", { p_job_id: jid, p_open: openVal });
+  if (error) return toast(error.message);
+  toast(t("jobClosedMsg")); nav("explore", { tab:"jobs" });
+}
 function openOfferModal(jid) {
-  if (!me) { toast("يرجى تسجيل الدخول"); return nav("me"); }
-  openModal("تقديم عرض سعر", `
-    <form onsubmit="event.preventDefault();submitProposal(${jid},this)">
-      <div class="field-row">
-        <div class="form-group"><label>سعرك ($)</label><input type="number" name="price" min="5" required></div>
-        <div class="form-group"><label>مدة التسليم (أيام)</label><input type="number" name="days" value="7" min="1"></div>
-      </div>
-      <div class="form-group"><label>ملاحظة</label><textarea name="note" rows="2"></textarea></div>
-      <button class="btn-pri" style="width:100%">إرسال العرض</button>
-    </form>`);
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  if (me.role !== "seller" || me.status !== "approved") return toast(t("needApproveSeller"));
+  openModal(t("submitOffer"), `<form onsubmit="event.preventDefault();submitProposal(${jid},this)">
+    <div class="field-row">
+      <div class="form-group"><label>${t("offerPriceLbl")}</label><input type="number" name="price" min="5" required placeholder="$"></div>
+      <div class="form-group"><label>${t("offerDaysLbl")}</label><input type="number" name="days" value="7" min="1"></div>
+    </div>
+    <div class="form-group"><label>${t("offerNoteLbl")}</label><textarea name="note" rows="3" required></textarea></div>
+    <button class="btn-pri" style="width:100%">${t("send")}</button>
+  </form>`);
 }
 async function submitProposal(jid, f) {
-  if (!db) return toast("متاح بعد ربط Supabase");
-  const { error } = await db.from("proposals").insert({
-    job_id: jid, price: Number(f.price.value), delivery_days: Number(f.days.value || 7), note: f.note.value.trim()
-  });
+  const { error } = await db.from("proposals").upsert({ job_id:jid, seller:me.id, price:Number(f.price.value), delivery_days:Number(f.days.value||7), note:f.note.value.trim() }, { onConflict: "job_id,seller" });
   if (error) return toast(error.message);
-  closeModal(); toast("تم إرسال عرضك ✓");
+  closeModal(); toast(t("msgSaved")); nav("explore", { tab:"jobs" });
 }
+async function openJobProposalsModal(jid) {
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  const { data, error } = await db.rpc("get_job_proposals", { p_job_id: jid });
+  if (error) return toast(error.message);
+  const rows = data || [];
+  openModal(`📋 ${t("viewProposals")} #${jid}`, rows.length === 0 ? `<p class="mut" style="text-align:center;padding:20px">${t("noProposalsYet")}</p>` :
+    rows.map(p => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px">${avatarHtml({ avatar:p.seller_avatar, name:p.seller_name })}<div><b>${esc(p.seller_name)} <span class="badge badge-ok">${t("verified")} ✓</span></b><div class="mut" style="font-size:11.5px">🎓 ${esc(p.seller_university || "—")}${p.seller_major ? " • " + esc(p.seller_major) : ""} • ⭐ ${p.seller_trust_score || 0}/100</div></div></div>
+        <div style="text-align:end"><b style="color:var(--brand);font-size:16px">$${p.price}</b><div class="mut" style="font-size:11.5px">⏱ ${p.delivery_days}d</div></div>
+      </div>
+      <p style="font-size:13px;margin:8px 0">${esc(p.note || "")}</p>
+      <div style="display:flex;justify-content:flex-end;gap:6px">
+        <button class="btn-sm" onclick="closeModal();startDirectChat('${p.seller}')">${t("message")}</button>
+        ${p.accepted ? `<span class="badge badge-ok">${t("proposalAccepted")}</span>` : `<button class="btn-pri btn-sm" onclick="acceptProposalNow(${p.id})">${t("acceptProposal")}</button>`}
+      </div>
+    </div>`).join(""));
+}
+async function acceptProposalNow(pid) {
+  const { data: oid, error } = await db.rpc("accept_proposal", { p_proposal_id: pid });
+  if (error) return toast(error.message);
+  closeModal(); toast(t("proposalAccepted")); openOrderRoom(oid);
+}
+async function toggleSaveItem(kind, itemId) {
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  const { data: saved, error } = await db.rpc("toggle_saved_item", { p_kind: kind, p_item_id: String(itemId) });
+  if (error) return toast(error.message);
+  toast(saved ? t("savedMsg") : t("unsavedMsg"));
+}
+function openReportModal(kind, itemId) {
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
+  openModal(`🚨 ${t("reportTitle")}`, `<form onsubmit="event.preventDefault();submitReportNow('${kind}','${itemId}',this)">
+    <div class="form-group"><label>${t("reportReasonLbl")}</label><textarea name="reason" rows="3" required></textarea></div>
+    <button class="btn-pri" style="width:100%">${t("send")}</button>
+  </form>`);
+}
+async function submitReportNow(kind, itemId, f) {
+  const { error } = await db.rpc("submit_report", { p_kind: kind, p_item_id: String(itemId), p_reason: f.reason.value.trim() });
+  if (error) return toast(error.message);
+  closeModal(); toast(t("reportSent"));
+}
+function openLegalModal(kind) { openModal(kind === "privacy" ? t("privacy") : t("terms"), `<p style="font-size:13.5px;line-height:1.8">${kind === "privacy" ? t("privBody") : t("termsBody")}</p>`); }
 
-// غرفة الصفقة الحقيقية (Order Workspace)
 async function openOrderRoom(oid) {
-  if (!db) return toast("متاح بعد ربط Supabase");
-  const [{ data: o }, { data: delivs }, { data: events }] = await Promise.all([
-    db.from("orders").select("*, b:profiles!buyer(name), s:profiles!seller(name)").eq("id", oid).single(),
+  const [{ data:o }, { data:delivs }] = await Promise.all([
+    db.from("orders").select("*").eq("id", oid).single(),
     db.from("order_deliveries").select("*").eq("order_id", oid).order("version", { ascending:false }),
-    db.from("order_events").select("*").eq("order_id", oid).order("id", { ascending:false }).limit(10),
   ]);
-  if (!o) return toast("تعذر فتح الغرفة");
-  const isSeller = o.seller === me.id;
-  const isBuyer = o.buyer === me.id;
-  const steps = ["requested","active","delivered","completed"];
-  const idx = steps.indexOf(o.status);
-
-  openModal(`غرفة الصفقة #${o.id} — ${o.title}`, `
-    <div class="stepper">
-      <div class="step ${idx>=0?'done':''}">تم الطلب</div>
-      <div class="step ${idx>=1?'done':''}">قيد التنفيذ</div>
-      <div class="step ${idx>=2?'done':''}">تم التسليم</div>
-      <div class="step ${idx>=3?'done':''}">مكتمل</div>
+  if (!o) return;
+  const isSeller = o.seller === me.id, isBuyer = o.buyer === me.id;
+  const idx = ["requested","active","delivered","completed"].indexOf(o.status);
+  openModal(`#${o.id} — ${o.title}`, `
+    <div class="stepper"><div class="step ${idx>=0?'done':''}">${t("step1")}</div><div class="step ${idx>=1?'done':''}">${t("step2")}</div><div class="step ${idx>=2?'done':''}">${t("step3")}</div><div class="step ${idx>=3?'done':''}">${t("step4")}</div></div>
+    <p style="font-size:13px;margin:8px 0"><b>$${o.price}</b> • ${o.fee_percent}% • ${esc(o.status)}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+      ${isSeller && o.status==="requested" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'active')">${t("step2")}</button>` : ""}
+      ${isSeller && (o.status==="active"||o.status==="delivered") ? `<button class="btn-gold btn-sm" onclick="openDeliveryForm(${oid})">📤 Deliver</button>` : ""}
+      ${isBuyer && o.status==="delivered" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'completed')">✅ ${t("step4")}</button>` : ""}
+      <button class="btn-sm" onclick="closeModal();activeOrderRoom=${oid};activePeer='${isSeller?o.buyer:o.seller}';nav('chat','${isSeller?o.buyer:o.seller}')">💬 ${t("chats")}</button>
     </div>
-    <p style="font-size:13px">السعر المتفق عليه: <b>$${o.price}</b> • العمولة: <b>${o.fee_percent}%</b> • التعديلات المتبقية: <b>${o.revisions_left}</b></p>
-    <p class="mut" style="font-size:12.5px;margin:6px 0 12px">${esc(o.brief || "")}</p>
-
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
-      ${isSeller && o.status === "requested" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'active')">قبول وبدء التنفيذ</button>` : ""}
-      ${isSeller && (o.status === "active" || o.status === "delivered") ? `<button class="btn-gold btn-sm" onclick="openDeliveryForm(${oid})">📤 رفع تسليم جديد</button>` : ""}
-      ${isBuyer && o.status === "delivered" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'completed')">✅ اعتماد الاستلام</button><button class="btn-sm" onclick="askRevision(${oid})">🔄 طلب تعديل</button>` : ""}
-      ${(o.status === "active" || o.status === "delivered") ? `<button class="btn-red btn-sm" onclick="changeOrderStatus(${oid},'disputed')">🚨 فتح نزاع</button>` : ""}
-      <button class="btn-sm" onclick="closeModal();activeOrderRoom=${oid};activePeer='${isSeller?o.buyer:o.seller}';nav('chat','${isSeller?o.buyer:o.seller}')">💬 محادثة الصفقة</button>
-    </div>
-
-    <h4>التسليمات (${(delivs||[]).length})</h4>
-    ${(delivs||[]).map(d => `
-      <div class="card" style="padding:10px;margin:6px 0">
-        <b>النسخة v${d.version}</b> <span class="badge badge-gray">${esc(d.status)}</span>
-        <p class="mut" style="font-size:12.5px">${esc(d.note)}</p>
-        <div style="display:flex;gap:6px;margin-top:6px">
-          ${d.preview_path ? `<button class="btn-sm" onclick="openSignedFile('previews','${esc(d.preview_path)}')">معاينة محمية</button>` : ""}
-          ${d.original_path && o.status === "completed" ? `<button class="btn-pri btn-sm" onclick="openSignedFile('deliverables','${esc(d.original_path)}')">⬇ تحميل الملف الأصلي</button>` : ""}
-        </div>
-      </div>`).join("") || `<p class="mut" style="font-size:12px">لا توجد تسليمات مرفوعة بعد.</p>`}
-
-    <h4 style="margin-top:12px">سجل الأحداث</h4>
-    ${(events||[]).map(e => `<div class="mut" style="font-size:11.5px;padding:3px 0">• ${esc(e.event_type)} — ${esc(e.note || "")}</div>`).join("")}
+    ${(delivs||[]).map(d=>`<div class="card" style="padding:10px;margin:6px 0"><b>v${d.version}</b> — ${esc(d.note)}<div style="display:flex;gap:6px;margin-top:6px">${d.preview_path?`<button class="btn-sm" onclick="openSignedFile('previews','${esc(d.preview_path)}')">Preview</button>`:""}${d.original_path&&o.status==='completed'?`<button class="btn-pri btn-sm" onclick="openSignedFile('deliverables','${esc(d.original_path)}')">Download Original</button>`:""}</div></div>`).join("")}
   `);
 }
-
-async function changeOrderStatus(oid, s) {
-  const { error } = await db.rpc("set_order", { oid, s });
-  if (error) return toast(error.message);
-  toast("تم تحديث حالة الصفقة ✓");
-  openOrderRoom(oid);
-}
-async function askRevision(oid) {
-  const note = prompt("ما التعديل المطلوب؟");
-  if (!note) return;
-  const { error } = await db.rpc("request_revision", { oid, p_note: note });
-  if (error) return toast(error.message);
-  toast("تم إرسال طلب التعديل ✓");
-  openOrderRoom(oid);
-}
-function openDeliveryForm(oid) {
-  openModal(`رفع تسليم جديد للطلب #${oid}`, `
-    <form onsubmit="event.preventDefault();uploadDelivery(${oid},this)">
-      <div class="form-group"><label>ملاحظة التسليم</label><textarea name="note" rows="2" required></textarea></div>
-      <div class="form-group"><label>صورة معاينة (تُدمغ بعلامة ثقة المائية)</label><input type="file" name="prev" accept="image/*"></div>
-      <div class="form-group"><label>الملف الأصلي النهائي (مقفول حتى اعتماد المشتري)</label><input type="file" name="orig"></div>
-      <button class="btn-pri" style="width:100%">رفع النسخة وتنبيه المشتري</button>
-    </form>`);
-}
+async function changeOrderStatus(oid, s) { const { error } = await db.rpc("set_order", { oid, s }); if (error) return toast(error.message); openOrderRoom(oid); }
+function openDeliveryForm(oid) { openModal(`Deliver #${oid}`, `<form onsubmit="event.preventDefault();uploadDelivery(${oid},this)"><div class="form-group"><textarea name="note" rows="2" required></textarea></div><div class="form-group"><input type="file" name="prev" accept="image/*"></div><div class="form-group"><input type="file" name="orig"></div><button class="btn-pri" style="width:100%">${t("send")}</button></form>`); }
 async function uploadDelivery(oid, f) {
   try {
-    let prevPath = null, origPath = null;
-    if (f.prev.files[0]) {
-      const img = await compressImage(f.prev.files[0], { maxDim:1400, maxKB:400, watermark:true });
-      prevPath = `${me.id}/deliv_p_${Date.now()}.webp`;
-      await db.storage.from("previews").upload(prevPath, img);
-    }
-    if (f.orig.files[0]) {
-      origPath = `${me.id}/deliv_o_${Date.now()}_${f.orig.files[0].name}`;
-      await db.storage.from("deliverables").upload(origPath, f.orig.files[0]);
-    }
-    const { error } = await db.rpc("submit_delivery", { oid, p_note: f.note.value.trim(), p_preview_path: prevPath, p_original_path: origPath });
-    if (error) throw error;
-    toast("تم رفع التسليم ✓"); openOrderRoom(oid);
+    let pp = null, op = null;
+    if (f.prev.files[0]) { const i = await compressImage(f.prev.files[0], { maxDim:1400, maxKB:400, watermark:true }); pp = `${me.id}/dp_${Date.now()}.webp`; await db.storage.from("previews").upload(pp, i); }
+    if (f.orig.files[0]) { op = `${me.id}/do_${Date.now()}_${f.orig.files[0].name}`; await db.storage.from("deliverables").upload(op, f.orig.files[0]); }
+    const { error } = await db.rpc("submit_delivery", { oid, p_note:f.note.value.trim(), p_preview_path:pp, p_original_path:op });
+    if (error) throw error; openOrderRoom(oid);
   } catch (e) { toast(e.message); }
 }
 
 // ============================================================================
-// 10. التشغيل الأولي (Bootstrap)
+// 9. التشغيل الأولي (Bootstrap)
 // ============================================================================
 async function loadMe() {
   if (!db) { me = null; renderHeader(); return; }
   const { data: { session } } = await db.auth.getSession();
-  if (session) {
-    const { data } = await db.rpc("my_profile");
-    me = data?.[0] || null;
-  } else me = null;
+  if (session) { const { data } = await db.rpc("my_profile"); me = data?.[0] || null; } else me = null;
   renderHeader();
 }
-
 (async () => {
   document.documentElement.setAttribute("data-theme", currentTheme);
   $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-  $("langBtn").textContent = currentLang.toUpperCase();
-  if (!db) $("demoBanner").hidden = false;
+  applyStaticI18n();
+  if (db) db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") openNewPasswordModal(); });
   await loadMe();
   await nav("home");
 })();
