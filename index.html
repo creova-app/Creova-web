@@ -2,1305 +2,1294 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>ثقة | TRUST — منصة العمل الحر الموثوقة</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>ثقة | THIQA — منصة العمل الحر الموثوق والمزادات المحمية</title>
+  <meta name="description" content="منصة عربية للعمل الحر الموثوق: توثيق يدوي للشهادات والهويات، 12 قطاعاً، أسعار حسب ميزانية المشتري، مزادات محمية بعلامة مائية، وغرفة صفقة متكاملة.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  
   <style>
     :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --ink: #0b132b;
-      --mut: #64748b;
-      --line: #e2e8f0;
-      --brand: #0d9488;
-      --brand-hover: #0f766e;
-      --brand-light: #ccfbf1;
-      --navy: #0b132b;
-      --gold: #f59e0b;
-      --gold-light: #fef3c7;
-      --red: #ef4444;
-      --red-light: #fee2e2;
-      --green: #10b981;
-      --radius: 20px;
-      --sh: 0 10px 30px -5px rgba(11, 19, 43, 0.08);
-      --sh-lg: 0 20px 40px -10px rgba(11, 19, 43, 0.16);
-      --tr: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --bg:#f4f6fa; --card:#fff; --ink:#0b132b; --mut:#64748b; --line:#e2e8f0;
+      --brand:#0d9488; --brand-hover:#0f766e; --brand-light:#ccfbf1;
+      --navy:#0b132b; --gold:#f59e0b; --gold-light:#fef3c7;
+      --red:#ef4444; --red-light:#fee2e2; --green:#10b981;
+      --radius:20px; --sh:0 10px 30px -8px rgba(11,19,43,.09); --sh-lg:0 20px 45px -12px rgba(11,19,43,.18);
+      --tr:all .22s cubic-bezier(.4,0,.2,1);
     }
     [data-theme="dark"] {
-      --bg: #070b16;
-      --card: #10172a;
-      --ink: #f1f5f9;
-      --mut: #94a3b8;
-      --line: #1e293b;
-      --brand-light: #134e4a;
-      --gold-light: #78350f;
-      --red-light: #7f1d1d;
-      --sh: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+      --bg:#070b16; --card:#10172a; --ink:#f1f5f9; --mut:#94a3b8; --line:#1e293b;
+      --brand-light:#134e4a; --gold-light:#78350f; --red-light:#7f1d1d;
+      --sh:0 10px 30px -8px rgba(0,0,0,.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    [hidden] { display: none !important; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding-bottom: 90px;
-    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    [hidden]{display:none!important}
+    body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.6;min-height:100vh;padding-bottom:96px;overflow-x:hidden}
+    img{-webkit-user-drag:none;user-select:none}
 
-    /* TOP HEADER */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      transition: var(--tr);
-    }
-    [data-theme="dark"] header { background: rgba(16, 23, 42, 0.85); }
-    .nav-wrap {
-      max-width: 900px; margin: auto; padding: 12px 18px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand-logo {
-      display: flex; align-items: center; gap: 12px;
-      text-decoration: none; color: inherit; cursor: pointer;
-    }
-    .brand-logo svg { width: 38px; height: 38px; filter: drop-shadow(0 4px 6px rgba(13,148,136,0.3)); }
-    .brand-title { display: flex; flex-direction: column; }
-    .brand-title b { font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.5px; }
-    .brand-title span { font-size: 10px; font-weight: 800; letter-spacing: 3px; color: var(--brand); }
-    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    [data-theme="dark"] header{background:rgba(16,23,42,.88)}
+    .nav-wrap{max-width:1020px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+    .brand-logo svg{width:38px;height:38px}
+    .brand-title b{font-size:21px;font-weight:900;line-height:1;display:block}
+    .brand-title span{font-size:10px;font-weight:800;letter-spacing:2.5px;color:var(--brand)}
+    .hdr-actions{display:flex;align-items:center;gap:8px}
 
-    /* BUTTONS & CONTROLS */
-    button, .btn {
-      font-family: inherit; font-size: 14px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--card); color: var(--ink); cursor: pointer;
-      transition: var(--tr); user-select: none; text-decoration: none;
-    }
-    button:hover, .btn:hover { border-color: var(--brand); transform: translateY(-1px); }
-    button:active, .btn:active { transform: translateY(1px); }
-    button:disabled, .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .btn-pri { background: var(--brand); color: #fff; border: 0; box-shadow: 0 4px 14px rgba(13,148,136,0.35); }
-    .btn-pri:hover { background: var(--brand-hover); }
-    .btn-gold { background: var(--gold); color: #000; border: 0; box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
-    .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
-    .btn-sm { padding: 6px 14px; font-size: 12px; }
+    button,.btn{font-family:inherit;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:var(--tr);text-decoration:none}
+    button:hover,.btn:hover{border-color:var(--brand);transform:translateY(-1px)}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .btn-pri{background:var(--brand);color:#fff;border:0;box-shadow:0 4px 14px rgba(13,148,136,.32)}
+    .btn-pri:hover{background:var(--brand-hover)}
+    .btn-gold{background:var(--gold);color:#0b132b;border:0}
+    .btn-red{background:var(--red);color:#fff;border:0}
+    .btn-icon{width:38px;height:38px;padding:0;border-radius:50%}
+    .btn-sm{padding:6px 12px;font-size:12px}
 
-    /* LAYOUT */
-    main { max-width: 900px; margin: auto; padding: 20px 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
-      box-shadow: var(--sh); transition: var(--tr); position: relative; overflow: hidden;
-    }
-    .card:hover { border-color: rgba(13, 148, 136, 0.3); }
+    main{max-width:1020px;margin:auto;padding:18px 14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--sh);transition:var(--tr)}
+    .card:hover{border-color:rgba(13,148,136,.32)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:740px){.grid-2,.grid-3{grid-template-columns:1fr}}
 
-    /* HERO */
-    .hero-box {
-      background: linear-gradient(135deg, #0b132b 0%, #0f172a 40%, #0d9488 100%);
-      color: #fff; border: 0; padding: 36px 24px; border-radius: 28px;
-      margin-bottom: 24px; box-shadow: var(--sh-lg); position: relative; overflow: hidden;
-    }
-    .hero-box::after {
-      content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(13,148,136,0.4) 0%, transparent 70%);
-      top: -80px; left: -60px; pointer-events: none;
-    }
-    .badge-top {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      color: #5eead4; margin-bottom: 16px; backdrop-filter: blur(8px);
-    }
-    .hero-box h1 { font-size: 28px; font-weight: 900; line-height: 1.25; margin-bottom: 10px; }
-    .hero-box p { font-size: 15px; opacity: 0.9; max-width: 580px; margin-bottom: 22px; }
-    .hero-search {
-      display: flex; gap: 8px; background: rgba(255, 255, 255, 0.95);
-      padding: 6px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    }
-    .hero-search input {
-      flex: 1; border: 0; background: transparent; padding: 10px 16px;
-      color: #0b132b; font-size: 15px; font-family: inherit; font-weight: 600; outline: none;
-    }
+    .hero-box{background:linear-gradient(135deg,#0b132b 0%,#0f172a 45%,#0d9488 100%);color:#fff;border:0;padding:34px 24px;border-radius:26px;box-shadow:var(--sh-lg);position:relative;overflow:hidden}
+    .hero-box h1{font-size:27px;font-weight:900;line-height:1.25;margin:10px 0}
+    .hero-box p{opacity:.9;font-size:14.5px;max-width:650px;margin-bottom:18px}
+    .badge-top{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#5eead4}
+    .hero-search{display:flex;gap:8px;background:rgba(255,255,255,.96);padding:6px;border-radius:16px}
+    .hero-search input{flex:1;border:0;background:transparent;padding:9px 12px;font-family:inherit;font-size:14px;color:#0b132b;outline:none;font-weight:600}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12.5px;opacity:.92}
 
-    /* CHIPS & SCROLLERS */
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin: 12px 0; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      white-space: nowrap; padding: 8px 16px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--line); font-size: 13px;
-      font-weight: 700; cursor: pointer; transition: var(--tr); flex-shrink: 0;
-    }
-    .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .hero-chips .chip { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.2); }
-    .hero-chips .chip.on { background: #fff; color: var(--navy); }
+    .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+    .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .hero-box .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2)}
+    .hero-box .chip.on{background:#fff;color:var(--navy)}
 
-    /* PILLARS */
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-    @media(max-width: 650px) { .pillars { grid-template-columns: 1fr; } }
-    .pillar {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 16px; display: flex; align-items: center; gap: 12px;
-    }
-    .pillar-icon {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: var(--brand-light); color: var(--brand);
-      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
-    }
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+    .badge-ok{background:var(--brand-light);color:var(--brand)}
+    .badge-gold{background:var(--gold-light);color:#b45309}
+    [data-theme="dark"] .badge-gold{color:#fcd34d}
+    .badge-red{background:var(--red-light);color:var(--red)}
+    .badge-gray{background:var(--line);color:var(--mut)}
 
-    /* STORIES */
-    .stories-bar { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scrollbar-width: none; }
-    .story-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; flex-shrink: 0; }
-    .story-ring {
-      width: 62px; height: 62px; border-radius: 50%;
-      border: 3px solid var(--brand); padding: 3px; display: flex; align-items: center; justify-content: center;
-      transition: var(--tr);
-    }
-    .story-item:hover .story-ring { transform: scale(1.05); border-color: var(--gold); }
-    .story-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--line); }
+    .mut{color:var(--mut)}
+    .form-group{margin-bottom:12px}
+    .form-group label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+    input,textarea,select{width:100%;padding:10px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:600;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--brand);background:var(--card)}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:560px){.field-row{grid-template-columns:1fr}}
 
-    /* BOTTOM NAV */
-    .dock {
-      position: fixed; bottom: 12px; inset-inline: 16px; max-width: 640px; margin: auto;
-      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px);
-      border: 1px solid var(--line); border-radius: 26px; display: grid;
-      grid-template-columns: repeat(5, 1fr); padding: 8px 6px; z-index: 50; box-shadow: var(--sh-lg);
-    }
-    [data-theme="dark"] .dock { background: rgba(16, 23, 42, 0.9); }
-    .dock-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      background: transparent; border: 0; padding: 6px 2px; font-size: 11px;
-      color: var(--mut); border-radius: 16px; font-weight: 700; cursor: pointer;
-    }
-    .dock-btn svg { width: 22px; height: 22px; stroke-width: 2.2; }
-    .dock-btn.on { color: var(--brand); font-weight: 900; background: var(--brand-light); }
+    .preview-box{position:relative;border-radius:14px;overflow:hidden;background:#0f172a;margin-bottom:10px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff}
+    .preview-box img,.preview-box video{width:100%;height:100%;object-fit:cover}
+    .wm-overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(-30deg,transparent,transparent 48px,rgba(13,148,136,.08) 48px,rgba(13,148,136,.08) 64px)}
+    .wm-overlay span{background:rgba(11,19,43,.58);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px}
 
-    /* FORMS & INPUTS */
-    .form-group { margin-bottom: 14px; text-align: start; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--mut); }
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], textarea, select {
-      width: 100%; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 14px;
-      background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 600;
-      transition: var(--tr); outline: none;
-    }
-    input:focus, textarea:focus, select:focus { border-color: var(--brand); background: var(--card); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .upload-box{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;background:var(--bg);cursor:pointer;margin-bottom:10px}
+    .upload-box:hover{border-color:var(--brand)}
+    .upload-box input{display:none}
+    .sec-code{display:inline-block;font-size:28px;font-weight:900;letter-spacing:6px;color:var(--brand);background:var(--brand-light);padding:6px 20px;border-radius:14px;border:1px dashed var(--brand);margin:8px 0}
 
-    /* KYC UPLOAD BOX */
-    .upload-box {
-      border: 2px dashed var(--line); border-radius: 18px; padding: 18px;
-      text-align: center; background: var(--bg); cursor: pointer; transition: var(--tr);
-      margin-bottom: 12px;
-    }
-    .upload-box:hover { border-color: var(--brand); background: var(--card); }
-    .upload-box input { display: none; }
-    .sec-code-badge {
-      display: inline-block; font-size: 32px; font-weight: 900; letter-spacing: 6px;
-      color: var(--brand); background: var(--brand-light); padding: 8px 24px;
-      border-radius: 16px; margin: 12px 0; border: 1px dashed var(--brand);
-    }
+    .dock{position:fixed;bottom:10px;inset-inline:12px;max-width:660px;margin:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:50;box-shadow:var(--sh-lg)}
+    [data-theme="dark"] .dock{background:rgba(16,23,42,.94)}
+    .dock-btn{border:0;background:transparent;display:flex;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;color:var(--mut);border-radius:16px}
+    .dock-btn svg{width:20px;height:20px;stroke-width:2.1}
+    .dock-btn.on{background:var(--brand-light);color:var(--brand);font-weight:900}
 
-    /* BADGES & STATUS */
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
-      border-radius: 999px; font-size: 11px; font-weight: 800;
-    }
-    .badge-ok { background: var(--brand-light); color: var(--brand); }
-    .badge-gold { background: var(--gold-light); color: var(--gold); }
-    .badge-red { background: var(--red-light); color: var(--red); }
-    .badge-gray { background: var(--line); color: var(--mut); }
+    .chat-win{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:8px 4px;margin-bottom:10px}
+    .bubble{max-width:82%;padding:9px 14px;border-radius:18px;font-size:13.5px;word-wrap:break-word}
+    .b-me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
+    .b-them{background:var(--bg);border:1px solid var(--line);align-self:flex-start;border-bottom-right-radius:4px}
 
-    /* CHAT THREAD */
-    .chat-window {
-      display: flex; flex-direction: column; gap: 10px; max-height: 480px;
-      overflow-y: auto; padding: 12px 6px; margin-bottom: 14px;
-    }
-    .bubble {
-      max-width: 80%; padding: 10px 16px; border-radius: 20px;
-      font-size: 14px; line-height: 1.5; word-wrap: break-word; position: relative;
-    }
-    .bubble-me { background: var(--brand); color: #fff; align-self: flex-end; border-bottom-left-radius: 4px; }
-    .bubble-them { background: var(--card); border: 1px solid var(--line); align-self: flex-start; border-bottom-right-radius: 4px; }
-    .bubble audio { max-width: 240px; margin-top: 6px; }
+    .stepper{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+    .step{flex:1;min-width:90px;text-align:center;font-size:11.5px;font-weight:800;padding:6px 8px;border-radius:10px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+    .step.done{background:var(--brand-light);color:var(--brand);border-color:var(--brand)}
 
-    /* TOAST NOTIFICATION */
-    #toast {
-      position: fixed; top: 16px; inset-inline: 20px; max-width: 480px; margin: auto;
-      background: var(--navy); color: #fff; padding: 14px 20px; border-radius: 16px;
-      font-size: 14px; font-weight: 700; text-align: center; box-shadow: var(--sh-lg);
-      z-index: 1000; animation: slideDown 0.3s ease; border: 1px solid rgba(255,255,255,0.1);
-    }
-    @keyframes slideDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:14px}
+    .modal{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:var(--sh-lg)}
+    .modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 
-    /* MODAL OVERLAY */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px);
-      z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-body {
-      background: var(--card); border: 1px solid var(--line); border-radius: 26px;
-      max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px;
-      box-shadow: var(--sh-lg); animation: popIn 0.25s ease;
-    }
-    @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    #toast{position:fixed;top:14px;inset-inline:16px;max-width:480px;margin:auto;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:700;text-align:center;z-index:1000;box-shadow:var(--sh-lg)}
+    .demo-banner{background:var(--gold-light);color:#92400e;text-align:center;font-size:12px;font-weight:800;padding:6px 12px;border-bottom:1px solid rgba(245,158,11,.35)}
+    [data-theme="dark"] .demo-banner{color:#fde68a}
+    .skill-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer;background:var(--bg)}
+    .skill-pill.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .skill-pill.locked{opacity:.45;cursor:not-allowed}
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
-  <header>
-    <div class="nav-wrap">
-      <div class="brand-logo" onclick="nav('home')">
-        <svg viewBox="0 0 44 44" fill="none">
-          <defs>
-            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0d9488"/>
-              <stop offset="100%" stop-color="#0b132b"/>
-            </linearGradient>
-          </defs>
-          <path d="M22 2L38 7V19C38 30 30 38 22 42C14 38 6 30 6 19V7L22 2Z" fill="url(#shieldGrad)"/>
-          <path d="M15 22L20 27L30 16" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="brand-title">
-          <b>ثقة</b>
-          <span>TRUST</span>
-        </div>
+<div id="demoBanner" class="demo-banner" hidden>وضع المعاينة التفاعلية — اربط مفاتيح Supabase داخل الكود لتفعيل قاعدة البيانات الحية</div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand-logo" onclick="nav('home')">
+      <svg viewBox="0 0 44 44" fill="none">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0b132b"/></linearGradient></defs>
+        <path d="M22 2L38 7V19C38 30 30 38 22 42C14 38 6 30 6 19V7L22 2Z" fill="url(#sg)"/>
+        <path d="M15 22L20 27L30 16" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-title"><b>ثقة</b><span>THIQA TRUST</span></div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-icon" id="themeBtn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+      <button class="btn-icon" id="langBtn" onclick="toggleLang()" style="font-size:11px;font-weight:900">EN</button>
+      <div id="authHeaderZone"></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav class="dock">
+  <button class="dock-btn" data-v="home" onclick="nav('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10L12 3L21 10V20A1 1 0 0 1 20 21H4A1 1 0 0 1 3 20Z"/><path d="M9 21V12H15V21"/></svg>
+    <span data-i="home">الرئيسية</span>
+  </button>
+  <button class="dock-btn" data-v="explore" onclick="nav('explore')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21L16.5 16.5"/></svg>
+    <span data-i="explore">السوق</span>
+  </button>
+  <button class="dock-btn" data-v="ai" onclick="nav('ai')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5Z"/></svg>
+    <span data-i="ai">المساعد</span>
+  </button>
+  <button class="dock-btn" data-v="chat" onclick="nav('chat')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15A2 2 0 0 1 19 17H7L3 21V5A2 2 0 0 1 5 3H19A2 2 0 0 1 21 5Z"/></svg>
+    <span data-i="chats">الرسائل</span>
+  </button>
+  <button class="dock-btn" data-v="me" onclick="nav('me')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21A8 8 0 0 1 20 21"/></svg>
+    <span data-i="me">حسابي</span>
+  </button>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ============================================================================
+// 1. الإعدادات العامة (ضع رابط مشروع Supabase ومفتاح Anon Key هنا)
+// ============================================================================
+const SB_URL = "https://PROJECT.supabase.co";
+const SB_KEY = "KEY";
+const db = (SB_URL.includes("PROJECT") || !window.supabase) ? null : window.supabase.createClient(SB_URL, SB_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+let currentLang = localStorage.getItem("thiqa_lang") || "ar";
+let currentTheme = localStorage.getItem("thiqa_theme") || "light";
+let activeView = "home";
+let me = null;
+let aiHistory = [];
+let activePeer = null;
+let activeOrderRoom = null;
+let rtChannel = null;
+let countdownTimer = null;
+
+// القطاعات الـ 12 الكاملة (عربي / إنجليزي / فرنسي) + التخصصات الفرعية
+const CATS = [
+  { slug:"dev", ar:"البرمجة والتطوير", en:"Development", fr:"Développement", subs:["مواقع شركات","متاجر إلكترونية","تطبيقات جوال","APIs وقواعد بيانات","Supabase / PostgreSQL","أتمتة برمجية"] },
+  { slug:"ai",  ar:"الذكاء الاصطناعي", en:"AI & Data", fr:"IA & Données", subs:["شات بوت ذكي","وكلاء AI","أتمتة n8n / Make","تحليل بيانات","لوحات KPI","معالجة نصوص وصور"] },
+  { slug:"eng", ar:"الهندسة والعمارة", en:"Engineering", fr:"Ingénierie", subs:["مخططات معمارية","دراسة إنشائية","حساب كميات BOQ","BIM / Revit","ميكانيك وكهرباء","تصميم داخلي"] },
+  { slug:"des", ar:"التصميم والإبداع", en:"Design", fr:"Design", subs:["شعارات","هوية بصرية","UI/UX Figma","سوشال ميديا","عروض Pitch Deck","مطبوعات وتغليف"] },
+  { slug:"vid", ar:"الفيديو والصوت", en:"Video & Audio", fr:"Vidéo & Audio", subs:["مونتاج ريلز","موشن غرافيك","تعليق صوتي","إنتاج بودكاست","إعلانات مرئية","تحسين صوت"] },
+  { slug:"wri", ar:"الكتابة والترجمة", en:"Writing", fr:"Rédaction", subs:["مقالات SEO","ترجمة معتمدة","مراجعة لغوية","كتابة إعلانية","كتابة تقنية","ملفات شركات"] },
+  { slug:"mkt", ar:"التسويق الرقمي", en:"Marketing", fr:"Marketing", subs:["حملات Meta / Google","تدقيق SEO","إدارة سوشال ميديا","استراتيجية إطلاق","بريد إلكتروني","قمع مبيعات"] },
+  { slug:"biz", ar:"الأعمال والإدارة", en:"Business", fr:"Conseil", subs:["دراسات جدوى","خطط عمل","إدارة مشاريع","موارد بشرية","تطوير أعمال","تخطيط تشغيلي"] },
+  { slug:"fin", ar:"المالية والمحاسبة", en:"Finance", fr:"Finance", subs:["مسك دفاتر","نماذج مالية","تدقيق مالي","تقارير ضريبية","تسعير منتجات","تدفق نقدي"] },
+  { slug:"leg", ar:"القانون والعقود", en:"Legal", fr:"Juridique", subs:["صياغة عقود","مراجعة اتفاقيات","سياسات خصوصية","شروط استخدام","ملكية فكرية","استشارات امتثال"] },
+  { slug:"edu", ar:"التعليم والأبحاث", en:"Education", fr:"Éducation", subs:["تحكيم أبحاث","منهجيات علمية","ورش تدريبية","دروس خصوصية","تجهيز اختبارات","تدقيق رسائل"] },
+  { slug:"sec", ar:"الأمن السيبراني", en:"Cybersecurity", fr:"Cybersécurité", subs:["فحص اختراق","مراجعة كود أمني","أمان Supabase","إعداد سيرفرات","نسخ احتياطي","حماية تطبيقات"] },
+];
+const catLabel = slug => {
+  const c = CATS.find(x => x.slug === slug);
+  return c ? (c[currentLang] || c.ar) : slug;
+};
+
+// قوالب الـ 30 خدمة المعتمدة (تُعرض أيضاً كدليل حي حتى في وضع المعاينة)
+const SERVICE_TEMPLATES = [
+  { id:1, cat:"dev", sub:"مواقع شركات", title:"بناء موقع شركة تعريفي سريع (RTL/LTR)", type:"ثابتة", dur:"7 أيام" },
+  { id:2, cat:"dev", sub:"متاجر إلكترونية", title:"تطوير متجر إلكتروني متكامل مع بوابات دفع", type:"ثابتة", dur:"14 يوماً" },
+  { id:3, cat:"dev", sub:"APIs وقواعد بيانات", title:"تصميم وبرمجة API وقاعدة بيانات Supabase/PostgreSQL", type:"ثابتة", dur:"7 أيام" },
+  { id:4, cat:"ai",  sub:"شات بوت ذكي", title:"بناء مساعد ذكي / شات بوت مخصص لخدمة العملاء", type:"ثابتة", dur:"6 أيام" },
+  { id:5, cat:"ai",  sub:"أتمتة n8n / Make", title:"أتمتة سير العمل عبر n8n / Make وربط الأدوات", type:"ثابتة", dur:"4 أيام" },
+  { id:6, cat:"ai",  sub:"لوحات KPI", title:"تنظيف وتحليل البيانات وبناء لوحة مؤشرات KPI", type:"ثابتة", dur:"5 أيام" },
+  { id:7, cat:"eng", sub:"مخططات معمارية", title:"إعداد مخططات معمارية 2D/3D (AutoCAD/Revit)", type:"ثابتة", dur:"10 أيام" },
+  { id:8, cat:"eng", sub:"دراسة إنشائية", title:"دراسة إنشائية وفحص أحمال لمبنى سكني أو تجاري", type:"تدقيق", dur:"7 أيام" },
+  { id:9, cat:"eng", sub:"حساب كميات BOQ", title:"حساب الكميات وجداول التسعير (BOQ) لمشروع بناء", type:"ثابتة", dur:"5 أيام" },
+  { id:10, cat:"des", sub:"هوية بصرية", title:"تصميم هوية بصرية كاملة ودليل علامة تجارية", type:"ثابتة", dur:"10 أيام" },
+  { id:11, cat:"des", sub:"UI/UX Figma", title:"تصميم واجهات UI/UX لتطبيق أو منصة في Figma", type:"ثابتة", dur:"8 أيام" },
+  { id:12, cat:"des", sub:"عروض Pitch Deck", title:"تصميم عرض تقديمي احترافي للمستثمرين (Pitch Deck)", type:"ثابتة", dur:"4 أيام" },
+  { id:13, cat:"vid", sub:"مونتاج ريلز", title:"مونتاج ريلز وفيديوهات إعلانية (باقة 10 فيديوهات)", type:"ثابتة", dur:"5 أيام" },
+  { id:14, cat:"vid", sub:"موشن غرافيك", title:"إنتاج فيديو موشن غرافيك تعريفي 60 ثانية", type:"ثابتة", dur:"7 أيام" },
+  { id:15, cat:"wri", sub:"مقالات SEO", title:"كتابة مقالات متوافقة مع SEO (عربي/إنجليزي)", type:"ثابتة", dur:"3 أيام" },
+  { id:16, cat:"wri", sub:"ترجمة معتمدة", title:"ترجمة احترافية ومراجعة لغوية للمستندات الرسمية", type:"ثابتة", dur:"2 يوم" },
+  { id:17, cat:"mkt", sub:"حملات Meta / Google", title:"إدارة حملات إعلانية مدفوعة (Meta / Google Ads)", type:"اشتراك", dur:"شهري" },
+  { id:18, cat:"mkt", sub:"تدقيق SEO", title:"تدقيق SEO تقني وخطة تصدّر محركات البحث", type:"تدقيق", dur:"4 أيام" },
+  { id:19, cat:"mkt", sub:"استراتيجية إطلاق", title:"بناء استراتيجية تسويق وإطلاق منتج (Go-to-Market)", type:"ثابتة", dur:"6 أيام" },
+  { id:20, cat:"biz", sub:"دراسات جدوى", title:"إعداد دراسة جدوى اقتصادية وخطة عمل كاملة", type:"ثابتة", dur:"10 أيام" },
+  { id:21, cat:"biz", sub:"إدارة مشاريع", title:"جلسة استشارية 1:1 لإدارة المشاريع وتطوير الأعمال", type:"استشارة", dur:"60 دقيقة" },
+  { id:22, cat:"fin", sub:"مسك دفاتر", title:"مسك دفاتر محاسبية وتقارير مالية شهرية", type:"اشتراك", dur:"شهري" },
+  { id:23, cat:"fin", sub:"نماذج مالية", title:"إعداد نموذج مالي وتوقعات تدفق نقدي (Financial Model)", type:"ثابتة", dur:"6 أيام" },
+  { id:24, cat:"leg", sub:"صياغة عقود", title:"صياغة عقد شراكة أو تقديم خدمات عربي/إنجليزي", type:"ثابتة", dur:"3 أيام" },
+  { id:25, cat:"leg", sub:"مراجعة اتفاقيات", title:"مراجعة عقد قائم وتقرير مخاطر قانونية", type:"تدقيق", dur:"2 يوم" },
+  { id:26, cat:"leg", sub:"سياسات خصوصية", title:"إعداد سياسة خصوصية وشروط استخدام لمنصة أو متجر", type:"ثابتة", dur:"3 أيام" },
+  { id:27, cat:"edu", sub:"تحكيم أبحاث", title:"تدقيق وتحكيم بحث علمي أو رسالة جامعية ومنهجيتها", type:"تدقيق", dur:"5 أيام" },
+  { id:28, cat:"edu", sub:"ورش تدريبية", title:"ورشة تدريبية خاصة عن بُعد (برمجة / تصميم / AI)", type:"استشارة", dur:"90 دقيقة" },
+  { id:29, cat:"sec", sub:"فحص اختراق", title:"فحص اختراق وتقييم ثغرات لتطبيق ويب أو API", type:"تدقيق", dur:"7 أيام" },
+  { id:30, cat:"sec", sub:"أمان Supabase", title:"مراجعة كود وأمان Supabase وإعداد نسخ احتياطي", type:"تدقيق", dur:"4 أيام" },
+];
+
+const I18N = {
+  ar: { home:"الرئيسية", explore:"السوق", ai:"المساعد", chats:"الرسائل", me:"حسابي", login:"تسجيل الدخول", heroTitle:"سوق العمل الحر الموثوق والمزادات المحمية", heroSub:"توثيق يدوي للشهادات والهويات، 12 قطاعاً بكل مجالات الأونلاين، أسعار اختيارية حسب ميزانيتك، ومزادات محمية بعلامة مائية بدون عمولة بيع.", searchPh:"ابحث عن خدمة، لوجو، مهندس، عقد، مزاد..." },
+  en: { home:"Home", explore:"Market", ai:"AI Studio", chats:"Messages", me:"Account", login:"Log In", heroTitle:"Verified Freelance Market & Protected Auctions", heroSub:"Manual ID & degree verification, 12 online sectors, flexible buyer-budget pricing, and watermarked auctions with 0% sales commission.", searchPh:"Search services, logo, engineer, contract, auction..." },
+  fr: { home:"Accueil", explore:"Marché", ai:"Studio IA", chats:"Messages", me:"Compte", login:"Connexion", heroTitle:"Freelances Vérifiés & Enchères Protégées", heroSub:"Vérification manuelle des diplômes, 12 secteurs, tarifs selon votre budget, et enchères filigranées sans commission.", searchPh:"Rechercher un service, logo, contrat, enchère..." },
+};
+const t = k => I18N[currentLang]?.[k] || I18N.ar[k] || k;
+
+// ============================================================================
+// 2. أدوات المساعدة + ضغط الصور الذكي + العلامة المائية + فحص الفيديو (15-30ث / 720p)
+// ============================================================================
+
+function toast(msg) {
+  const b = $("toast");
+  b.textContent = msg;
+  b.hidden = false;
+  clearTimeout(b._t);
+  b._t = setTimeout(() => b.hidden = true, 3600);
+}
+
+function openModal(title, html) {
+  $("modalRoot").innerHTML = `
+    <div class="modal-bg" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-hdr"><h3>${esc(title)}</h3><button class="btn-icon btn-sm" onclick="closeModal()">✕</button></div>
+        ${html}
       </div>
-      <div class="hdr-actions">
-        <button class="btn-icon" id="themeBtn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
-        <button class="btn-icon" id="langBtn" onclick="toggleLang()" style="font-weight:900">EN</button>
-        <div id="authHeaderZone"></div>
+    </div>`;
+}
+function closeModal() { $("modalRoot").innerHTML = ""; }
+
+function toggleTheme() {
+  currentTheme = currentTheme === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  localStorage.setItem("thiqa_theme", currentTheme);
+  $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
+}
+function toggleLang() {
+  currentLang = currentLang === "ar" ? "en" : (currentLang === "en" ? "fr" : "ar");
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  localStorage.setItem("thiqa_lang", currentLang);
+  $("langBtn").textContent = currentLang.toUpperCase();
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  renderHeader();
+  nav(activeView);
+}
+
+// ضغط الصور إلى WebP مع الحفاظ على الوضوح + علامة مائية اختيارية لصور المعاينة/المزاد
+async function compressImage(file, { maxDim = 1600, maxKB = 450, watermark = false, quality = 0.84 } = {}) {
+  if (!file || !file.type.startsWith("image/")) return file;
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(img.width * scale);
+  canvas.height = Math.round(img.height * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  if (watermark) {
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(-Math.PI / 6);
+    ctx.font = `900 ${Math.max(22, Math.round(canvas.width / 15))}px Cairo, sans-serif`;
+    ctx.fillStyle = "rgba(13,148,136,0.32)";
+    ctx.textAlign = "center";
+    const step = Math.max(120, canvas.height / 3.2);
+    for (let y = -canvas.height; y <= canvas.height; y += step) {
+      ctx.fillText("ثقة • THIQA — معاينة محمية", 0, y);
+    }
+    ctx.restore();
+  }
+
+  let q = quality;
+  let blob = await new Promise(r => canvas.toBlob(r, "image/webp", q));
+  while (blob && blob.size > maxKB * 1024 && q > 0.55) {
+    q -= 0.06;
+    blob = await new Promise(r => canvas.toBlob(r, "image/webp", q));
+  }
+  return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
+}
+
+// فحص الفيديو الصارم: 15-30 ثانية max | 720p max | حجم 6MB max | استخراج غلاف WebP
+async function validateVideo(file) {
+  if (!file) return null;
+  if (!["video/mp4", "video/webm", "video/quicktime"].includes(file.type)) {
+    throw new Error("يُسمح فقط بفيديو MP4 أو WebM أو MOV");
+  }
+  if (file.size > 6 * 1024 * 1024) {
+    throw new Error("حجم الفيديو يجب أن لا يتجاوز 6MB بعد الضغط (موصى به: 720p / 800-1200kbps)");
+  }
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.preload = "metadata";
+  v.src = url;
+  await new Promise((res, rej) => {
+    v.onloadedmetadata = res;
+    v.onerror = () => rej(new Error("تعذرت قراءة ملف الفيديو"));
+  });
+  const dur = Math.round(v.duration);
+  const minSide = Math.min(v.videoWidth, v.videoHeight);
+  URL.revokeObjectURL(url);
+  if (dur > 30) throw new Error(`مدة الفيديو (${dur} ثانية) تتجاوز الحد الأقصى المسموح (30 ثانية)`);
+  if (minSide > 720) throw new Error("الدقة تتجاوز 720p — يرجى ضغط الفيديو إلى 720p قبل الرفع");
+  return { file, duration: dur, width: v.videoWidth, height: v.videoHeight };
+}
+
+function renderHeader() {
+  const z = $("authHeaderZone");
+  if (!z) return;
+  if (me) {
+    const bCls = me.status === "approved" ? "badge-ok" : (me.status === "pending" ? "badge-gold" : "badge-gray");
+    z.innerHTML = `<button class="btn-sm" onclick="nav('me')">${esc(me.name.split(" ")[0])} <span class="badge ${bCls}">${me.status === "approved" ? "✓" : "⏳"}</span></button>`;
+  } else {
+    z.innerHTML = `<button class="btn-pri btn-sm" onclick="nav('me')">${t("login")}</button>`;
+  }
+}
+
+// ============================================================================
+// 3. إدارة التنقل (Router)
+// ============================================================================
+async function nav(view, param = null) {
+  activeView = view;
+  clearInterval(countdownTimer);
+  document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  const app = $("app");
+  app.innerHTML = `<div class="card mut" style="text-align:center;padding:48px">جاري التحميل...</div>`;
+  try {
+    if (view === "home") app.innerHTML = await renderHome();
+    else if (view === "explore") { app.innerHTML = await renderExplore(param); startCountdowns(); }
+    else if (view === "ai") app.innerHTML = renderAi();
+    else if (view === "chat") app.innerHTML = await renderChat(param);
+    else if (view === "me") app.innerHTML = await renderAccount();
+    else app.innerHTML = await renderHome();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="card" style="text-align:center"><h3>تنبيه</h3><p class="mut">${esc(e.message)}</p><button class="btn-pri" onclick="nav('home')">الرئيسية</button></div>`;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// 4. الصفحة الرئيسية (Marketing Hero + 12 قطاعاً + مجتمع ثقة)
+// ============================================================================
+async function renderHome() {
+  let posts = [];
+  if (db) {
+    const { data } = await db.from("posts").select("*, p:profiles!author(name,status,trust_score)").order("id", { ascending:false }).limit(15);
+    posts = data || [];
+  } else {
+    posts = [
+      { id:1, p:{ name:"م. عمر النجار", status:"approved", trust_score:94 }, body:"تم تسليم دراسة إنشائية كاملة لبرج سكني عبر غرفة الصفقة في ثقة — كل النسخ والتعديلات موثّقة.", created_at:new Date().toISOString() },
+      { id:2, p:{ name:"هند المعماري", status:"approved", trust_score:91 }, body:"أطلقت مزاداً لهوية بصرية كاملة مع علامة مائية تلقائية على صور المعاينة — بدون أي عمولة بيع.", created_at:new Date().toISOString() },
+    ];
+  }
+
+  return `
+    <div class="hero-box">
+      <div class="badge-top">🛡️ منصة العمل الحر الموثوق • 0% عمولة على المزادات</div>
+      <h1>${t("heroTitle")}</h1>
+      <p>${t("heroSub")}</p>
+      <div class="hero-search">
+        <input id="hSearch" placeholder="${t("searchPh")}" onkeydown="if(event.key==='Enter')doSearch(this.value)">
+        <button class="btn-pri" onclick="doSearch($('hSearch').value)">بحث</button>
+      </div>
+      <div class="chips" style="margin-top:12px">
+        <button class="chip on" onclick="nav('explore')">الكل (30+ خدمة)</button>
+        ${CATS.map(c => `<button class="chip" onclick="nav('explore',{cat:'${c.slug}'})">${esc(c[currentLang] || c.ar)}</button>`).join("")}
+      </div>
+      <div class="hero-stats">
+        <span>✅ توثيق يدوي 100% + فحص AI</span>
+        <span>🔒 ملفات أصلية مقفولة حتى الاستلام</span>
+        <span>🎬 فيديو 15–30ث مضغوط 720p</span>
+        <span>🤝 سعر اختياري حسب ميزانيتك</span>
       </div>
     </div>
-  </header>
 
-  <!-- MAIN CONTAINER (SPA) -->
-  <main id="app"></main>
+    <div class="grid-3">
+      <div class="card"><b>1. قفل التخصص بالشهادة</b><p class="mut" style="font-size:12.5px">البائع ينشر فقط ضمن مجال شهادته الموثّقة وبحد أقصى 3 مهارات فرعية.</p></div>
+      <div class="card"><b>2. مزادات محمية بدون عمولة</b><p class="mut" style="font-size:12.5px">علامة مائية تلقائية على المعاينة، رسم نشر ثابت فقط، وحماية Anti-Sniping.</p></div>
+      <div class="card"><b>3. غرفة صفقة موحّدة</b><p class="mut" style="font-size:12.5px">محادثة معزولة برقم الطلب + تسليمات بإصدارات + تحكيم فوري عبر تلغرام.</p></div>
+    </div>
 
-  <!-- BOTTOM DOCK NAVIGATION -->
-  <nav class="dock">
-    <button class="dock-btn" data-v="home" onclick="nav('home')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10L12 3L21 10V20C21 20.5 20.5 21 20 21H4C3.5 21 3 20.5 3 20V10Z"/><path d="M9 21V12H15V21"/></svg>
-      <span data-i18n="home">الرئيسية</span>
-    </button>
-    <button class="dock-btn" data-v="explore" onclick="nav('explore')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21L16.65 16.65"/></svg>
-      <span data-i18n="explore">استكشاف</span>
-    </button>
-    <button class="dock-btn" data-v="ai" onclick="nav('ai')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z"/></svg>
-      <span data-i18n="ai">المساعد</span>
-    </button>
-    <button class="dock-btn" data-v="chat" onclick="nav('chat')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15C21 15.5 20.5 16 20 16H7L3 20V5C3 4.5 3.5 4 4 4H20C20.5 4 21 4.5 21 5V15Z"/></svg>
-      <span data-i18n="chats">الرسائل</span>
-    </button>
-    <button class="dock-btn" data-v="me" onclick="nav('me')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21V19C4 16.8 5.8 15 8 15H16C18.2 15 20 16.8 20 19V21"/></svg>
-      <span data-i18n="account">حسابي</span>
-    </button>
-  </nav>
-
-  <!-- TOAST MESSAGE -->
-  <div id="toast" hidden></div>
-
-  <!-- SUPABASE JS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-
-  <!-- APPLICATION ENGINE -->
-  <script>
-    /* ========================================================
-       1. الإعدادات والتهيئات العامة
-       ======================================================== */
-    const SB_URL = "https://PROJECT.supabase.co"; // ضع رابط مشروعك هنا
-    const SB_KEY = "KEY";                         // ضع مفتاح الـ Anon Key هنا
-    const db = (SB_URL.includes("PROJECT") || !window.supabase) ? null : window.supabase.createClient(SB_URL, SB_KEY);
-
-    let currentLang = localStorage.getItem("thiqa_lang") || "ar";
-    let currentTheme = localStorage.getItem("thiqa_theme") || "light";
-    let activeView = "home";
-    let me = null; // بيانات المستخدم الحالي
-    let activeChatPeer = null; // الشخص المُراسل حالياً
-    let aiChatHistory = [];
-    let pollTimer = null;
-
-    /* قاموس اللغات الثلاث (عربي - إنكليزي - فرنسي) */
-    const I18N = {
-      ar: {
-        appName: "ثقة",
-        home: "الرئيسية",
-        explore: "استكشاف",
-        ai: "المساعد",
-        chats: "الرسائل",
-        account: "حسابي",
-        heroBadge: "منصة العمل الحر الموثوقة عربياً",
-        heroTitle: "مستقلون بمهارات حقيقية ووثائق مُدقَّقة يدوياً",
-        heroSubtitle: "نفحص هوية وشهادة كل بائع يدوياً لحماية أصحاب الأعمال وفتح الفرص للمحترفين الحقيقيين.",
-        searchPh: "عن أي خدمة أو محترف تبحث اليوم؟",
-        pillar1T: "مراجعة يدوية للوثائق",
-        pillar1D: "شهادة جامعية للبائع مع سيلفي خاص.",
-        pillar2T: "تواصل محمي بالكامل",
-        pillar2D: "منع تبادل الأرقام لضمان حقوقك.",
-        pillar3T: "مساعد ذكي للطرفين",
-        pillar3D: "صياغة وتسهيل متطلبات المشاريع.",
-        feedTitle: "مجتمع المبدعين والمنجزين",
-        postBtn: "نشر مشاركة",
-        postPh: "شارك عملك الأخير أو تجربتك المهنية...",
-        servicesTab: "الخدمات المتاحة",
-        jobsTab: "طلبات المشاريع",
-        allCats: "جميع المجالات",
-        newOrder: "طلب الخدمة",
-        sendOffer: "قدّم عرضك",
-        msgBtn: "مراسلة",
-        termsTitle: "ميثاق الأمان والشروط (الفترة التجريبية)",
-        termsBody: "المنصة في فترتها التشغيلية التجريبية. تخضع كل حسابات البائعين للمراجعة اليدوية للشهادات والهويات. المنصة لا تحتجز أموالاً حالياً، وتوصي بتوثيق كل مراحل العمل ومخرجاته داخل المحادثات المعتمدة.",
-        login: "تسجيل الدخول",
-        signup: "إنشاء حساب جديد",
-        nameOnId: "الاسم الكامل كما في الهوية",
-        buyerRole: "صاحب عمل (مشتري)",
-        sellerRole: "مستقل محترف (بائع - يتطلب شهادة)",
-        verifiedBadge: "وثائق مُراجعة يدوياً ✅",
-        pendingBadge: "قيد المراجعة والتدقيق ⏳",
-        newBadge: "غير موثق بعد",
-        rejectedBadge: "مرفوض: ",
-        submitKyc: "إرسال الوثائق للمراجعة",
-        codeNotice: "اكتب هذا الرمز بخط عريض على ورقة بيضاء واحملها مع هويتك في صورة السيلفي:"
-      },
-      en: {
-        appName: "TRUST",
-        home: "Home",
-        explore: "Explore",
-        ai: "AI Studio",
-        chats: "Messages",
-        account: "Account",
-        heroBadge: "The Trusted Arab Freelance Network",
-        heroTitle: "Freelancers with Verified Credentials",
-        heroSubtitle: "We manually verify seller IDs and university degrees to ensure trust and professional work delivery.",
-        searchPh: "What service or talent are you looking for?",
-        pillar1T: "Manual Document Audit",
-        pillar1D: "Degree verification with real-time selfie code.",
-        pillar2T: "Protected Agreements",
-        pillar2D: "Safe in-app chats with no leaked contacts.",
-        pillar3T: "Integrated AI Assistant",
-        pillar3D: "Smart scoping and project drafting.",
-        feedTitle: "Community & Portfolio Feed",
-        postBtn: "Create Post",
-        postPh: "Share your latest project or milestone...",
-        servicesTab: "Featured Services",
-        jobsTab: "Job Requests",
-        allCats: "All Categories",
-        newOrder: "Order Now",
-        sendOffer: "Submit Proposal",
-        msgBtn: "Message",
-        termsTitle: "Trust Charter & Privacy (Pilot Phase)",
-        termsBody: "Pilot operations: All sellers are manually screened. Thiqa does not currently hold customer funds directly and advises maintaining all work artifacts within the verified workspace.",
-        login: "Log In",
-        signup: "Create Account",
-        nameOnId: "Full Name (as on legal ID)",
-        buyerRole: "Client / Buyer",
-        sellerRole: "Freelancer / Seller (Requires Degree)",
-        verifiedBadge: "Manually Verified ✅",
-        pendingBadge: "Under Verification ⏳",
-        newBadge: "Unverified",
-        rejectedBadge: "Declined: ",
-        submitKyc: "Submit Documents for Audit",
-        codeNotice: "Write this unique code boldly on a paper and hold it with your ID in the selfie:"
-      },
-      fr: {
-        appName: "THIQA",
-        home: "Accueil",
-        explore: "Explorer",
-        ai: "IA Studio",
-        chats: "Messages",
-        account: "Compte",
-        heroBadge: "Réseau Freelance Sécurisé",
-        heroTitle: "Des Indépendants aux Diplômes Vérifiés",
-        heroSubtitle: "Audit rigoureux et manuel des pièces d'identité et diplômes pour un travail sans compromis.",
-        searchPh: "Quel service recherchez-vous ?",
-        pillar1T: "Audit Manuel des Dossiers",
-        pillar1D: "Contrôle des diplômes avec selfie horodaté.",
-        pillar2T: "Échanges Sécurisés",
-        pillar2D: "Discussions confidentielles au sein de la plateforme.",
-        pillar3T: "Assistant IA Intelligent",
-        pillar3D: "Aide à la définition précise de votre projet.",
-        feedTitle: "Activités & Réalisations",
-        postBtn: "Publier",
-        postPh: "Partagez votre dernier travail...",
-        servicesTab: "Services",
-        jobsTab: "Projets",
-        allCats: "Toutes catégories",
-        newOrder: "Commander",
-        sendOffer: "Proposer",
-        msgBtn: "Message",
-        termsTitle: "Charte de Confiance (Phase Pilote)",
-        termsBody: "Durant cette phase initiale, tous les profils vendeurs font l'objet d'un examen minutieux. Tous les échanges doivent rester dans la plateforme.",
-        login: "Connexion",
-        signup: "Inscription",
-        nameOnId: "Nom complet officiel",
-        buyerRole: "Client (Acheteur)",
-        sellerRole: "Prestataire (Diplôme requis)",
-        verifiedBadge: "Documents Vérifiés ✅",
-        pendingBadge: "En cours d'examen ⏳",
-        newBadge: "Non vérifié",
-        rejectedBadge: "Refusé : ",
-        submitKyc: "Soumettre les documents",
-        codeNotice: "Inscrivez ce code en grand sur une feuille et tenez-la lors du selfie :"
-      }
-    };
-
-    const t = k => I18N[currentLang]?.[k] || I18N.ar[k] || k;
-
-    const CATS = {
-      eng: { ar: "هندسة وعمارة", en: "Engineering", icon: "📐" },
-      dev: { ar: "برمجة وتطوير", en: "Development", icon: "💻" },
-      des: { ar: "تصميم وإبداع", en: "Design & Creative", icon: "🎨" },
-      vid: { ar: "فيديو ومونتاج", en: "Video & Editing", icon: "🎬" },
-      wri: { ar: "كتابة وترجمة", en: "Writing & Content", icon: "✍️" },
-      mkt: { ar: "تسويق رقمي", en: "Marketing", icon: "📈" }
-    };
-
-    /* ========================================================
-       2. مساعدات وأدوات الواجهة (Helpers)
-       ======================================================== */
-    const $ = id => document.getElementById(id);
-    const esc = str => String(str ?? "").replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    
-    function toast(msg) {
-      const box = $("toast");
-      box.textContent = msg;
-      box.hidden = false;
-      clearTimeout(box.timer);
-      box.timer = setTimeout(() => box.hidden = true, 3600);
-    }
-
-    function toggleTheme() {
-      currentTheme = currentTheme === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", currentTheme);
-      localStorage.setItem("thiqa_theme", currentTheme);
-      $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
-    }
-
-    function toggleLang() {
-      currentLang = currentLang === "ar" ? "en" : (currentLang === "en" ? "fr" : "ar");
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-      localStorage.setItem("thiqa_lang", currentLang);
-      $("langBtn").textContent = currentLang.toUpperCase();
-      renderAuthHeader();
-      nav(activeView);
-    }
-
-    function renderAuthHeader() {
-      const zone = $("authHeaderZone");
-      if (!zone) return;
-      if (me) {
-        zone.innerHTML = `
-          <button class="btn btn-sm" onclick="nav('me')">
-            <span>${esc(me.name.split(' ')[0])}</span>
-            <span class="badge ${me.status==='approved'?'badge-ok':'badge-gold'}">${me.status==='approved'?'✓':'⏳'}</span>
-          </button>
-        `;
-      } else {
-        zone.innerHTML = `
-          <button class="btn btn-pri btn-sm" onclick="nav('me')">${t('login')}</button>
-        `;
-      }
-    }
-
-    /* ========================================================
-       3. إدارة التنقل بين الصفحات (Router)
-       ======================================================== */
-    async function nav(viewName, param = null) {
-      activeView = viewName;
-      clearInterval(pollTimer);
-
-      document.querySelectorAll(".dock-btn").forEach(b => {
-        b.classList.toggle("on", b.dataset.v === viewName);
-      });
-
-      const app = $("app");
-      app.innerHTML = `<div style="text-align:center;padding:60px 0"><p style="font-size:16px;font-weight:700;color:var(--brand)">جاري التحميل الموثوق...</p></div>`;
-
-      try {
-        switch (viewName) {
-          case "home":
-            app.innerHTML = await renderHome();
-            break;
-          case "explore":
-            app.innerHTML = await renderExplore(param);
-            break;
-          case "ai":
-            app.innerHTML = await renderAiStudio();
-            break;
-          case "chat":
-            app.innerHTML = await renderChat(param);
-            break;
-          case "me":
-            app.innerHTML = await renderAccount();
-            break;
-          default:
-            app.innerHTML = await renderHome();
-        }
-      } catch (err) {
-        console.error("View Render Error:", err);
-        app.innerHTML = `
-          <div class="card" style="text-align:center;padding:40px;">
-            <h3 style="color:var(--red)">تنبيه الاتصال</h3>
-            <p class="mut" style="margin:10px 0 20px">${esc(err.message || "يرجى ربط المفاتيح الصحيحة لـ Supabase للوصول إلى كامل البيانات الحية.")}</p>
-            <button class="btn btn-pri" onclick="nav('home')">العودة للرئيسية</button>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3>مجتمع ثقة والإنجازات</h3>
+        ${me?.status === "approved" ? `<button class="btn-pri btn-sm" onclick="openPostModal()">+ نشر مشاركة</button>` : ""}
+      </div>
+      ${posts.map(p => `
+        <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b>${esc(p.p?.name || "مستقل ثقة")} ${p.p?.status === "approved" ? '<span class="badge badge-ok">موثّق ✓</span>' : ""}</b>
+            <span class="mut" style="font-size:11px">مؤشر الثقة: ${p.p?.trust_score ?? 80}/100</span>
           </div>
-        `;
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+          <p style="margin-top:6px;font-size:13.5px">${esc(p.body)}</p>
+        </div>`).join("")}
+    </div>`;
+}
+
+// ============================================================================
+// 5. السوق الشامل (الخدمات + الـ 30 قالب + المشاريع + المزادات الحية)
+// ============================================================================
+let exploreState = { tab:"services", cat:"", q:"" };
+
+async function renderExplore(opts = null) {
+  if (opts?.cat !== undefined) exploreState.cat = opts.cat;
+  if (opts?.tab) exploreState.tab = opts.tab;
+  if (opts?.q !== undefined) exploreState.q = opts.q;
+
+  let services = [], jobs = [], auctions = [];
+  if (db) {
+    let sQ = db.from("services").select("*, p:profiles!seller(name,status,trust_score)").eq("active", true).eq("status", "active").order("id", { ascending:false }).limit(40);
+    if (exploreState.cat) sQ = sQ.eq("category", exploreState.cat);
+    const [sR, jR, aR] = await Promise.all([
+      sQ,
+      db.from("jobs").select("*, p:profiles!buyer(name)").eq("open", true).order("id", { ascending:false }).limit(40),
+      db.from("auctions").select("*, p:profiles!seller(name,status)").eq("status", "active").order("ends_at", { ascending:true }).limit(40),
+    ]);
+    services = sR.data || [];
+    jobs = jR.data || [];
+    auctions = aR.data || [];
+  } else {
+    auctions = [
+      { id:101, title:"هوية بصرية كاملة وشعار لمتجر فاخر", category:"des", subcategory:"هوية بصرية", start_price:40, current_price:75, min_increment:5, buy_now_price:180, bid_count:5, ends_at:new Date(Date.now() + 2 * 3600 * 1000).toISOString(), p:{ name:"سارة ديزاين", status:"approved" } },
+      { id:102, title:"قالب تطبيق حجوزات متكامل Figma + UI Kit", category:"des", subcategory:"UI/UX Figma", start_price:60, current_price:95, min_increment:10, buy_now_price:220, bid_count:3, ends_at:new Date(Date.now() + 26 * 3600 * 1000).toISOString(), p:{ name:"كريم UX", status:"approved" } },
+    ];
+    jobs = [
+      { id:201, title:"مطلوب مهندس إنشائي لمراجعة مخططات برج تجاري", category:"eng", budget:null, details:"فحص أحمال وزلازل مع تقرير معتمد خلال 5 أيام.", p:{ name:"شركة الأفق" } },
+    ];
+  }
+
+  const filteredTemplates = SERVICE_TEMPLATES.filter(x =>
+    (!exploreState.cat || x.cat === exploreState.cat) &&
+    (!exploreState.q || x.title.includes(exploreState.q) || x.sub.includes(exploreState.q))
+  );
+
+  const selectedCatObj = CATS.find(c => c.slug === exploreState.cat);
+
+  return `
+    <div class="card">
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip ${exploreState.tab==='services'?'on':''}" onclick="switchExplore('services')">الخدمات (${services.length || filteredTemplates.length})</button>
+        <button class="chip ${exploreState.tab==='auctions'?'on':''}" onclick="switchExplore('auctions')">🔨 المزادات (${auctions.length})</button>
+        <button class="chip ${exploreState.tab==='jobs'?'on':''}" onclick="switchExplore('jobs')">المشاريع (${jobs.length})</button>
+      </div>
+      <div class="chips" style="margin-bottom:8px">
+        <button class="chip ${!exploreState.cat?'on':''}" onclick="filterCat('')">كل القطاعات (12)</button>
+        ${CATS.map(c => `<button class="chip ${exploreState.cat===c.slug?'on':''}" onclick="filterCat('${c.slug}')">${esc(c[currentLang] || c.ar)}</button>`).join("")}
+      </div>
+      ${selectedCatObj ? `<div class="chips">${selectedCatObj.subs.map(s => `<span class="badge badge-gray" style="cursor:pointer" onclick="doSearch('${esc(s)}')">${esc(s)}</span>`).join("")}</div>` : ""}
+    </div>
+
+    ${exploreState.tab === "services" ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h3>الخدمات المتاحة والكتالوج</h3>
+        ${me?.role === "seller" && me?.status === "approved" ? `<button class="btn-pri btn-sm" onclick="openAddServiceModal()">+ أضف خدمة (تُراجع بتلغرام)</button>` : ""}
+      </div>
+      <div class="grid-2">
+        ${services.map(s => `
+          <div class="card" style="margin-bottom:0">
+            <div class="preview-box">
+              ${s.cover_url ? `<img src="${esc(s.cover_url)}" loading="lazy">` : `<span>${esc(catLabel(s.category))}</span>`}
+              <div class="wm-overlay"><span>ثقة • معاينة محمية</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
+              <span class="badge badge-gold">${esc(catLabel(s.category))}${s.subcategory ? " • " + esc(s.subcategory) : ""}</span>
+              <b style="color:var(--brand);font-size:13px">${s.pricing_mode === "fixed" ? "$"+s.price : (s.pricing_mode === "range" ? "$"+s.min_price+" - $"+s.max_price : "حسب الميزانية")}</b>
+            </div>
+            <h4 style="margin:6px 0">${esc(s.title)}</h4>
+            <p class="mut" style="font-size:12.5px;margin-bottom:10px">${esc(s.details)}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px">
+              <span style="font-size:12px;font-weight:700">${esc(s.p?.name || "بائع ثقة")} <span class="badge badge-ok">✓ ${s.p?.trust_score ?? 85}</span></span>
+              <div style="display:flex;gap:6px">
+                <button class="btn-sm" onclick="startDirectChat('${s.seller}')">رسالة</button>
+                <button class="btn-pri btn-sm" onclick="orderServiceDirect(${s.id},'${esc(s.title)}')">اشترِ / خصّص</button>
+              </div>
+            </div>
+          </div>`).join("")}
+
+        ${services.length === 0 ? filteredTemplates.map(tpl => `
+          <div class="card" style="margin-bottom:0">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+              <span class="badge badge-gold">${esc(catLabel(tpl.cat))} • ${esc(tpl.sub)}</span>
+              <span class="badge badge-ok">حسب الميزانية</span>
+            </div>
+            <h4 style="margin-bottom:6px">${esc(tpl.title)}</h4>
+            <p class="mut" style="font-size:12px;margin-bottom:10px">نوع الخدمة: ${tpl.type} • مدة مقترحة: ${tpl.dur}</p>
+            <div style="display:flex;justify-content:flex-end;gap:6px">
+              <button class="btn-pri btn-sm" onclick="orderTemplateDemo('${esc(tpl.title)}')">اطلب حسب ميزانيتك</button>
+            </div>
+          </div>`).join("") : ""}
+      </div>
+    ` : ""}
+
+    ${exploreState.tab === "auctions" ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <div><h3>🔨 المزادات الحية (0% عمولة بيع)</h3><p class="mut" style="font-size:12px">علامة مائية تلقائية + قبو مقفول للملف الأصلي + Anti-Sniping</p></div>
+        ${me?.role === "seller" && me?.status === "approved" ? `<button class="btn-gold btn-sm" onclick="openAddAuctionModal()">+ إطلاق مزاد جديد</button>` : ""}
+      </div>
+      <div class="grid-2">
+        ${auctions.map(a => `
+          <div class="card" style="margin-bottom:0">
+            <div class="preview-box">
+              ${a.preview_url ? `<img src="${esc(a.preview_url)}" loading="lazy">` : `<span>معاينة محمية بعلامة ثقة</span>`}
+              <div class="wm-overlay"><span>ثقة • نسخة عرض غير قابلة للسرقة</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="badge badge-gold">${esc(catLabel(a.category))}</span>
+              <span class="badge badge-red cd" data-end="${esc(a.ends_at)}">--:--:--</span>
+            </div>
+            <h4 style="margin:6px 0">${esc(a.title)}</h4>
+            <div class="field-row" style="margin:8px 0;font-size:13px">
+              <div>أعلى مزايدة: <b style="color:var(--brand)">$${a.current_price}</b></div>
+              <div>عدد المزايدات: <b>${a.bid_count}</b></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:6px">
+              <span style="font-size:12px" class="mut">أقل زيادة: $${a.min_increment}</span>
+              <div style="display:flex;gap:6px">
+                ${a.buy_now_price ? `<button class="btn-gold btn-sm" onclick="placeBidPrompt(${a.id},${a.buy_now_price})">شراء فوري $${a.buy_now_price}</button>` : ""}
+                <button class="btn-pri btn-sm" onclick="placeBidPrompt(${a.id},${Number(a.current_price) + Number(a.min_increment)})">زايد الآن</button>
+              </div>
+            </div>
+          </div>`).join("")}
+      </div>
+    ` : ""}
+
+    ${exploreState.tab === "jobs" ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3>طلبات المشاريع المفتوحة</h3>
+        ${me?.role === "buyer" && me?.status === "approved" ? `<button class="btn-gold btn-sm" onclick="openAddJobModal()">+ انشر مشروعك</button>` : ""}
+      </div>
+      ${jobs.map(j => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;gap:8px">
+            <h4>${esc(j.title)}</h4>
+            <b style="color:var(--gold)">${j.budget ? "$"+j.budget : "حسب العروض"}</b>
+          </div>
+          <p class="mut" style="font-size:13px;margin:6px 0 10px">${esc(j.details)}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="mut" style="font-size:12px">بواسطة: ${esc(j.p?.name || "صاحب عمل")}</span>
+            <button class="btn-pri btn-sm" onclick="openOfferModal(${j.id})">قدّم عرضك</button>
+          </div>
+        </div>`).join("")}
+    ` : ""}`;
+}
+
+function switchExplore(tab) { exploreState.tab = tab; nav("explore"); }
+function filterCat(cat) { exploreState.cat = cat; nav("explore"); }
+function doSearch(q) { exploreState.q = q.trim(); exploreState.tab = "services"; nav("explore"); }
+
+function startCountdowns() {
+  const tick = () => {
+    document.querySelectorAll(".cd").forEach(el => {
+      const diff = new Date(el.dataset.end).getTime() - Date.now();
+      if (diff <= 0) { el.textContent = "انتهى"; return; }
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = `${h}س ${m}د ${s}ث`;
+    });
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+
+// ============================================================================
+// 6. المساعد الذكي (AI Studio)
+// ============================================================================
+function renderAi() {
+  return `
+    <div class="hero-box" style="padding:22px;margin-bottom:14px">
+      <div class="badge-top">✨ Gemini AI Studio</div>
+      <h2 style="margin:6px 0">مساعد ثقة الذكي لصياغة الخدمات والتسعير</h2>
+      <p style="margin-bottom:0;font-size:13.5px">يكتب وصف مشروعك، يقترح نطاقاً سعرياً عادلاً لميزانيتك، ويساعدك في إدارة الاتفاق بأمان.</p>
+    </div>
+    <div class="card">
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip" onclick="sendAi('ساعدني أصيغ طلب تصميم هوية بصرية كاملة مع نطاق سعري')">💡 صياغة طلب تصميم</button>
+        <button class="chip" onclick="sendAi('اقترح خطة تسليم آمنة لمشروع برمجة متجر إلكتروني')">🛡️ خطة تسليم آمنة</button>
+      </div>
+      <div class="chat-win" id="aiWin">
+        <div class="bubble b-them">أهلاً بك! أنا مساعد <b>ثقة</b> الذكي. كيف أقدر أساعدك اليوم؟</div>
+        ${aiHistory.map(m => `<div class="bubble ${m.role==='user'?'b-me':'b-them'}">${esc(m.text)}</div>`).join("")}
+      </div>
+      <form onsubmit="event.preventDefault();sendAi($('aiIn').value)" style="display:flex;gap:8px">
+        <input id="aiIn" placeholder="اكتب استفسارك هنا..." required>
+        <button class="btn-pri" type="submit">إرسال</button>
+      </form>
+    </div>`;
+}
+
+async function sendAi(q) {
+  q = (q || "").trim();
+  if (!q) return;
+  if ($("aiIn")) $("aiIn").value = "";
+  aiHistory.push({ role:"user", text:q });
+  const win = $("aiWin");
+  if (win) win.innerHTML += `<div class="bubble b-me">${esc(q)}</div>`;
+  try {
+    let reply = "للاستخدام الحي، اربط مفاتيح Supabase + Gemini API Key داخل الإعدادات. سأقوم حينها بصياغة خدماتك وتقدير الأسعار تلقائياً!";
+    if (db) {
+      const { data, error } = await db.functions.invoke("bot", { body: { chat: aiHistory } });
+      if (error) throw error;
+      reply = data?.text || "تعذر الحصول على إجابة";
     }
+    aiHistory.push({ role:"model", text:reply });
+    if (win) { win.innerHTML += `<div class="bubble b-them">${esc(reply)}</div>`; win.scrollTop = win.scrollHeight; }
+  } catch (e) {
+    if (win) win.innerHTML += `<div class="bubble b-them" style="color:var(--red)">${esc(e.message)}</div>`;
+  }
+}
 
-    /* ========================================================
-       4. المكونات البصرية (Views)
-       ======================================================== */
-    
-    /* [VIEW: HOME] */
-    async function renderHome() {
-      let posts = [];
-      if (db) {
-        const { data } = await db.from("posts").select("*, p:profiles!author(name, role, status)").order("id", { ascending: false }).limit(20);
-        posts = data || [];
-      } else {
-        // بيانات محاكاة أولية لتأكيد جمالية الواجهة وفخامتها
-        posts = [
-          { id: 1, p: { name: "المهندس عمر النجار", role: "seller", status: "approved" }, body: "تم بحمد الله تسليم دراسة معمارية متكاملة لبرج سكني لمستثمر من الخليج، كل مراحل التسليم تمت عبر المنصة بكل سلاسة.", created_at: new Date().toISOString() },
-          { id: 2, p: { name: "د. سارة خليل", role: "seller", status: "approved" }, body: "أطلقت اليوم خدمة التدقيق اللغوي الأكاديمي للأبحاث العلمية المعتمدة لجامعات أكسفورد وهارفارد.", created_at: new Date().toISOString() }
-        ];
-      }
-
-      return `
-        <!-- HERO CARD -->
-        <div class="hero-box">
-          <div class="badge-top">🛡️ ${t('heroBadge')}</div>
-          <h1>${t('heroTitle')}</h1>
-          <p>${t('heroSubtitle')}</p>
-          <div class="hero-search">
-            <input type="search" id="heroSearchInput" placeholder="${t('searchPh')}" onkeydown="if(event.key==='Enter') doSearch(this.value)">
-            <button class="btn-pri" onclick="doSearch($('heroSearchInput').value)">${t('explore')}</button>
-          </div>
-          <div class="chips hero-chips" style="margin-top:14px">
-            <button class="chip on" onclick="nav('explore')">${t('allCats')}</button>
-            ${Object.entries(CATS).map(([k, v]) => `
-              <button class="chip" onclick="nav('explore', '${k}')">${v.icon} ${v[currentLang] || v.ar}</button>
-            `).join('')}
-          </div>
+// ============================================================================
+// 7. الرسائل وغرفة الصفقة (Realtime + Order Workspace)
+// ============================================================================
+async function renderChat(peerId = null) {
+  if (!me) {
+    return `<div class="card" style="text-align:center;padding:40px"><h3>منطقة المحادثات الآمنة</h3><p class="mut" style="margin:8px 0 16px">سجّل دخولك للوصول لرسائلك وغرف صفقاتك.</p><button class="btn-pri" onclick="nav('me')">${t("login")}</button></div>`;
+  }
+  if (peerId) {
+    activePeer = peerId;
+    activeOrderRoom = null;
+    subscribeChatRealtime();
+    const { data: peer } = db ? await db.from("profiles").select("name").eq("id", peerId).single() : { data:{ name:"مستخدم ثقة" } };
+    setTimeout(loadChatMessages, 100);
+    return `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn-sm" onclick="nav('chat')">→ رجوع</button>
+          <b>${esc(peer?.name || "محادثة موثّقة")}</b>
         </div>
+        <span class="badge badge-ok">🔒 محمي ضد الأرقام والروابط</span>
+      </div>
+      <div class="card">
+        <div class="chat-win" id="dmWin" style="min-height:280px"></div>
+        <form onsubmit="event.preventDefault();sendDm()" style="display:flex;gap:6px;align-items:center">
+          <input type="file" id="chatFile" accept="image/*,application/pdf" style="display:none" onchange="uploadChatAttachment(this)">
+          <button type="button" class="btn-icon" onclick="$('chatFile').click()" title="إرفاق ملف">📎</button>
+          <input id="dmIn" placeholder="اكتب رسالتك داخل بيئة ثقة..." required>
+          <button type="submit" class="btn-pri btn-sm">إرسال</button>
+        </form>
+      </div>`;
+  }
 
-        <!-- PILLARS -->
-        <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-icon">🪪</div>
+  let inbox = [];
+  if (db) {
+    const { data } = await db.from("messages").select("*, s:profiles!sender(name), r:profiles!receiver(name)")
+      .or(`sender.eq.${me.id},receiver.eq.${me.id}`).is("order_id", null).order("id", { ascending:false }).limit(50);
+    const m = new Map();
+    (data || []).forEach(x => { const o = x.sender === me.id ? x.receiver : x.sender; if (!m.has(o)) m.set(o, x); });
+    inbox = Array.from(m.values());
+  }
+
+  return `
+    <div class="card">
+      <h3 style="margin-bottom:10px">الرسائل المباشرة</h3>
+      ${inbox.length === 0 ? `<p class="mut" style="text-align:center;padding:24px">لا توجد محادثات بعد. افتح أي خدمة لمراسلة البائع أو ادخل لغرف صفقاتك من «حسابي».</p>` :
+        inbox.map(x => {
+          const peer = x.sender === me.id ? x.r : x.s;
+          const pid = x.sender === me.id ? x.receiver : x.sender;
+          return `<div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer" onclick="nav('chat','${pid}')">
+            <b>👤 ${esc(peer?.name || "مستخدم")}</b>
+            <p class="mut" style="font-size:12.5px;margin-top:4px">${esc(x.body)}</p>
+          </div>`;
+        }).join("")}
+    </div>`;
+}
+
+function subscribeChatRealtime() {
+  if (!db) return;
+  if (rtChannel) db.removeChannel(rtChannel);
+  rtChannel = db.channel("thiqa-dm")
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" }, () => loadChatMessages())
+    .subscribe();
+}
+
+async function loadChatMessages() {
+  if (!db || !activePeer || !$("dmWin")) return;
+  const { data } = await db.from("messages").select("*")
+    .is("order_id", activeOrderRoom)
+    .or(`and(sender.eq.${me.id},receiver.eq.${activePeer}),and(sender.eq.${activePeer},receiver.eq.${me.id})`)
+    .order("id", { ascending:true });
+  $("dmWin").innerHTML = (data || []).map(m => `
+    <div class="bubble ${m.sender===me.id?'b-me':'b-them'}">
+      ${m.file ? `<a href="#" style="color:inherit;font-weight:800" onclick="openSignedFile('chat','${esc(m.file)}');return false">📎 فتح الملف المرفق</a>` : esc(m.body)}
+    </div>`).join("");
+  $("dmWin").scrollTop = $("dmWin").scrollHeight;
+}
+
+async function sendDm() {
+  const txt = $("dmIn").value.trim();
+  if (!txt || !db) return;
+  $("dmIn").value = "";
+  const { error } = await db.rpc("send_dm", { other: activePeer, msg: txt, p_order_id: activeOrderRoom });
+  if (error) return toast("تنبيه أمان: " + error.message);
+  loadChatMessages();
+}
+
+async function uploadChatAttachment(inp) {
+  const raw = inp.files?.[0];
+  if (!raw || !db || !me) return;
+  try {
+    const file = raw.type.startsWith("image/") ? await compressImage(raw, { maxDim:1400, maxKB:400 }) : raw;
+    const path = `${me.id}/${Date.now()}_${file.name}`;
+    const { error } = await db.storage.from("chat").upload(path, file);
+    if (error) throw error;
+    await db.rpc("send_file", { other: activePeer, path, p_order_id: activeOrderRoom });
+    toast("تم رفع الملف بأمان ✓");
+    loadChatMessages();
+  } catch (e) { toast(e.message); }
+}
+
+async function openSignedFile(bucket, path) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  const { data, error } = await db.storage.from(bucket).createSignedUrl(path, 300);
+  if (error || !data?.signedUrl) return toast("هذا الملف مقفول حتى اكتمال الصفقة");
+  window.open(data.signedUrl, "_blank");
+}
+
+function startDirectChat(peerId) {
+  if (!me) { toast("يرجى تسجيل الدخول أولاً"); return nav("me"); }
+  nav("chat", peerId);
+}
+
+// ============================================================================
+// 8. حسابي + الملف الشخصي الغني + قفل الشهادة (3 مهارات) + KYC + غرفة الصفقة
+// ============================================================================
+async function renderAccount() {
+  if (!me) {
+    return `
+      <div class="hero-box" style="text-align:center;padding:28px 18px;margin-bottom:14px">
+        <h2>انضم إلى مجتمع ثقة</h2>
+        <p style="margin:6px auto 0">حساب موثّق • حماية كاملة • مزادات بدون عمولة بيع</p>
+      </div>
+      <div class="card">
+        <div class="chips" style="justify-content:center;margin-bottom:14px">
+          <button class="chip on" id="tLog" onclick="toggleAuthTab('login')">تسجيل الدخول</button>
+          <button class="chip" id="tSig" onclick="toggleAuthTab('signup')">إنشاء حساب جديد</button>
+        </div>
+        <form id="fLog" onsubmit="event.preventDefault();doLogin(this)">
+          <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
+          <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" required></div>
+          <button class="btn-pri" style="width:100%">دخول</button>
+        </form>
+        <form id="fSig" hidden onsubmit="event.preventDefault();doSignup(this)">
+          <div class="form-group"><label>الاسم الكامل كما في الهوية</label><input type="text" name="name" required></div>
+          <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
+          <div class="form-group"><label>نوع الحساب</label>
+            <select name="role"><option value="buyer">صاحب عمل (مشتري)</option><option value="seller">مستقل محترف (بائع — يتطلب شهادة)</option></select>
+          </div>
+          <div class="form-group"><label>كلمة المرور (10 خانات على الأقل + رقم + رمز)</label><input type="password" name="password" minlength="10" required></div>
+          <button class="btn-pri" style="width:100%">إنشاء الحساب</button>
+        </form>
+      </div>`;
+  }
+
+  const allowed = me.approved_categories || [];
+  const selected = me.selected_skills || [];
+  const kycCode = (me.id || "0000").slice(-4).toUpperCase();
+  const statusMap = {
+    approved:'<span class="badge badge-ok">موثّق ✓</span>',
+    pending:'<span class="badge badge-gold">قيد المراجعة ⏳</span>',
+    rejected:`<span class="badge badge-red">مرفوض: ${esc(me.reason||"")}</span>`,
+    new:'<span class="badge badge-gray">غير موثّق بعد</span>'
+  };
+
+  let orders = [];
+  if (db) {
+    const { data } = await db.from("orders").select("*, b:profiles!buyer(name), s:profiles!seller(name)")
+      .or(`buyer.eq.${me.id},seller.eq.${me.id}`).order("id", { ascending:false }).limit(25);
+    orders = data || [];
+  }
+
+  return `
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <h2>${esc(me.name)} ${statusMap[me.status] || ""}</h2>
+        <div class="mut" style="font-size:12.5px">${me.role==='seller'?'بائع محترف':'صاحب عمل (مشتري)'} • مؤشر الثقة: <b>${me.trust_score ?? 0}/100</b></div>
+      </div>
+      <button class="btn-sm" onclick="doSignOut()">خروج</button>
+    </div>
+
+    ${(me.status === "new" || me.status === "rejected") ? `
+      <div class="card" style="border:2px solid var(--gold)">
+        <h3>🛡 طلب التوثيق والتدقيق اليدوي</h3>
+        <p class="mut" style="font-size:12.5px">تُضغط الصور تلقائياً داخل جهازك بصيغة WebP عالية الوضوح قبل الرفع.</p>
+        <div style="text-align:center;background:var(--bg);border-radius:14px;padding:12px;margin:10px 0">
+          <div style="font-size:12px;font-weight:700">اكتب هذا الرمز على ورقة واحمله مع الهوية في السيلفي:</div>
+          <div class="sec-code">${kycCode}</div>
+        </div>
+        <form onsubmit="event.preventDefault();uploadKyc(this)">
+          <div class="upload-box" onclick="$('fIdF').click()"><b>1. وجه الهوية</b><div class="mut" id="lIdF">اضغط لاختيار الصورة</div><input id="fIdF" type="file" accept="image/*" required onchange="showPicked(this,'lIdF')"></div>
+          <div class="upload-box" onclick="$('fIdB').click()"><b>2. ظهر الهوية</b><div class="mut" id="lIdB">اضغط لاختيار الصورة</div><input id="fIdB" type="file" accept="image/*" required onchange="showPicked(this,'lIdB')"></div>
+          <div class="upload-box" onclick="$('fSf').click()"><b>3. سيلفي مع الهوية + رمز الأمان</b><div class="mut" id="lSf">اضغط لاختيار الصورة</div><input id="fSf" type="file" accept="image/*" required onchange="showPicked(this,'lSf')"></div>
+          ${me.role === "seller" ? `
+            <div class="upload-box" onclick="$('fDeg').click()"><b>4. الشهادة الجامعية</b><div class="mut" id="lDeg">صورة أو PDF</div><input id="fDeg" type="file" accept="image/*,.pdf" required onchange="showPicked(this,'lDeg')"></div>
+            <div class="upload-box" onclick="$('fDegS').click()"><b>5. سيلفي حاملاً الشهادة</b><div class="mut" id="lDegS">اضغط لاختيار الصورة</div><input id="fDegS" type="file" accept="image/*" required onchange="showPicked(this,'lDegS')"></div>
+          ` : ""}
+          <button id="kycBtn" class="btn-gold" style="width:100%">إرسال الوثائق للمراجعة</button>
+        </form>
+      </div>` : ""}
+
+    <div class="card">
+      <h3 style="margin-bottom:8px">بيانات الملف الشخصي والجامعة والمهارات (بحد أقصى 3)</h3>
+      <form onsubmit="event.preventDefault();saveProfile(this)">
+        <div class="field-row">
+          <div class="form-group"><label>الجامعة</label><input name="university_name" value="${esc(me.university_name||"")}" placeholder="مثال: الجامعة اللبنانية"></div>
+          <div class="form-group"><label>التخصص الجامعي</label><input name="major" value="${esc(me.major||"")}" placeholder="مثال: تصميم غرافيكي"></div>
+        </div>
+        <div class="field-row">
+          <div class="form-group"><label>سنة التخرج</label><input type="number" name="grad_year" value="${esc(me.grad_year||"")}" placeholder="2023"></div>
+          <div class="form-group"><label>سنة الميلاد (خاصة)</label><input type="number" name="birth_year" value="${esc(me.birth_year||"")}" placeholder="1999"></div>
+        </div>
+        <div class="form-group"><label>نبذة مهنية</label><textarea name="bio" rows="2">${esc(me.bio||"")}</textarea></div>
+        ${me.role === "seller" ? `
+          <div class="form-group">
+            <label>المهارات الفرعية المسموحة حسب شهادتك (${selected.length}/3)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px" id="skillsPicker">
+              ${allowed.length === 0 ? `<span class="mut" style="font-size:12px">تُفتح المهارات تلقائياً فور اعتماد شهادتك وتخصصك من الإدارة عبر تلغرام.</span>` :
+                CATS.filter(c => allowed.includes(c.slug)).flatMap(c => c.subs.map(sub => {
+                  const on = selected.includes(sub);
+                  return `<span class="skill-pill ${on?'on':''}" onclick="toggleSkill(this,'${esc(sub)}')">${esc(sub)}</span>`;
+                })).join("")}
+            </div>
+          </div>` : ""}
+        <button class="btn-pri">حفظ التعديلات</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">طلباتي وغرف الصفقات (${orders.length})</h3>
+      ${orders.length === 0 ? `<p class="mut" style="font-size:13px">لا توجد صفقات حالياً.</p>` :
+        orders.map(o => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap">
             <div>
-              <b style="font-size:14px">${t('pillar1T')}</b>
-              <div class="mut" style="font-size:12px">${t('pillar1D')}</div>
+              <b>#${o.id} • ${esc(o.title)}</b>
+              <div class="mut" style="font-size:12px">$${o.price} • <span class="badge badge-ok">${esc(o.status)}</span></div>
             </div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon">🔒</div>
-            <div>
-              <b style="font-size:14px">${t('pillar2T')}</b>
-              <div class="mut" style="font-size:12px">${t('pillar2D')}</div>
-            </div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon">✨</div>
-            <div>
-              <b style="font-size:14px">${t('pillar3T')}</b>
-              <div class="mut" style="font-size:12px">${t('pillar3D')}</div>
-            </div>
-          </div>
+            <button class="btn-pri btn-sm" onclick="openOrderRoom(${o.id})">فتح غرفة الصفقة</button>
+          </div>`).join("")}
+    </div>`;
+}
+
+let tempSkills = [];
+function toggleSkill(el, sub) {
+  const cur = new Set(me.selected_skills || []);
+  if (cur.has(sub)) cur.delete(sub);
+  else {
+    if (cur.size >= 3) return toast("الحد الأقصى 3 مهارات فرعية فقط");
+    cur.add(sub);
+  }
+  me.selected_skills = Array.from(cur);
+  el.classList.toggle("on");
+}
+
+function toggleAuthTab(which) {
+  $("tLog").classList.toggle("on", which === "login");
+  $("tSig").classList.toggle("on", which === "signup");
+  $("fLog").hidden = which !== "login";
+  $("fSig").hidden = which !== "signup";
+}
+function showPicked(inp, lid) {
+  if (inp.files?.[0]) $(lid).textContent = "✓ " + inp.files[0].name;
+}
+
+async function doLogin(form) {
+  if (!db) return toast("أضف مفاتيح Supabase في الكود لتفعيل الدخول");
+  const { error } = await db.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
+  if (error) return toast(error.message);
+  await loadMe(); toast("تم تسجيل الدخول بنجاح ✓"); nav("me");
+}
+
+async function doSignup(form) {
+  if (!db) return toast("أضف مفاتيح Supabase في الكود لتفعيل التسجيل");
+  const pw = form.password.value;
+  if (!/(?=.*[0-9])(?=.*[^A-Za-z0-9]).{10,}/.test(pw)) return toast("كلمة المرور يجب أن تكون 10 خانات مع رقم ورمز خاص");
+  const { error } = await db.auth.signUp({
+    email: form.email.value.trim(), password: pw,
+    options: { data: { name: form.name.value.trim(), role: form.role.value } }
+  });
+  if (error) return toast(error.message);
+  await loadMe(); toast("تم إنشاء الحساب ✓"); nav("me");
+}
+
+async function doSignOut() {
+  if (db) await db.auth.signOut();
+  me = null; renderHeader(); nav("home");
+}
+
+async function saveProfile(form) {
+  if (!db || !me) return toast("متاح بعد ربط Supabase");
+  const { error } = await db.from("profiles").update({
+    university_name: form.university_name.value.trim() || null,
+    major: form.major.value.trim() || null,
+    grad_year: form.grad_year.value ? Number(form.grad_year.value) : null,
+    birth_year: form.birth_year.value ? Number(form.birth_year.value) : null,
+    bio: form.bio.value.trim() || null,
+    selected_skills: (me.selected_skills || []).slice(0, 3),
+  }).eq("id", me.id);
+  if (error) return toast(error.message);
+  await loadMe(); toast("تم تحديث ملفك بنجاح ✓"); nav("me");
+}
+
+async function uploadKyc() {
+  if (!db || !me) return;
+  const btn = $("kycBtn");
+  btn.disabled = true; btn.textContent = "جاري ضغط ورفع الملفات...";
+  try {
+    const items = [
+      { name:"id_front", f:$("fIdF").files[0] },
+      { name:"id_back", f:$("fIdB").files[0] },
+      { name:"selfie", f:$("fSf").files[0] },
+    ];
+    if (me.role === "seller") {
+      items.push({ name:"degree", f:$("fDeg").files[0] });
+      items.push({ name:"degree_selfie", f:$("fDegS").files[0] });
+    }
+    for (const it of items) {
+      if (!it.f) continue;
+      const ready = it.f.type.startsWith("image/") ? await compressImage(it.f, { maxDim:1920, maxKB:800, quality:0.85 }) : it.f;
+      const { error } = await db.storage.from("docs").upload(`${me.id}/${it.name}`, ready, { upsert:true });
+      if (error) throw error;
+    }
+    const { error: rErr } = await db.rpc("submit_verification");
+    if (rErr) throw rErr;
+    toast("تم تسليم الوثائق بنجاح — سيصلك القرار بعد المراجعة ✓");
+    await loadMe(); nav("me");
+  } catch (e) { toast(e.message); }
+  finally { btn.disabled = false; btn.textContent = "إرسال الوثائق للمراجعة"; }
+}
+
+// ============================================================================
+// 9. النوافذ المنبثقة: إضافة خدمة / مزاد / مشروع / عرض / منشور / غرفة الصفقة
+// ============================================================================
+function openPostModal() {
+  openModal("نشر مشاركة في مجتمع ثقة", `
+    <form onsubmit="event.preventDefault();submitPost(this)">
+      <div class="form-group"><textarea name="body" rows="3" placeholder="شارك إنجازك أو خبرتك..." required></textarea></div>
+      <button class="btn-pri" style="width:100%">نشر</button>
+    </form>`);
+}
+async function submitPost(f) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  const { error } = await db.from("posts").insert({ body: f.body.value.trim() });
+  if (error) return toast(error.message);
+  closeModal(); toast("تم النشر ✓"); nav("home");
+}
+
+function openAddServiceModal() {
+  const allowed = me?.approved_categories || [];
+  const opts = CATS.filter(c => allowed.includes(c.slug));
+  openModal("إضافة خدمة جديدة (تُراجع عبر تلغرام)", `
+    <form onsubmit="event.preventDefault();submitNewService(this)">
+      <div class="form-group"><label>عنوان الخدمة</label><input name="title" required></div>
+      <div class="form-group"><label>وصف المخرجات بالتفصيل</label><textarea name="details" rows="3" required></textarea></div>
+      <div class="field-row">
+        <div class="form-group"><label>القطاع (حسب شهادتك)</label>
+          <select name="category" required>${opts.map(c => `<option value="${c.slug}">${esc(c.ar)}</option>`).join("") || `<option value="">بانتظار اعتماد التخصص</option>`}</select>
         </div>
-
-        <!-- STORIES BAR -->
-        <div class="card" style="padding:14px 16px 6px">
-          <div style="font-size:12px;font-weight:800;color:var(--mut);margin-bottom:8px">أحدث المبدعين المعتمدين</div>
-          <div class="stories-bar">
-            ${[
-              { name: "طارق س.", icon: "👨‍💻", tag: "Code" },
-              { name: "ليلى م.", icon: "🎨", tag: "Design" },
-              { name: "أحمد ر.", icon: "📐", tag: "Eng" },
-              { name: "مريم ع.", icon: "✍️", tag: "Writing" },
-              { name: "كريم ز.", icon: "🎬", tag: "Video" },
-              { name: "نور د.", icon: "📈", tag: "Marketing" }
-            ].map(s => `
-              <div class="story-item" onclick="nav('explore')">
-                <div class="story-ring"><div style="font-size:24px">${s.icon}</div></div>
-                <span style="font-size:11px;font-weight:700">${s.name}</span>
-              </div>
-            `).join('')}
-          </div>
+        <div class="form-group"><label>نظام التسعير</label>
+          <select name="pricing_mode"><option value="by_budget">حسب ميزانية المشتري</option><option value="fixed">سعر ثابت</option></select>
         </div>
+      </div>
+      <div class="field-row">
+        <div class="form-group"><label>السعر (اختياري)</label><input type="number" name="price" min="5" placeholder="اتركه فارغاً لوضع الميزانية"></div>
+        <div class="form-group"><label>مدة التسليم (أيام)</label><input type="number" name="delivery_days" value="7" min="1"></div>
+      </div>
+      <div class="form-group"><label>صورة الغلاف (تُضغط وتُدمغ بعلامة ثقة تلقائياً)</label><input type="file" name="cover" accept="image/*"></div>
+      <div class="form-group"><label>فيديو تعريفي (اختياري: 15–30 ثانية / 720p / 6MB max)</label><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></div>
+      <button class="btn-pri" style="width:100%">إرسال للموافقة عبر تلغرام</button>
+    </form>`);
+}
+async function submitNewService(f) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  try {
+    let coverUrl = null, videoUrl = null, videoDur = null;
+    if (f.cover.files[0]) {
+      const img = await compressImage(f.cover.files[0], { maxDim:1600, maxKB:450, watermark:true });
+      const path = `${me.id}/svc_${Date.now()}.webp`;
+      await db.storage.from("previews").upload(path, img);
+      coverUrl = db.storage.from("previews").getPublicUrl(path).data.publicUrl;
+    }
+    if (f.video.files[0]) {
+      const vInfo = await validateVideo(f.video.files[0]);
+      const vPath = `${me.id}/svcv_${Date.now()}.mp4`;
+      await db.storage.from("previews").upload(vPath, vInfo.file);
+      videoUrl = db.storage.from("previews").getPublicUrl(vPath).data.publicUrl;
+      videoDur = vInfo.duration;
+    }
+    const mode = f.pricing_mode.value;
+    const { error } = await db.rpc("submit_service", {
+      p_title: f.title.value, p_details: f.details.value, p_category: f.category.value,
+      p_pricing_mode: mode, p_price: mode === "fixed" && f.price.value ? Number(f.price.value) : null,
+      p_delivery_days: Number(f.delivery_days.value || 7),
+      p_cover_url: coverUrl, p_video_url: videoUrl, p_video_duration_sec: videoDur,
+    });
+    if (error) throw error;
+    closeModal(); toast("وصلت خدمتك للإدارة عبر تلغرام للموافقة ✓"); nav("explore");
+  } catch (e) { toast(e.message); }
+}
 
-        <!-- COMMUNITY FEED -->
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-            <h3 style="font-size:18px">${t('feedTitle')}</h3>
-            ${me?.status === 'approved' ? `<button class="btn btn-sm btn-pri" onclick="openPostModal()">+ ${t('postBtn')}</button>` : ''}
-          </div>
+function openAddAuctionModal() {
+  const allowed = me?.approved_categories || [];
+  const opts = CATS.filter(c => allowed.includes(c.slug));
+  openModal("إطلاق مزاد جديد (0% عمولة بيع)", `
+    <form onsubmit="event.preventDefault();submitNewAuction(this)">
+      <div class="form-group"><label>عنوان المزاد</label><input name="title" required></div>
+      <div class="form-group"><label>المواصفات فقط (لا تضع الملف الكامل هنا)</label><textarea name="details" rows="3" required></textarea></div>
+      <div class="field-row">
+        <div class="form-group"><label>القطاع</label><select name="category">${opts.map(c => `<option value="${c.slug}">${esc(c.ar)}</option>`).join("")}</select></div>
+        <div class="form-group"><label>مدة المزاد (رسم نشر ثابت)</label><select name="duration_hours"><option value="24">24 ساعة ($3)</option><option value="72" selected>3 أيام ($5)</option><option value="168">7 أيام ($8)</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="form-group"><label>سعر البداية ($)</label><input type="number" name="start_price" value="25" min="5" required></div>
+        <div class="form-group"><label>شراء فوري (اختياري $)</label><input type="number" name="buy_now_price" min="10"></div>
+      </div>
+      <div class="form-group"><label>صورة المعاينة (تُدمغ بشعار ثقة تلقائياً)</label><input type="file" name="preview" accept="image/*" required></div>
+      <div class="form-group"><label>الملف الأصلي عالي الجودة (يُقفل في قبو خاص)</label><input type="file" name="original"></div>
+      <button class="btn-gold" style="width:100%">إرسال المزاد للمراجعة عبر تلغرام</button>
+    </form>`);
+}
+async function submitNewAuction(f) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  try {
+    const pImg = await compressImage(f.preview.files[0], { maxDim:1600, maxKB:450, watermark:true });
+    const pPath = `${me.id}/auc_${Date.now()}.webp`;
+    await db.storage.from("previews").upload(pPath, pImg);
+    const previewUrl = db.storage.from("previews").getPublicUrl(pPath).data.publicUrl;
 
-          ${posts.map(p => `
-            <div style="padding:14px 0;border-bottom:1px solid var(--line)">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-                <div style="width:38px;height:38px;border-radius:50%;background:var(--brand-light);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:900">
-                  ${esc(p.p?.name?.[0] || 'ث')}
-                </div>
-                <div>
-                  <div style="font-weight:800;font-size:14px">
-                    ${esc(p.p?.name || 'مستقل معتمد')}
-                    ${p.p?.status === 'approved' ? '<span class="badge badge-ok" style="font-size:10px">موثّق ✓</span>' : ''}
-                  </div>
-                  <div class="mut" style="font-size:11px">${new Date(p.created_at).toLocaleDateString()}</div>
-                </div>
-              </div>
-              <p style="font-size:14px;line-height:1.6;color:var(--ink)">${esc(p.body)}</p>
-              ${p.media ? `<img src="${esc(p.media)}" style="width:100%;border-radius:14px;margin-top:10px" loading="lazy">` : ''}
-            </div>
-          `).join('')}
+    let origPath = null;
+    if (f.original.files[0]) {
+      origPath = `${me.id}/orig_${Date.now()}_${f.original.files[0].name}`;
+      await db.storage.from("originals").upload(origPath, f.original.files[0]);
+    }
+    const { error } = await db.rpc("create_auction", {
+      p_title: f.title.value, p_details: f.details.value, p_category: f.category.value,
+      p_start_price: Number(f.start_price.value), p_min_increment: 5,
+      p_buy_now_price: f.buy_now_price.value ? Number(f.buy_now_price.value) : null,
+      p_duration_hours: Number(f.duration_hours.value),
+      p_preview_url: previewUrl, p_original_file_path: origPath,
+    });
+    if (error) throw error;
+    closeModal(); toast("تم إرسال المزاد إلى تلغرام للموافقة ✓"); nav("explore", { tab:"auctions" });
+  } catch (e) { toast(e.message); }
+}
+
+async function placeBidPrompt(aid, suggested) {
+  if (!me) { toast("يرجى تسجيل الدخول للمزايدة"); return nav("me"); }
+  openModal("تقديم مزايدة", `
+    <form onsubmit="event.preventDefault();confirmBid(${aid},this)">
+      <div class="form-group"><label>قيمة مزايدتك ($)</label><input type="number" name="amount" value="${suggested}" min="${suggested}" required></div>
+      <p class="mut" style="font-size:12px;margin-bottom:10px">تتم حماية آخر دقيقتين بتمديد تلقائي (+5 دقائق Anti-Sniping).</p>
+      <button class="btn-pri" style="width:100%">تأكيد المزايدة</button>
+    </form>`);
+}
+async function confirmBid(aid, f) {
+  if (!db) { closeModal(); return toast("في الوضع الحي تُثبَّت مزايدتك فوراً عبر Realtime ✓"); }
+  const { data, error } = await db.rpc("place_bid", { p_auction_id: aid, p_amount: Number(f.amount.value) });
+  if (error) return toast(error.message);
+  closeModal();
+  toast(data?.sold ? "مبروك! ربحت المزاد وتم فتح غرفة الصفقة 🎉" : (data?.extended ? "تمت المزايدة وتمديد المزاد +5 دقائق ⏱" : "تم تثبيت مزايدتك ✓"));
+  nav("explore", { tab:"auctions" });
+}
+
+function orderServiceDirect(sid, title) {
+  if (!me) { toast("يرجى تسجيل الدخول أولاً"); return nav("me"); }
+  openModal("تخصيص الطلب — " + title, `
+    <form onsubmit="event.preventDefault();confirmOrder(${sid},this)">
+      <div class="form-group"><label>شو المطلوب بالضبط؟ أو أي تعديلات على الخدمة؟</label><textarea name="brief" rows="3" required></textarea></div>
+      <div class="form-group"><label>ميزانيتك المقترحة ($) — اختياري</label><input type="number" name="budget" min="5" placeholder="مثال: 120"></div>
+      <button class="btn-pri" style="width:100%">إرسال وفتح غرفة الصفقة</button>
+    </form>`);
+}
+function orderTemplateDemo(title) {
+  openModal("طلب خدمة حسب ميزانيتك", `
+    <form onsubmit="event.preventDefault();closeModal();toast('في الوضع الحي يُفتح لك طلب مباشر مع أقرب خبير موثّق ✓')">
+      <p style="font-weight:800;margin-bottom:8px">${esc(title)}</p>
+      <div class="form-group"><label>تفاصيل طلبك</label><textarea rows="3" required placeholder="اشرح ما تحتاجه..."></textarea></div>
+      <div class="form-group"><label>ميزانيتك المتاحة ($)</label><input type="number" min="5" placeholder="اختياري"></div>
+      <button class="btn-pri" style="width:100%">إرسال الطلب</button>
+    </form>`);
+}
+async function confirmOrder(sid, f) {
+  const { data: oid, error } = await db.rpc("order_service", {
+    sid, p_brief: f.brief.value.trim(), p_buyer_budget: f.budget.value ? Number(f.budget.value) : null
+  });
+  if (error) return toast(error.message);
+  closeModal(); toast("تم فتح غرفة الصفقة ✓"); openOrderRoom(oid);
+}
+
+function openAddJobModal() {
+  openModal("نشر مشروع جديد", `
+    <form onsubmit="event.preventDefault();submitJob(this)">
+      <div class="form-group"><label>عنوان المشروع</label><input name="title" required></div>
+      <div class="form-group"><label>التفاصيل</label><textarea name="details" rows="3" required></textarea></div>
+      <div class="field-row">
+        <div class="form-group"><label>القطاع</label><select name="category">${CATS.map(c => `<option value="${c.slug}">${esc(c.ar)}</option>`).join("")}</select></div>
+        <div class="form-group"><label>الميزانية (اختياري $)</label><input type="number" name="budget" min="5"></div>
+      </div>
+      <button class="btn-gold" style="width:100%">نشر المشروع</button>
+    </form>`);
+}
+async function submitJob(f) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  const { error } = await db.from("jobs").insert({
+    title: f.title.value.trim(), details: f.details.value.trim(),
+    category: f.category.value, budget: f.budget.value ? Number(f.budget.value) : null
+  });
+  if (error) return toast(error.message);
+  closeModal(); toast("تم نشر المشروع ✓"); nav("explore", { tab:"jobs" });
+}
+
+function openOfferModal(jid) {
+  if (!me) { toast("يرجى تسجيل الدخول"); return nav("me"); }
+  openModal("تقديم عرض سعر", `
+    <form onsubmit="event.preventDefault();submitProposal(${jid},this)">
+      <div class="field-row">
+        <div class="form-group"><label>سعرك ($)</label><input type="number" name="price" min="5" required></div>
+        <div class="form-group"><label>مدة التسليم (أيام)</label><input type="number" name="days" value="7" min="1"></div>
+      </div>
+      <div class="form-group"><label>ملاحظة</label><textarea name="note" rows="2"></textarea></div>
+      <button class="btn-pri" style="width:100%">إرسال العرض</button>
+    </form>`);
+}
+async function submitProposal(jid, f) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  const { error } = await db.from("proposals").insert({
+    job_id: jid, price: Number(f.price.value), delivery_days: Number(f.days.value || 7), note: f.note.value.trim()
+  });
+  if (error) return toast(error.message);
+  closeModal(); toast("تم إرسال عرضك ✓");
+}
+
+// غرفة الصفقة الحقيقية (Order Workspace)
+async function openOrderRoom(oid) {
+  if (!db) return toast("متاح بعد ربط Supabase");
+  const [{ data: o }, { data: delivs }, { data: events }] = await Promise.all([
+    db.from("orders").select("*, b:profiles!buyer(name), s:profiles!seller(name)").eq("id", oid).single(),
+    db.from("order_deliveries").select("*").eq("order_id", oid).order("version", { ascending:false }),
+    db.from("order_events").select("*").eq("order_id", oid).order("id", { ascending:false }).limit(10),
+  ]);
+  if (!o) return toast("تعذر فتح الغرفة");
+  const isSeller = o.seller === me.id;
+  const isBuyer = o.buyer === me.id;
+  const steps = ["requested","active","delivered","completed"];
+  const idx = steps.indexOf(o.status);
+
+  openModal(`غرفة الصفقة #${o.id} — ${o.title}`, `
+    <div class="stepper">
+      <div class="step ${idx>=0?'done':''}">تم الطلب</div>
+      <div class="step ${idx>=1?'done':''}">قيد التنفيذ</div>
+      <div class="step ${idx>=2?'done':''}">تم التسليم</div>
+      <div class="step ${idx>=3?'done':''}">مكتمل</div>
+    </div>
+    <p style="font-size:13px">السعر المتفق عليه: <b>$${o.price}</b> • العمولة: <b>${o.fee_percent}%</b> • التعديلات المتبقية: <b>${o.revisions_left}</b></p>
+    <p class="mut" style="font-size:12.5px;margin:6px 0 12px">${esc(o.brief || "")}</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+      ${isSeller && o.status === "requested" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'active')">قبول وبدء التنفيذ</button>` : ""}
+      ${isSeller && (o.status === "active" || o.status === "delivered") ? `<button class="btn-gold btn-sm" onclick="openDeliveryForm(${oid})">📤 رفع تسليم جديد</button>` : ""}
+      ${isBuyer && o.status === "delivered" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'completed')">✅ اعتماد الاستلام</button><button class="btn-sm" onclick="askRevision(${oid})">🔄 طلب تعديل</button>` : ""}
+      ${(o.status === "active" || o.status === "delivered") ? `<button class="btn-red btn-sm" onclick="changeOrderStatus(${oid},'disputed')">🚨 فتح نزاع</button>` : ""}
+      <button class="btn-sm" onclick="closeModal();activeOrderRoom=${oid};activePeer='${isSeller?o.buyer:o.seller}';nav('chat','${isSeller?o.buyer:o.seller}')">💬 محادثة الصفقة</button>
+    </div>
+
+    <h4>التسليمات (${(delivs||[]).length})</h4>
+    ${(delivs||[]).map(d => `
+      <div class="card" style="padding:10px;margin:6px 0">
+        <b>النسخة v${d.version}</b> <span class="badge badge-gray">${esc(d.status)}</span>
+        <p class="mut" style="font-size:12.5px">${esc(d.note)}</p>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          ${d.preview_path ? `<button class="btn-sm" onclick="openSignedFile('previews','${esc(d.preview_path)}')">معاينة محمية</button>` : ""}
+          ${d.original_path && o.status === "completed" ? `<button class="btn-pri btn-sm" onclick="openSignedFile('deliverables','${esc(d.original_path)}')">⬇ تحميل الملف الأصلي</button>` : ""}
         </div>
+      </div>`).join("") || `<p class="mut" style="font-size:12px">لا توجد تسليمات مرفوعة بعد.</p>`}
 
-        <!-- TERMS ACCORDION -->
-        <div class="card" style="background:transparent;border:1px dashed var(--line);box-shadow:none">
-          <details>
-            <summary style="font-weight:800;cursor:pointer;color:var(--brand)">🛡️ ${t('termsTitle')}</summary>
-            <p class="mut" style="font-size:13px;margin-top:8px;line-height:1.7">${t('termsBody')}</p>
-          </details>
-        </div>
-      `;
+    <h4 style="margin-top:12px">سجل الأحداث</h4>
+    ${(events||[]).map(e => `<div class="mut" style="font-size:11.5px;padding:3px 0">• ${esc(e.event_type)} — ${esc(e.note || "")}</div>`).join("")}
+  `);
+}
+
+async function changeOrderStatus(oid, s) {
+  const { error } = await db.rpc("set_order", { oid, s });
+  if (error) return toast(error.message);
+  toast("تم تحديث حالة الصفقة ✓");
+  openOrderRoom(oid);
+}
+async function askRevision(oid) {
+  const note = prompt("ما التعديل المطلوب؟");
+  if (!note) return;
+  const { error } = await db.rpc("request_revision", { oid, p_note: note });
+  if (error) return toast(error.message);
+  toast("تم إرسال طلب التعديل ✓");
+  openOrderRoom(oid);
+}
+function openDeliveryForm(oid) {
+  openModal(`رفع تسليم جديد للطلب #${oid}`, `
+    <form onsubmit="event.preventDefault();uploadDelivery(${oid},this)">
+      <div class="form-group"><label>ملاحظة التسليم</label><textarea name="note" rows="2" required></textarea></div>
+      <div class="form-group"><label>صورة معاينة (تُدمغ بعلامة ثقة المائية)</label><input type="file" name="prev" accept="image/*"></div>
+      <div class="form-group"><label>الملف الأصلي النهائي (مقفول حتى اعتماد المشتري)</label><input type="file" name="orig"></div>
+      <button class="btn-pri" style="width:100%">رفع النسخة وتنبيه المشتري</button>
+    </form>`);
+}
+async function uploadDelivery(oid, f) {
+  try {
+    let prevPath = null, origPath = null;
+    if (f.prev.files[0]) {
+      const img = await compressImage(f.prev.files[0], { maxDim:1400, maxKB:400, watermark:true });
+      prevPath = `${me.id}/deliv_p_${Date.now()}.webp`;
+      await db.storage.from("previews").upload(prevPath, img);
     }
-
-    /* [VIEW: EXPLORE] */
-    async function renderExplore(initialCat = "") {
-      let activeTab = "services";
-      let services = [], jobs = [];
-
-      if (db) {
-        const [sRes, jRes] = await Promise.all([
-          db.from("services").select("*, p:profiles!seller(name, status)").eq("active", true).order("id", { ascending: false }).limit(40),
-          db.from("jobs").select("*, p:profiles!buyer(name)").eq("open", true).order("id", { ascending: false }).limit(40)
-        ]);
-        services = sRes.data || [];
-        jobs = jRes.data || [];
-      } else {
-        // بيانات محاكاة للعرض عند عدم وجود داتابيز فورية
-        services = [
-          { id: 1, title: "تصميم هوية بصرية كاملة مع العلامة التجارية والشعار", category: "des", price: 150, p: { name: "هند المعماري", status: "approved" }, details: "تسليم ملفات الفيكتور كاملة جاهزة للطباعة مع دليل الهوية." },
-          { id: 2, title: "بناء متجر إلكتروني فائق السرعة عبر Next.js و Supabase", category: "dev", price: 300, p: { name: "عمر خالد", status: "approved" }, details: "يشمل ربط بوابات الدفع، التوافق التام مع الهواتف، وضمان شهرين بعد التسليم." }
-        ];
-        jobs = [
-          { id: 1, title: "مطلوب مهندس إنشائي لمراجعة مخططات برج تجاري", budget: 500, details: "المطلوب فحص الحسابات الزلزالية والإنشائية للمخطط خلال ٥ أيام.", p: { name: "شركة الأفق للاستثمار" } }
-        ];
-      }
-
-      return `
-        <div class="card" style="padding:14px">
-          <div class="chips">
-            <button class="chip on" id="tabSvcBtn" onclick="switchExploreTab('services')">${t('servicesTab')}</button>
-            <button class="chip" id="tabJobsBtn" onclick="switchExploreTab('jobs')">${t('jobsTab')}</button>
-          </div>
-          <div class="chips" id="catChips">
-            <button class="chip on" onclick="filterCat('')">${t('allCats')}</button>
-            ${Object.entries(CATS).map(([k, v]) => `
-              <button class="chip ${initialCat===k?'on':''}" onclick="filterCat('${k}')">${v.icon} ${v[currentLang]||v.ar}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- ZONE: SERVICES -->
-        <div id="servicesZone">
-          ${me?.role === 'seller' && me?.status === 'approved' ? `
-            <div class="card" style="border:2px dashed var(--brand)">
-              <h4>+ أضف خدمة جديدة لسوق ثقة</h4>
-              <form id="fAddService" onsubmit="event.preventDefault(); submitNewService(this)" style="margin-top:10px">
-                <input type="text" name="title" placeholder="عنوان الخدمة الدقيق" required style="margin-bottom:8px">
-                <textarea name="details" placeholder="اشرح ما الذي ستقدمه وما هي مخرجات العمل بالتفصيل..." rows="3" required style="margin-bottom:8px"></textarea>
-                <div class="field-row">
-                  <select name="category" required>
-                    ${Object.entries(CATS).map(([k, v]) => `<option value="${k}">${v[currentLang]||v.ar}</option>`).join('')}
-                  </select>
-                  <input type="number" name="price" placeholder="السعر بالدولار ($)" min="5" required>
-                </div>
-                <button type="submit" class="btn btn-pri" style="width:100%">نشر الخدمة المعتمدة</button>
-              </form>
-            </div>
-          ` : ''}
-
-          <div id="servicesList">
-            ${services.map(s => `
-              <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start">
-                  <div>
-                    <span class="badge badge-gold" style="margin-bottom:6px">${CATS[s.category]?.[currentLang] || s.category}</span>
-                    <h3 style="font-size:17px;font-weight:800;margin-bottom:6px">${esc(s.title)}</h3>
-                  </div>
-                  <span style="font-size:22px;font-weight:900;color:var(--brand)">$${s.price}</span>
-                </div>
-                <p class="mut" style="font-size:13px;margin:8px 0 14px">${esc(s.details)}</p>
-                <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px">
-                  <div style="font-size:13px;font-weight:700">
-                    👤 ${esc(s.p?.name || 'مستقل')}
-                    ${s.p?.status === 'approved' ? '<span class="badge badge-ok">موثق ✓</span>' : ''}
-                  </div>
-                  <div style="display:flex;gap:6px">
-                    <button class="btn btn-sm" onclick="startDirectChat('${s.seller}')">${t('msgBtn')}</button>
-                    ${me?.role === 'buyer' ? `<button class="btn btn-sm btn-pri" onclick="orderServiceDirect(${s.id})">${t('newOrder')}</button>` : ''}
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- ZONE: JOBS -->
-        <div id="jobsZone" hidden>
-          ${me?.role === 'buyer' && me?.status === 'approved' ? `
-            <div class="card" style="border:2px dashed var(--gold)">
-              <h4>+ انشر مشروعاً واطلب عروض المتخصصين</h4>
-              <form id="fAddJob" onsubmit="event.preventDefault(); submitNewJob(this)" style="margin-top:10px">
-                <input type="text" name="title" placeholder="ما هو المشروع أو الإنجاز المطلوب؟" required style="margin-bottom:8px">
-                <textarea name="details" placeholder="اكتب الشروط الفنية، المهام، والموعد المتوقع للتسليم..." rows="3" required style="margin-bottom:8px"></textarea>
-                <input type="number" name="budget" placeholder="الميزانية المقدرة ($)" min="10" required style="margin-bottom:8px">
-                <button type="submit" class="btn btn-gold" style="width:100%">نشر المشروع</button>
-              </form>
-            </div>
-          ` : ''}
-
-          <div id="jobsList">
-            ${jobs.map(j => `
-              <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start">
-                  <div>
-                    <h3 style="font-size:17px;font-weight:800;margin-bottom:6px">${esc(j.title)}</h3>
-                    <div class="mut" style="font-size:12px">بواسطة: ${esc(j.p?.name || 'صاحب عمل')}</div>
-                  </div>
-                  <span style="font-size:20px;font-weight:900;color:var(--gold)">$${j.budget}</span>
-                </div>
-                <p class="mut" style="font-size:13px;margin:10px 0 14px">${esc(j.details)}</p>
-                <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:10px">
-                  <button class="btn btn-sm" onclick="startDirectChat('${j.buyer}')">${t('msgBtn')}</button>
-                  ${me?.role === 'seller' ? `<button class="btn btn-sm btn-pri" onclick="openOfferModal(${j.id})">${t('sendOffer')}</button>` : ''}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
+    if (f.orig.files[0]) {
+      origPath = `${me.id}/deliv_o_${Date.now()}_${f.orig.files[0].name}`;
+      await db.storage.from("deliverables").upload(origPath, f.orig.files[0]);
     }
+    const { error } = await db.rpc("submit_delivery", { oid, p_note: f.note.value.trim(), p_preview_path: prevPath, p_original_path: origPath });
+    if (error) throw error;
+    toast("تم رفع التسليم ✓"); openOrderRoom(oid);
+  } catch (e) { toast(e.message); }
+}
 
-    /* [VIEW: AI ASSISTANT] */
-    async function renderAiStudio() {
-      return `
-        <div class="card hero-box" style="padding:24px;border-radius:22px;margin-bottom:14px">
-          <div class="badge-top">✨ Gemini Studio Pro</div>
-          <h2 style="font-size:20px">مساعد ثقة الهندسي والتنفيذي</h2>
-          <p style="font-size:13px;margin-bottom:0">استشر الذكاء الاصطناعي في صياغة العروض، تسعير المشاريع، وحل الخلافات المهنية.</p>
-        </div>
+// ============================================================================
+// 10. التشغيل الأولي (Bootstrap)
+// ============================================================================
+async function loadMe() {
+  if (!db) { me = null; renderHeader(); return; }
+  const { data: { session } } = await db.auth.getSession();
+  if (session) {
+    const { data } = await db.rpc("my_profile");
+    me = data?.[0] || null;
+  } else me = null;
+  renderHeader();
+}
 
-        <div class="card" style="padding:16px">
-          <div class="chips" style="margin-top:0">
-            <button class="chip" onclick="askAiPrompt('ساعدني في صياغة طلب مشروع برمجة لتطبيق جوال')">💡 صياغة مشروع برمجي</button>
-            <button class="chip" onclick="askAiPrompt('كيف أسعّر خدمات التصميم المعماري بطريقة عادلة؟')">💰 تسعير الخدمات</button>
-            <button class="chip" onclick="askAiPrompt('ما هي أفضل طريقة لتسليم ملفات التصميم للعميل؟')">📦 تسليم المشاريع</button>
-          </div>
-
-          <div class="chat-window" id="aiChatWindow">
-            <div class="bubble bubble-them">
-              أهلاً بك! أنا مساعد منصة <b>ثقة</b> الذكي. كيف أستطيع خدمتك ودعم أعمالك اليوم؟
-            </div>
-            ${aiChatHistory.map(m => `
-              <div class="bubble ${m.role==='user'?'bubble-me':'bubble-them'}">${esc(m.text)}</div>
-            `).join('')}
-          </div>
-
-          <form id="aiForm" onsubmit="event.preventDefault(); submitAiMessage()" style="display:flex;gap:8px">
-            <input type="text" id="aiInput" placeholder="اكتب استفسارك هنا..." required autocomplete="off">
-            <button type="submit" class="btn btn-pri" id="aiSendBtn">إرسال</button>
-          </form>
-        </div>
-      `;
-    }
-
-    /* [VIEW: CHAT / MESSAGING] */
-    async function renderChat(peerId = null) {
-      if (!me) {
-        return `
-          <div class="card" style="text-align:center;padding:40px">
-            <h3>منطقة المحادثات الآمنة</h3>
-            <p class="mut" style="margin:10px 0 20px">يرجى تسجيل الدخول للوصول إلى رسائلك ومراسلة المتخصصين.</p>
-            <button class="btn btn-pri" onclick="nav('me')">${t('login')}</button>
-          </div>
-        `;
-      }
-
-      if (peerId) {
-        activeChatPeer = peerId;
-        startChatPolling();
-        return `
-          <div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:8px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <button class="btn btn-sm" onclick="nav('chat')">← رجوع</button>
-              <b id="chatPeerName">محادثة آمنة وموثقة</b>
-            </div>
-            <span class="badge badge-ok">مشفر ومحمي 🔒</span>
-          </div>
-
-          <div class="card" style="padding:14px">
-            <div class="chat-window" id="activeChatWindow" style="min-height:300px">
-              <div style="text-align:center;color:var(--mut);font-size:12px;margin:10px 0">بداية المحادثة المشفرة والآمنة</div>
-            </div>
-
-            <form id="chatSendForm" onsubmit="event.preventDefault(); sendChatMessage()" style="display:flex;gap:6px;align-items:center">
-              <button type="button" class="btn-icon" onclick="$('chatFileInput').click()" title="إرفاق صورة">📎</button>
-              <button type="button" class="btn-icon" id="micBtn" onclick="toggleVoiceRecord()" title="تسجيل صوتي">🎤</button>
-              <input type="file" id="chatFileInput" accept="image/*" style="display:none" onchange="uploadChatAttachment(this)">
-              <input type="text" id="chatMsgInput" placeholder="اكتب رسالتك داخل بيئة ثقة..." autocomplete="off" required style="margin-bottom:0">
-              <button type="submit" class="btn-pri btn-sm" style="padding:12px 18px">➤</button>
-            </form>
-          </div>
-        `;
-      }
-
-      // قائمة المحادثات
-      let inbox = [];
-      if (db) {
-        const { data } = await db.from("messages")
-          .select("*, s:profiles!sender(name), r:profiles!receiver(name)")
-          .or(`sender.eq.${me.id},receiver.eq.${me.id}`)
-          .order("id", { ascending: false });
-        
-        const map = new Map();
-        (data || []).forEach(m => {
-          const other = m.sender === me.id ? m.receiver : m.sender;
-          if (!map.has(other)) map.set(other, m);
-        });
-        inbox = Array.from(map.values());
-      }
-
-      return `
-        <div class="card">
-          <h3 style="margin-bottom:14px">${t('chats')}</h3>
-          ${inbox.length === 0 ? `
-            <div style="text-align:center;padding:30px 0;" class="mut">
-              لا توجد رسائل سابقة. يمكنك مراسلة أي بائع أو صاحب مشروع من صفحة الاستكشاف.
-            </div>
-          ` : inbox.map(m => {
-            const peer = m.sender === me.id ? m.r : m.s;
-            const peerId = m.sender === me.id ? m.receiver : m.sender;
-            return `
-              <div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer" onclick="nav('chat', '${peerId}')">
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                  <b>👤 ${esc(peer?.name || 'مستخدم')}</b>
-                  <span class="mut" style="font-size:11px">${new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
-                </div>
-                <div class="mut" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px">
-                  ${esc(m.body)}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    /* [VIEW: ACCOUNT / KYC / ORDERS] */
-    async function renderAccount() {
-      if (!me) {
-        return `
-          <div class="card hero-box" style="text-align:center;padding:30px 20px">
-            <h2 style="font-size:24px;margin-bottom:6px">انضم إلى مجتمع المحترفين</h2>
-            <p style="font-size:14px">سجل حسابك الآن لتصفح الخدمات ونشر مشاريعك بأعلى درجات الأمان.</p>
-          </div>
-
-          <!-- LOGIN / SIGNUP TABS -->
-          <div class="card">
-            <div class="chips" style="justify-content:center;margin-bottom:16px">
-              <button class="chip on" id="authTabLogin" onclick="switchAuthTab('login')">${t('login')}</button>
-              <button class="chip" id="authTabSignup" onclick="switchAuthTab('signup')">${t('signup')}</button>
-            </div>
-
-            <!-- LOGIN FORM -->
-            <form id="fLogin" onsubmit="event.preventDefault(); handleLogin(this)">
-              <div class="form-group">
-                <label>البريد الإلكتروني</label>
-                <input type="email" name="email" required placeholder="name@example.com">
-              </div>
-              <div class="form-group">
-                <label>كلمة المرور</label>
-                <input type="password" name="password" required placeholder="••••••••">
-              </div>
-              <button type="submit" class="btn btn-pri" style="width:100%">${t('login')}</button>
-            </form>
-
-            <!-- SIGNUP FORM -->
-            <form id="fSignup" onsubmit="event.preventDefault(); handleSignup(this)" hidden>
-              <div class="form-group">
-                <label>${t('nameOnId')}</label>
-                <input type="text" name="name" required placeholder="الاسم الثلاثي">
-              </div>
-              <div class="form-group">
-                <label>البريد الإلكتروني</label>
-                <input type="email" name="email" required placeholder="name@example.com">
-              </div>
-              <div class="form-group">
-                <label>نوع الحساب</label>
-                <select name="role" required onchange="toggleSignupRoleNotice(this.value)">
-                  <option value="buyer">${t('buyerRole')}</option>
-                  <option value="seller">${t('sellerRole')}</option>
-                </select>
-                <small id="roleNotice" class="mut" style="display:block;margin-top:4px">حساب المشتري لا يتطلب رفع شهادة جامعية.</small>
-              </div>
-              <div class="form-group">
-                <label>كلمة المرور</label>
-                <input type="password" name="password" minlength="8" required placeholder="8 رموز على الأقل">
-              </div>
-              <button type="submit" class="btn btn-pri" style="width:100%">${t('signup')}</button>
-            </form>
-          </div>
-        `;
-      }
-
-      // المستخدم مسجل دخوله
-      const kycCode = (me.id || "0000").slice(-4).toUpperCase();
-      const statusBadge = {
-        approved: `<span class="badge badge-ok">${t('verifiedBadge')}</span>`,
-        pending: `<span class="badge badge-gold">${t('pendingBadge')}</span>`,
-        rejected: `<span class="badge badge-red">${t('rejectedBadge')} ${esc(me.reason || '')}</span>`,
-        new: `<span class="badge badge-gray">${t('newBadge')}</span>`
-      }[me.status || 'new'];
-
-      return `
-        <!-- PROFILE CARD -->
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-            <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:60px;height:60px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">
-                ${esc(me.name?.[0] || 'ث')}
-              </div>
-              <div>
-                <h2 style="font-size:20px">${esc(me.name)}</h2>
-                <div class="mut" style="font-size:13px">${me.role==='seller'?'مستقل محترف (بائع)':'صاحب عمل (مشتري)'} · ${statusBadge}</div>
-              </div>
-            </div>
-            <button class="btn btn-sm" onclick="handleSignOut()">تسجيل الخروج</button>
-          </div>
-        </div>
-
-        <!-- KYC VERIFICATION CARD (IF NOT APPROVED) -->
-        ${(me.status === 'new' || me.status === 'rejected') ? `
-          <div class="card" style="border:2px solid var(--gold)">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-              <span style="font-size:24px">🪪</span>
-              <h3 style="font-size:18px">طلب التوثيق والتدقيق اليدوي</h3>
-            </div>
-            <p class="mut" style="font-size:13px;margin-bottom:14px">
-              لحماية المنصة والمتعاملين، نطلب مطابقة الهوية ومراجعتها بشرياً 100%. لن تُقبل أي صورة غير واضحة.
-            </p>
-
-            <div style="background:var(--bg);border-radius:14px;padding:14px;text-align:center;margin-bottom:14px">
-              <span style="font-size:13px;font-weight:700">${t('codeNotice')}</span>
-              <div class="sec-code-badge">${kycCode}</div>
-              <small class="mut" style="display:block">هذا الرمز يثبت أن الصور التُقطت حصرياً لمنصة ثقة اليوم.</small>
-            </div>
-
-            <form id="fKycSubmit" onsubmit="event.preventDefault(); handleKycUpload(this)">
-              <div class="upload-box" onclick="$('fIdFront').click()">
-                <div style="font-weight:700">١. الهوية: الوجه الأمامي (مطلوب)</div>
-                <small class="mut" id="lIdFront">اضغط لاختيار الصورة</small>
-                <input type="file" id="fIdFront" name="id_front" accept="image/*" required onchange="showFileName(this, 'lIdFront')">
-              </div>
-
-              <div class="upload-box" onclick="$('fIdBack').click()">
-                <div style="font-weight:700">٢. الهوية: الوجه الخلفي (مطلوب)</div>
-                <small class="mut" id="lIdBack">اضغط لاختيار الصورة</small>
-                <input type="file" id="fIdBack" name="id_back" accept="image/*" required onchange="showFileName(this, 'lIdBack')">
-              </div>
-
-              <div class="upload-box" onclick="$('fSelfie').click()">
-                <div style="font-weight:700">٣. سيلفي واضح حاملاً الهوية + ورقة الرمز (مطلوب)</div>
-                <small class="mut" id="lSelfie">اضغط لاختيار الصورة</small>
-                <input type="file" id="fSelfie" name="selfie" accept="image/*" required onchange="showFileName(this, 'lSelfie')">
-              </div>
-
-              ${me.role === 'seller' ? `
-                <div class="upload-box" style="border-color:var(--brand)" onclick="$('fDegree').click()">
-                  <div style="font-weight:700;color:var(--brand)">٤. الشهادة الجامعية الرسمية (إلزامية للبائع)</div>
-                  <small class="mut" id="lDegree">اضغط لاختيار الملف أو الصورة</small>
-                  <input type="file" id="fDegree" name="degree" accept="image/*,.pdf" required onchange="showFileName(this, 'lDegree')">
-                </div>
-
-                <div class="upload-box" style="border-color:var(--brand)" onclick="$('fDegreeSelfie').click()">
-                  <div style="font-weight:700;color:var(--brand)">٥. سيلفي حاملاً الشهادة الجامعية (إلزامي للبائع)</div>
-                  <small class="mut" id="lDegreeSelfie">اضغط لاختيار الصورة</small>
-                  <input type="file" id="fDegreeSelfie" name="degree_selfie" accept="image/*" required onchange="showFileName(this, 'lDegreeSelfie')">
-                </div>
-              ` : ''}
-
-              <button type="submit" class="btn btn-gold" style="width:100%;margin-top:10px" id="kycBtnSubmit">${t('submitKyc')}</button>
-            </form>
-          </div>
-        ` : ''}
-
-        <!-- MY ORDERS ZONE -->
-        <div class="card">
-          <h3 style="margin-bottom:12px">طلباتي والصفقات النشطة</h3>
-          <div id="ordersListZone">
-            <p class="mut" style="font-size:13px">لا توجد صفقات معلقة حالياً.</p>
-          </div>
-        </div>
-      `;
-    }
-
-    /* ========================================================
-       5. العمليات والربط مع السيرفر والذكاء الاصطناعي (Logic)
-       ======================================================== */
-
-    function switchAuthTab(type) {
-      $("authTabLogin").classList.toggle("on", type === 'login');
-      $("authTabSignup").classList.toggle("on", type === 'signup');
-      $("fLogin").hidden = (type !== 'login');
-      $("fSignup").hidden = (type !== 'signup');
-    }
-
-    function toggleSignupRoleNotice(role) {
-      const notice = $("roleNotice");
-      if (!notice) return;
-      notice.textContent = role === 'seller' ? 'حساب البائع يتطلب إرفاق شهادة جامعية وسيلفي خاص لضمان قبولك.' : 'حساب المشتري يتطلب فقط الهوية والسيلفي.';
-    }
-
-    function switchExploreTab(tab) {
-      $("tabSvcBtn").classList.toggle("on", tab === 'services');
-      $("tabJobsBtn").classList.toggle("on", tab === 'jobs');
-      $("servicesZone").hidden = (tab !== 'services');
-      $("jobsZone").hidden = (tab !== 'jobs');
-    }
-
-    function showFileName(input, labelId) {
-      const file = input.files?.[0];
-      if (file) $(labelId).textContent = "✓ تم اختيار: " + file.name;
-    }
-
-    function doSearch(query) {
-      if (!query.trim()) return;
-      nav('explore');
-      setTimeout(() => {
-        const filter = query.toLowerCase();
-        document.querySelectorAll("#servicesList .card").forEach(el => {
-          el.hidden = !el.textContent.toLowerCase().includes(filter);
-        });
-      }, 300);
-    }
-
-    /* تسجيل الدخول وإنشاء الحساب */
-    async function handleLogin(form) {
-      if (!db) { toast("يرجى إدخال مفاتيح Supabase في الكود"); return; }
-      const email = form.email.value.trim();
-      const password = form.password.value;
-      const { data, error } = await db.auth.signInWithPassword({ email, password });
-      if (error) { toast(error.message); return; }
-      toast("تم تسجيل الدخول بنجاح ✓");
-      await loadCurrentUser();
-      nav('me');
-    }
-
-    async function handleSignup(form) {
-      if (!db) { toast("يرجى إدخال مفاتيح Supabase في الكود"); return; }
-      const email = form.email.value.trim();
-      const password = form.password.value;
-      const name = form.name.value.trim();
-      const role = form.role.value;
-
-      const { data, error } = await db.auth.signUp({
-        email, password,
-        options: { data: { name, role } }
-      });
-      if (error) { toast(error.message); return; }
-      toast("تم إنشاء الحساب بنجاح ✓");
-      await loadCurrentUser();
-      nav('me');
-    }
-
-    async function handleSignOut() {
-      if (db) await db.auth.signOut();
-      me = null;
-      renderAuthHeader();
-      toast("تم تسجيل الخروج");
-      nav('home');
-    }
-
-    /* رفع ملفات التوثيق الفولاذية */
-    async function handleKycUpload(form) {
-      if (!db || !me) return;
-      const btn = $("kycBtnSubmit");
-      btn.disabled = true;
-      btn.textContent = "جاري رفع الملفات وفحصها...";
-
-      try {
-        const files = [
-          { name: "id_front", file: $("fIdFront").files[0] },
-          { name: "id_back", file: $("fIdBack").files[0] },
-          { name: "selfie", file: $("fSelfie").files[0] }
-        ];
-
-        if (me.role === 'seller') {
-          files.push({ name: "degree", file: $("fDegree").files[0] });
-          files.push({ name: "degree_selfie", file: $("fDegreeSelfie").files[0] });
-        }
-
-        for (const item of files) {
-          if (!item.file) continue;
-          if (item.file.size > 5 * 1024 * 1024) throw new Error(`الملف ${item.name} يتجاوز الحجم المسموح (5MB)`);
-          
-          const path = `${me.id}/${item.name}`;
-          const { error } = await db.storage.from("docs").upload(path, item.file, { upsert: true });
-          if (error) throw error;
-        }
-
-        const { error: rpcErr } = await db.rpc("submit_verification");
-        if (rpcErr) throw rpcErr;
-
-        toast("تم تسليم الوثائق بنجاح! سيتم إشعار الإدارة فوراً عبر تلغرام ✓");
-        await loadCurrentUser();
-        nav('me');
-      } catch (err) {
-        toast("خطأ أثناء الرفع: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t('submitKyc');
-      }
-    }
-
-    /* محادثات الشات الذكي (Gemini) */
-    async function askAiPrompt(promptText) {
-      $("aiInput").value = promptText;
-      submitAiMessage();
-    }
-
-    async function submitAiMessage() {
-      const input = $("aiInput");
-      const q = input.value.trim();
-      if (!q) return;
-
-      input.value = "";
-      const win = $("aiChatWindow");
-      aiChatHistory.push({ role: "user", text: q });
-      win.innerHTML += `<div class="bubble bubble-me">${esc(q)}</div>`;
-      win.scrollTop = win.scrollHeight;
-
-      const sendBtn = $("aiSendBtn");
-      sendBtn.disabled = true;
-
-      try {
-        let reply = "";
-        if (db) {
-          const { data, error } = await db.functions.invoke("bot", { body: { chat: aiChatHistory } });
-          if (error) throw error;
-          reply = data?.text || "تعذر الحصول على إجابة.";
-        } else {
-          reply = "أنا جاهز لمساعدتك! يرجى إكمال إعداد مفاتيح Supabase ليتم ربط نموذج Gemini Flash فائق السرعة.";
-        }
-        aiChatHistory.push({ role: "model", text: reply });
-        win.innerHTML += `<div class="bubble bubble-them">${esc(reply)}</div>`;
-      } catch (err) {
-        win.innerHTML += `<div class="bubble bubble-them" style="color:var(--red)">عذراً، مساعد الذكاء الاصطناعي يواجه ضغطاً مؤقتاً.</div>`;
-      } finally {
-        sendBtn.disabled = false;
-        win.scrollTop = win.scrollHeight;
-      }
-    }
-
-    /* المراسلة الفورية المباشرة بين المستخدمين */
-    function startDirectChat(peerId) {
-      if (!me) {
-        toast("يرجى تسجيل الدخول لتتمكن من المراسلة");
-        nav('me');
-        return;
-      }
-      nav('chat', peerId);
-    }
-
-    async function sendChatMessage() {
-      const input = $("chatMsgInput");
-      const msg = input.value.trim();
-      if (!msg || !activeChatPeer) return;
-
-      input.value = "";
-      try {
-        if (db) {
-          const { error } = await db.rpc("send_dm", { other: activeChatPeer, msg: msg });
-          if (error) throw error;
-        }
-        appendBubble(msg, "bubble-me");
-      } catch (err) {
-        toast("تنبيه أمان: " + err.message);
-      }
-    }
-
-    function appendBubble(text, cls) {
-      const win = $("activeChatWindow");
-      if (!win) return;
-      win.innerHTML += `<div class="bubble ${cls}">${esc(text)}</div>`;
-      win.scrollTop = win.scrollHeight;
-    }
-
-    function startChatPolling() {
-      if (!db || !activeChatPeer) return;
-      fetchChatMessages();
-      pollTimer = setInterval(fetchChatMessages, 4000);
-    }
-
-    async function fetchChatMessages() {
-      if (!db || !activeChatPeer) return;
-      const { data } = await db.from("messages")
-        .select("*")
-        .or(`and(sender.eq.${me.id},receiver.eq.${activeChatPeer}),and(sender.eq.${activeChatPeer},receiver.eq.${me.id})`)
-        .order("id", { ascending: true });
-      
-      const win = $("activeChatWindow");
-      if (!win || !data) return;
-      
-      win.innerHTML = data.map(m => `
-        <div class="bubble ${m.sender === me.id ? 'bubble-me' : 'bubble-them'}">
-          ${m.file ? `<a href="#" style="color:inherit;font-weight:700">📎 ملف مرفق</a>` : esc(m.body)}
-        </div>
-      `).join('');
-    }
-
-    /* تسجيل وتجهيز المستخدم عند فتح الموقع */
-    async function loadCurrentUser() {
-      if (!db) return;
-      const { data: { session } } = await db.auth.getSession();
-      if (session) {
-        const { data } = await db.rpc("my_profile");
-        me = data?.[0] || null;
-      } else {
-        me = null;
-      }
-      renderAuthHeader();
-    }
-
-    /* ========================================================
-       6. التشغيل الأولي (Bootstrap)
-       ======================================================== */
-    (async () => {
-      // مزامنة المظهر واللغة
-      document.documentElement.setAttribute("data-theme", currentTheme);
-      $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-      $("langBtn").textContent = currentLang.toUpperCase();
-
-      await loadCurrentUser();
-      await nav('home');
-    })();
-  </script>
+(async () => {
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  $("langBtn").textContent = currentLang.toUpperCase();
+  if (!db) $("demoBanner").hidden = false;
+  await loadMe();
+  await nav("home");
+})();
+</script>
 </body>
 </html>
