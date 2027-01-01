@@ -149,6 +149,12 @@ body{padding-bottom:110px !important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:560px){.hero-box{padding:24px 16px}.hero-box h1{font-size:22px}.hero-stats{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kyc-form .upload-box{transition:var(--tr)}
+.kyc-form .upload-box::before{content:"＋";display:block;font-size:20px;color:var(--brand);line-height:1}
+.kyc-form .upload-box.done{border-style:solid;border-color:var(--brand);background:var(--brand-light)}
+.kyc-form .upload-box.done::before{content:"✓"}
+.kyc-form .upload-box img{display:block;width:96px;height:72px;object-fit:cover;border-radius:10px;margin:8px auto 4px}
+.kyc-progress{font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:10px}
 </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"THIQA","url":"https://web.creova-app.workers.dev"}
@@ -344,9 +350,9 @@ const I18N = {
     pwRule:"كلمة السر (10 خانات على الأقل + رقم + رمز)", forgot:"نسيت كلمة السر؟",
     verifyTitle:"فعّل بريدك الإلكتروني أولاً", verifyBody:"أرسلنا رابط تفعيل إلى بريدك (تفقّد مجلد Spam أيضاً). افتح الرابط ثم سجّل الدخول.",
     resendBtn:"إعادة إرسال رابط التفعيل",
-    kycTitle:"طلب التوثيق والتدقيق اليدوي", kycNote:"اكتب هذا الرمز على ورقة واحمله مع الهوية في السيلفي:",
+    kycTitle:"طلب التوثيق والتدقيق اليدوي", kycNote:"رمزك الخاص — اكتبه على ورقة وتصوّر وأنت حاملها (صورة رقم 4):",
     uploadAvatar:"صورة البروفايل الشخصية (إلزامية للبائع)", idFront:"1. وجه الهوية", idBack:"2. ظهر الهوية",
-    selfie:"3. سيلفي مع الهوية + الرمز", deg:"4. الشهادة الجامعية (صورة/PDF)", degSelfie:"5. سيلفي حاملاً الشهادة",
+    selfie:"3. سيلفي مع الهوية", selfieCode:"4. صورة مع ورقة الرمز", deg:"5. الشهادة الجامعية (صورة/PDF)", degSelfie:"6. سيلفي حاملاً الشهادة",
     submitKyc:"إرسال الوثائق للمراجعة", noFreelancers:"لا يوجد مستقلون معتمدون بعد.",
     footCopy:"© 2026 منصة ثقة | THIQA — جميع الحقوق محفوظة", privacy:"سياسة الخصوصية", terms:"الشروط والأحكام",
     privBody:"نحترم خصوصيتك بالكامل. تُحفظ وثائق الهوية والشهادات داخل مساحة تخزين خاصة ومقفولة لا تُعرض للعامة، ولا نبيع بيانات المستخدمين لأي جهة خارجية.",
@@ -454,9 +460,9 @@ const I18N = {
     pwRule:"Password (10+ chars, number & symbol)", forgot:"Forgot password?",
     verifyTitle:"Verify your email first", verifyBody:"We sent a verification link to your inbox (check Spam too). Open it, then log in.",
     resendBtn:"Resend verification link",
-    kycTitle:"Manual Verification Request", kycNote:"Write this code on paper and hold it with your ID in the selfie:",
+    kycTitle:"Manual Verification Request", kycNote:"Your personal code — write it on paper and photograph yourself holding it (photo 4):",
     uploadAvatar:"Profile Photo (Mandatory for Sellers)", idFront:"1. ID Front", idBack:"2. ID Back",
-    selfie:"3. Selfie with ID + Code", deg:"4. University Degree (Image/PDF)", degSelfie:"5. Selfie holding Degree",
+    selfie:"3. Selfie with ID", selfieCode:"4. Photo with the Code Paper", deg:"5. University Degree (Image/PDF)", degSelfie:"6. Selfie holding Degree",
     submitKyc:"Submit Documents for Review", noFreelancers:"No verified freelancers yet.",
     footCopy:"© 2026 THIQA Platform — All rights reserved", privacy:"Privacy Policy", terms:"Terms of Use",
     privBody:"We respect your privacy. ID and degree documents are stored in private restricted storage and are never shared or sold.",
@@ -564,9 +570,9 @@ const I18N = {
     pwRule:"Mot de passe (10+ caractères, chiffre & symbole)", forgot:"Mot de passe oublié ?",
     verifyTitle:"Vérifiez d'abord votre email", verifyBody:"Nous avons envoyé un lien d'activation (vérifiez aussi les Spams). Ouvrez-le puis connectez-vous.",
     resendBtn:"Renvoyer le lien d'activation",
-    kycTitle:"Demande de Vérification Manuelle", kycNote:"Écrivez ce code sur une feuille avec votre pièce d'identité :",
+    kycTitle:"Demande de Vérification Manuelle", kycNote:"Votre code personnel — écrivez-le et prenez-vous en photo avec (photo 4) :",
     uploadAvatar:"Photo de Profil (Obligatoire pour vendeur)", idFront:"1. Recto Pièce", idBack:"2. Verso Pièce",
-    selfie:"3. Selfie avec Pièce + Code", deg:"4. Diplôme Universitaire (Image/PDF)", degSelfie:"5. Selfie avec Diplôme",
+    selfie:"3. Selfie avec la Pièce", selfieCode:"4. Photo avec le Code", deg:"5. Diplôme Universitaire (Image/PDF)", degSelfie:"6. Selfie avec Diplôme",
     submitKyc:"Soumettre pour Examen", noFreelancers:"Aucun freelance vérifié pour le moment.",
     footCopy:"© 2026 Plateforme THIQA — Tous droits réservés", privacy:"Confidentialité", terms:"Conditions",
     privBody:"Vos pièces d'identité et diplômes sont conservés dans un espace privé sécurisé et ne sont jamais vendus.",
@@ -1169,11 +1175,13 @@ async function renderAccount() {
         <div style="text-align:center;background:var(--bg);border-radius:14px;padding:12px;margin:10px 0">
           <div style="font-size:12px;font-weight:700">${t("kycNote")}</div><div class="sec-code">${kycCode}</div>
         </div>
-        <form onsubmit="event.preventDefault();uploadKyc()">
+        <form class="kyc-form" onsubmit="event.preventDefault();uploadKyc()">
+          <div class="kyc-progress"><span id="kycCount">0</span> / ${me.role === "seller" ? (me.avatar ? 6 : 7) : 4}<div class="v7-quota-bar"><div id="kycFill" class="v7-quota-fill" style="width:0"></div></div></div>
           ${me.role === "seller" ? `<div class="upload-box" onclick="$('fAv').click()"><b>📷 ${t("uploadAvatar")}</b><div class="mut" id="lAv"></div><input id="fAv" type="file" accept="image/*" ${me.avatar?'':'required'} onchange="showPicked(this,'lAv')"></div>` : ""}
           <div class="upload-box" onclick="$('fIdF').click()"><b>${t("idFront")}</b><div class="mut" id="lIdF"></div><input id="fIdF" type="file" accept="image/*" required onchange="showPicked(this,'lIdF')"></div>
           <div class="upload-box" onclick="$('fIdB').click()"><b>${t("idBack")}</b><div class="mut" id="lIdB"></div><input id="fIdB" type="file" accept="image/*" required onchange="showPicked(this,'lIdB')"></div>
           <div class="upload-box" onclick="$('fSf').click()"><b>${t("selfie")}</b><div class="mut" id="lSf"></div><input id="fSf" type="file" accept="image/*" required onchange="showPicked(this,'lSf')"></div>
+          <div class="upload-box" onclick="$('fSfC').click()"><b>${t("selfieCode")}</b><div class="mut" id="lSfC"></div><input id="fSfC" type="file" accept="image/*" required onchange="showPicked(this,'lSfC')"></div>
           ${me.role === "seller" ? `
             <div class="upload-box" onclick="$('fDeg').click()"><b>${t("deg")}</b><div class="mut" id="lDeg"></div><input id="fDeg" type="file" accept="image/*,.pdf" required onchange="showPicked(this,'lDeg')"></div>
             <div class="upload-box" onclick="$('fDegS').click()"><b>${t("degSelfie")}</b><div class="mut" id="lDegS"></div><input id="fDegS" type="file" accept="image/*" required onchange="showPicked(this,'lDegS')"></div>
@@ -1217,7 +1225,18 @@ function toggleAuthTab(which) {
   $("tLog").classList.toggle("on", which === "login"); $("tSig").classList.toggle("on", which === "signup");
   $("fLog").hidden = which !== "login"; $("fSig").hidden = which !== "signup";
 }
-function showPicked(inp, lid) { if (inp.files?.[0]) $(lid).textContent = "✓ " + inp.files[0].name; }
+function showPicked(inp, lid) {
+  const file = inp.files?.[0], box = inp.closest(".upload-box"), out = $(lid);
+  box.classList.toggle("done", !!file);
+  out.textContent = file ? "✓ " + file.name : "";
+  if (file?.type.startsWith("image/")) {
+    const img = document.createElement("img"); img.alt = ""; img.src = URL.createObjectURL(file);
+    img.onload = () => URL.revokeObjectURL(img.src); out.prepend(img);
+  }
+  const form = inp.form, done = form.querySelectorAll(".upload-box.done").length;
+  const total = [...form.querySelectorAll("input[type=file]")].filter(x => x.required || x.files.length).length;
+  $("kycCount").textContent = done; $("kycFill").style.width = Math.min(100, done / total * 100) + "%";
+}
 function toggleSkill(el, sub) {
   const cur = new Set(me.selected_skills || []);
   if (cur.has(sub)) cur.delete(sub); else { if (cur.size >= 3) return toast("Max 3"); cur.add(sub); }
@@ -1310,7 +1329,7 @@ async function uploadKyc() {
       const avUrl = db.storage.from("avatars").getPublicUrl(avPath).data.publicUrl;
       await db.from("profiles").update({ avatar: avUrl }).eq("id", me.id);
     }
-    const items = [{ name:"id_front", f:$("fIdF").files[0] }, { name:"id_back", f:$("fIdB").files[0] }, { name:"selfie", f:$("fSf").files[0] }];
+    const items = [{ name:"id_front", f:$("fIdF").files[0] }, { name:"id_back", f:$("fIdB").files[0] }, { name:"selfie", f:$("fSf").files[0] }, { name:"selfie_code", f:$("fSfC").files[0] }];
     if (me.role === "seller") { items.push({ name:"degree", f:$("fDeg").files[0] }); items.push({ name:"degree_selfie", f:$("fDegS").files[0] }); }
     for (const it of items) {
       if (!it.f) continue;
