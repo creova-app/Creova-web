@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ثقة | THIQA — منصة العمل الحر الموثوق والمزادات المحمية</title>
   <meta name="description" content="منصة ثقة للعمل الحر الموثوق: مستقلون موثقو الهوية والشهادة والجامعة، مزادات محمية بدون عمولة بيع، وغرفة صفقة تضمن حق البائع والمشتري.">
   <meta name="robots" content="index, follow">
@@ -140,6 +140,15 @@
 body{padding-bottom:110px !important}
 #v7QuickBar{margin:16px auto 26px !important;position:relative;z-index:2}
 
+
+/* v9 */
+.btn-primary{background:var(--brand);color:#fff;border:0}
+.founders{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--brand)}
+[data-theme="dark"] .v7-pill{color:#5eead4}
+[data-theme="dark"] .v7-card{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:560px){.hero-box{padding:24px 16px}.hero-box h1{font-size:22px}.hero-stats{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"THIQA","url":"https://web.creova-app.workers.dev"}
@@ -166,6 +175,13 @@ body{padding-bottom:110px !important}
 </header>
 
 <main id="app"></main>
+
+<div id="v7QuickBar" class="v7-bar" aria-label="THIQA v8.0 Tools">
+  <button class="v7-pill" onclick="openCommissionCalcModal()">🧮 حاسبة العمولة ($5–$3,000)</button>
+  <button class="v7-pill" onclick="openFairPlansModal()">⚖️ الحصة اليومية والباقات ($1–$7)</button>
+  <button class="v7-pill" onclick="openTermsV7Modal()">📜 السياسة ورسوم التحويل</button>
+  <button class="v7-pill" onclick="openSecurityCenterModal()">🛡️ مركز الحماية والأمان</button>
+</div>
 
 <footer class="site-footer">
   <span id="footCopy"></span>
@@ -196,13 +212,6 @@ body{padding-bottom:110px !important}
   </button>
 </nav>
 
-
-<div id="v7QuickBar" class="v7-bar" aria-label="THIQA v8.0 Tools">
-  <button class="v7-pill" onclick="openCommissionCalcModal()">🧮 حاسبة العمولة ($5–$3,000)</button>
-  <button class="v7-pill" onclick="openFairPlansModal()">⚖️ الحصة اليومية والباقات ($1–$7)</button>
-  <button class="v7-pill" onclick="openTermsV7Modal()">📜 السياسة ورسوم التحويل</button>
-  <button class="v7-pill" onclick="openSecurityCenterModal()">🛡️ مركز الحماية والأمان</button>
-</div>
 
 <div id="modalRoot"></div>
 <div id="toast" hidden></div>
@@ -573,6 +582,8 @@ const I18N = {
     msgSaved:"Modifications enregistrées ✓", msgNeedLogin:"Veuillez vous connecter d'abord",
   }
 };
+const safeName = n => n.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80);
+async function mustUpload(bucket, path, file) { const { error } = await db.storage.from(bucket).upload(path, file); if (error) throw error; }
 const t = k => I18N[currentLang]?.[k] || I18N.ar[k] || k;
 
 const CATS = [
@@ -633,7 +644,7 @@ function applyStaticI18n() {
   document.title = t("title");
   if ($("brandName")) $("brandName").textContent = t("brand");
   if ($("langBtn")) $("langBtn").textContent = currentLang === "ar" ? "EN" : (currentLang === "en" ? "FR" : "AR");
-  if ($("footCopy")) $("footCopy").textContent = t("footCopy");
+  if ($("footCopy")) $("footCopy").textContent = t("footCopy").replace("2026", new Date().getFullYear());
   if ($("footPriv")) $("footPriv").textContent = t("privacy");
   if ($("footTerms")) $("footTerms").textContent = t("terms");
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
@@ -688,7 +699,7 @@ async function compressImage(file, { maxDim = 1600, maxKB = 450, watermark = fal
 
 async function validateVideo(file) {
   if (!file) return null;
-  if (!["video/mp4", "video/webm", "video/quicktime"].includes(file.type)) throw new Error("MP4 / WebM / MOV only");
+  if (!["video/mp4", "video/webm"].includes(file.type)) throw new Error("MP4 / WebM only");
   if (file.size > 6 * 1024 * 1024) throw new Error("Max 6MB (720p / 15-30s)");
   const url = URL.createObjectURL(file), v = document.createElement("video");
   v.preload = "metadata"; v.src = url;
@@ -773,13 +784,13 @@ async function renderHome() {
       <div class="card"><b>${t("p2t")}</b><p class="mut" style="font-size:12.5px">${t("p2d")}</p></div>
       <div class="card"><b>${t("p3t")}</b><p class="mut" style="font-size:12.5px">${t("p3d")}</p></div>
     </div>
-    <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;text-align:center">
+    ${(stats.freelancers||0) + (stats.services||0) + (stats.completed_orders||0) < 10 ? `<div class="card founders"><div><b>🚀 كن من المؤسسين</b><p class="mut">وثّق حسابك الآن وكن من أوائل المستقلين الظاهرين في تخصصك.</p></div><button class="btn-pri" onclick="nav('me')">ابدأ التوثيق</button></div>` : `<div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;text-align:center">
       <div><b style="font-size:20px;color:var(--brand)">${stats.freelancers}</b><div class="mut" style="font-size:12px">${t("statsFreelancers")}</div></div>
       <div><b style="font-size:20px;color:var(--brand)">${stats.services}</b><div class="mut" style="font-size:12px">${t("statsServices")}</div></div>
       <div><b style="font-size:20px;color:var(--gold)">${stats.open_jobs}</b><div class="mut" style="font-size:12px">${t("statsJobs")}</div></div>
       <div><b style="font-size:20px;color:var(--brand)">${stats.live_auctions}</b><div class="mut" style="font-size:12px">${t("statsAuctions")}</div></div>
-      <div><b style="font-size:20px;color:var(--ok)">${stats.completed_orders}</b><div class="mut" style="font-size:12px">${t("statsOrders")}</div></div>
-    </div>
+      <div><b style="font-size:20px;color:var(--brand)">${stats.completed_orders}</b><div class="mut" style="font-size:12px">${t("statsOrders")}</div></div>
+    </div>`}
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
         <h3>📋 ${t("homeJobsTitle")}</h3>
@@ -884,13 +895,13 @@ async function renderExplore(opts = null) {
           <p class="mut" style="font-size:12.5px;margin-bottom:10px">${esc(s.details)}</p>
           <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:6px">
             <div style="display:flex;align-items:center;gap:8px">${avatarHtml(s.p)}<div><b style="font-size:12px">${esc(s.p?.name||"THIQA")}</b>${s.p?.university_name?`<div class="mut" style="font-size:11px">🎓 ${esc(s.p.university_name)}</div>`:""}</div></div>
-            <div style="display:flex;gap:6px"><button class="btn-sm" onclick="startDirectChat('${s.seller}')">${t("message")}</button><button class="btn-pri btn-sm" onclick="orderServiceDirect(${s.id},'${esc(s.title)}')">${t("buyCustom")}</button></div>
+            <div style="display:flex;gap:6px"><button class="btn-sm" onclick="startDirectChat('${s.seller}')">${t("message")}</button><button class="btn-pri btn-sm" data-title="${esc(s.title)}" onclick="orderServiceDirect(${s.id},this.dataset.title)">${t("buyCustom")}</button></div>
           </div>
         </div>`).join("")}
         ${services.length === 0 ? tplList.map(tpl => `<div class="card" style="margin-bottom:0">
           <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge badge-gold">${esc(catLabel(tpl.cat))}</span><span class="badge badge-ok">${t("byBudget")}</span></div>
           <h4 style="margin-bottom:6px">${esc(tpl[currentLang] || tpl.ar)}</h4>
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px">${esc(tpl.dur)}</span><button class="btn-pri btn-sm" onclick="orderTemplateDemo('${esc(tpl[currentLang]||tpl.ar)}')">${t("buyCustom")}</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px">${esc(tpl.dur)}</span><button class="btn-pri btn-sm" data-title="${esc(tpl[currentLang]||tpl.ar)}" onclick="orderTemplateDemo(this.dataset.title)">${t("buyCustom")}</button></div>
         </div>`).join("") : ""}
       </div>` : ""}
 
@@ -1056,14 +1067,14 @@ async function renderChat(peerId = null) {
   const { data } = await db.from("messages").select("*, s:profiles!sender(name,avatar), r:profiles!receiver(name,avatar)").or(`sender.eq.${me.id},receiver.eq.${me.id}`).is("order_id", null).order("id", { ascending:false }).limit(50);
   const map = new Map(); (data || []).forEach(x => { const o = x.sender === me.id ? x.receiver : x.sender; if (!map.has(o)) map.set(o, x); });
   const inbox = Array.from(map.values());
-  return `<div class="card"><h3 style="margin-bottom:10px">${t("dmTitle")}</h3>${inbox.length===0?`<p class="mut" style="text-align:center;padding:24px">${t("dmEmpty")}</p>`:inbox.map(x=>{const p=x.sender===me.id?x.r:x.s;const pid=x.sender===me.id?x.receiver:x.sender;return `<div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;align-items:center" onclick="nav('chat','${pid}')">${avatarHtml(p)}<div><b>${esc(p?.name||"THIQA")}</b><div class="mut" style="font-size:12px">${esc(x.body)}</div></div></div>`;}).join("")}</div>`;
+  return `<div class="card"><h3 style="margin-bottom:10px">${t("dmTitle")}</h3>${inbox.length===0?`<p class="mut" style="text-align:center;padding:24px">${t("dmEmpty")}</p>`:inbox.map(x=>{const p=x.sender===me.id?x.r:x.s;const pid=x.sender===me.id?x.receiver:x.sender;return `<div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;align-items:center" onclick="activeOrderRoom=null;nav('chat','${pid}')">${avatarHtml(p)}<div><b>${esc(p?.name||"THIQA")}</b><div class="mut" style="font-size:12px">${esc(x.body)}</div></div></div>`;}).join("")}</div>`;
 }
 async function loadChatMessages() {
   if (!activePeer || !$("dmWin")) return;
   let q = db.from("messages").select("*").or(`and(sender.eq.${me.id},receiver.eq.${activePeer}),and(sender.eq.${activePeer},receiver.eq.${me.id})`).order("id", { ascending:true });
   q = activeOrderRoom ? q.eq("order_id", activeOrderRoom) : q.is("order_id", null);
   const { data } = await q;
-  $("dmWin").innerHTML = (data || []).map(m => `<div class="bubble ${m.sender===me.id?'b-me':'b-them'}">${m.file ? `<a href="#" style="color:inherit;font-weight:800" onclick="openSignedFile('chat','${esc(m.file)}');return false">📎 File</a>` : esc(m.body)}</div>`).join("");
+  $("dmWin").innerHTML = (data || []).map(m => `<div class="bubble ${m.sender===me.id?'b-me':'b-them'}">${m.file ? `<a href="#" style="color:inherit;font-weight:800" data-path="${esc(m.file)}" onclick="openSignedFile('chat',this.dataset.path);return false">📎 File</a>` : esc(m.body)}</div>`).join("");
   $("dmWin").scrollTop = $("dmWin").scrollHeight;
 }
 async function sendDm() {
@@ -1075,7 +1086,7 @@ async function uploadChatAttachment(inp) {
   const raw = inp.files?.[0]; if (!raw || !me) return;
   try {
     const file = raw.type.startsWith("image/") ? await compressImage(raw, { maxDim:1400, maxKB:400 }) : raw;
-    const path = `${me.id}/${Date.now()}_${file.name}`;
+    const path = `${me.id}/${Date.now()}_${safeName(file.name)}`;
     const { error } = await db.storage.from("chat").upload(path, file); if (error) throw error;
     await db.rpc("send_file", { other: activePeer, path, p_order_id: activeOrderRoom }); loadChatMessages();
   } catch (e) { toast(e.message); }
@@ -1105,9 +1116,9 @@ async function renderAccount() {
         </div>
         <button type="button" class="btn-google" onclick="doGoogleLogin()">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-          <span>${(typeof lang!=="undefined" && lang==="en") ? "Continue with Google" : (typeof lang!=="undefined" && lang==="fr") ? "Continuer avec Google" : "المتابعة بحساب Google"}</span>
+          <span>${(currentLang==="en") ? "Continue with Google" : (currentLang==="fr") ? "Continuer avec Google" : "المتابعة بحساب Google"}</span>
         </button>
-        <div class="auth-or">${(typeof lang!=="undefined" && lang==="en") ? "OR WITH EMAIL" : (typeof lang!=="undefined" && lang==="fr") ? "OU PAR E-MAIL" : "أو بالبريد الإلكتروني"}</div>
+        <div class="auth-or">${(currentLang==="en") ? "OR WITH EMAIL" : (currentLang==="fr") ? "OU PAR E-MAIL" : "أو بالبريد الإلكتروني"}</div>
         <form id="fLog" onsubmit="event.preventDefault();doLogin(this)">
           <div class="form-group"><label>${t("email")}</label><input type="email" name="email" id="loginEmail" required></div>
           <div class="form-group"><label>${t("password")}</label><div class="pw-wrap"><input type="password" name="password" id="loginPw" required><button type="button" class="pw-eye" onclick="togglePw('loginPw',this)">👁</button></div></div>
@@ -1264,12 +1275,13 @@ async function doSignup(form) {
   const email = form.email.value.trim(), pw = form.password.value;
   if (!/(?=.*[0-9])(?=.*[^A-Za-z0-9]).{10,}/.test(pw)) return toast(t("pwRule"));
   const role = form.role.value;
+  const [first_name, father_name, family_name] = ["first_name","father_name","family_name"].map(k => form.elements[k].value.trim());
   const { data, error } = await db.auth.signUp({
     email, password: pw,
     options: {
       emailRedirectTo: location.origin,
       data: {
-        name: form.name.value.trim(), role,
+        name: `${first_name} ${father_name} ${family_name}`, first_name, father_name, family_name, role,
         university_name: role === "seller" ? form.university_name.value.trim() : "",
         major: role === "seller" ? form.major.value.trim() : "",
       }
@@ -1329,15 +1341,15 @@ function openAddServiceModal() {
       <div class="form-group"><label>${t("svcDaysLbl")}</label><input type="number" name="delivery_days" value="7" min="1"></div>
     </div>
     <div class="form-group"><label>${t("svcCoverLbl")}</label><input type="file" name="cover" accept="image/*"></div>
-    <div class="form-group"><label>${t("svcVideoLbl")}</label><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></div>
+    <div class="form-group"><label>${t("svcVideoLbl")}</label><input type="file" name="video" accept="video/mp4,video/webm"></div>
     <button class="btn-pri" style="width:100%">${t("send")}</button>
   </form>`);
 }
 async function submitNewService(f) {
   try {
     let coverUrl = null, videoUrl = null, videoDur = null;
-    if (f.cover.files[0]) { const img = await compressImage(f.cover.files[0], { maxDim:1600, maxKB:450, watermark:true }); const path = `${me.id}/svc_${Date.now()}.webp`; await db.storage.from("previews").upload(path, img); coverUrl = db.storage.from("previews").getPublicUrl(path).data.publicUrl; }
-    if (f.video.files[0]) { const vi = await validateVideo(f.video.files[0]); const vp = `${me.id}/svcv_${Date.now()}.mp4`; await db.storage.from("previews").upload(vp, vi.file); videoUrl = db.storage.from("previews").getPublicUrl(vp).data.publicUrl; videoDur = vi.duration; }
+    if (f.cover.files[0]) { const img = await compressImage(f.cover.files[0], { maxDim:1600, maxKB:450, watermark:true }); const path = `${me.id}/svc_${Date.now()}.webp`; await mustUpload("previews", path, img); coverUrl = db.storage.from("previews").getPublicUrl(path).data.publicUrl; }
+    if (f.video.files[0]) { const vi = await validateVideo(f.video.files[0]); const vp = `${me.id}/svcv_${Date.now()}.${vi.file.type === "video/webm" ? "webm" : "mp4"}`; await mustUpload("previews", vp, vi.file); videoUrl = db.storage.from("previews").getPublicUrl(vp).data.publicUrl; videoDur = vi.duration; }
     const { error } = await db.rpc("submit_service", { p_title:f.title.value, p_details:f.details.value, p_category:f.category.value, p_pricing_mode:f.pricing_mode.value, p_price:f.pricing_mode.value==="fixed"&&f.price.value?Number(f.price.value):null, p_delivery_days:Number(f.delivery_days.value||7), p_cover_url:coverUrl, p_video_url:videoUrl, p_video_duration_sec:videoDur });
     if (error) throw error; closeModal(); toast(t("msgSaved")); nav("explore", { tab:"services" });
   } catch (e) { toast(e.message); }
@@ -1366,9 +1378,9 @@ function openAddAuctionModal() {
 async function submitNewAuction(f) {
   try {
     const pImg = await compressImage(f.preview.files[0], { maxDim:1600, maxKB:450, watermark:true });
-    const pPath = `${me.id}/auc_${Date.now()}.webp`; await db.storage.from("previews").upload(pPath, pImg);
+    const pPath = `${me.id}/auc_${Date.now()}.webp`; await mustUpload("previews", pPath, pImg);
     const previewUrl = db.storage.from("previews").getPublicUrl(pPath).data.publicUrl;
-    let origPath = null; if (f.original.files[0]) { origPath = `${me.id}/orig_${Date.now()}_${f.original.files[0].name}`; await db.storage.from("originals").upload(origPath, f.original.files[0]); }
+    let origPath = null; if (f.original.files[0]) { origPath = `${me.id}/orig_${Date.now()}_${safeName(f.original.files[0].name)}`; await mustUpload("originals", origPath, f.original.files[0]); }
     const { error } = await db.rpc("create_auction", { p_title:f.title.value, p_details:f.details.value, p_category:f.category.value, p_start_price:Number(f.start_price.value), p_min_increment:5, p_buy_now_price:f.buy_now_price.value?Number(f.buy_now_price.value):null, p_duration_hours:Number(f.duration_hours.value), p_preview_url:previewUrl, p_original_file_path:origPath });
     if (error) throw error; closeModal(); toast(t("msgSaved")); nav("explore", { tab:"auctions" });
   } catch (e) { toast(e.message); }
@@ -1394,13 +1406,13 @@ async function openAuctionBidsModal(aid) {
     </div>`).join(""));
 }
 function orderServiceDirect(sid, title) { if (!me) { toast(t("msgNeedLogin")); return nav("me"); } openModal(t("orderCustomTitle") + " — " + title, `<form onsubmit="event.preventDefault();confirmOrder(${sid},this)"><div class="form-group"><label>${t("briefLbl")}</label><textarea name="brief" rows="3" required></textarea></div><div class="form-group"><label>${t("budgetOpt")}</label><input type="number" name="budget" min="5"></div><button class="btn-pri" style="width:100%">${t("sendOpenRoom")}</button></form>`); }
-function orderTemplateDemo(title) { if (!me) { toast(t("msgNeedLogin")); return nav("me"); } openModal(t("orderCustomTitle"), `<p style="font-weight:800;margin-bottom:8px">${esc(title)}</p><form onsubmit="event.preventDefault();closeModal();toast(t('msgSaved'))"><div class="form-group"><label>${t("briefLbl")}</label><textarea rows="3" required></textarea></div><div class="form-group"><label>${t("budgetOpt")}</label><input type="number" min="5"></div><button class="btn-pri" style="width:100%">${t("send")}</button></form>`); }
+function orderTemplateDemo(title) { openAddJobModal(title); }
 async function confirmOrder(sid, f) { const { data:oid, error } = await db.rpc("order_service", { sid, p_brief:f.brief.value.trim(), p_buyer_budget:f.budget.value?Number(f.budget.value):null }); if (error) return toast(error.message); closeModal(); openOrderRoom(oid); }
-function openAddJobModal() {
+function openAddJobModal(prefill = "") {
   if (!me) { toast(t("needApproveBuyer")); return nav("me"); }
   if (me.status !== "approved") return toast(t("needApproveBuyer"));
   openModal(t("addJob"), `<form onsubmit="event.preventDefault();submitJob(this)">
-    <div class="form-group"><label>${t("jobTitleLbl")}</label><input name="title" required></div>
+    <div class="form-group"><label>${t("jobTitleLbl")}</label><input name="title" value="${esc(prefill)}" required></div>
     <div class="form-group"><label>${t("jobDetailsLbl")}</label><textarea name="details" rows="4" required></textarea></div>
     <div class="field-row">
       <div class="form-group"><label>${t("jobCatLbl")}</label><select name="category">${CATS.map(c=>`<option value="${c.slug}">${esc(c[currentLang]||c.ar)}</option>`).join("")}</select></div>
@@ -1444,7 +1456,7 @@ function openOfferModal(jid) {
   </form>`);
 }
 async function submitProposal(jid, f) {
-  const { error } = await db.from("proposals").upsert({ job_id:jid, seller:me.id, price:Number(f.price.value), delivery_days:Number(f.days.value||7), note:f.note.value.trim() }, { onConflict: "job_id,seller" });
+  const { error } = await db.from("proposals").insert({ job_id:jid, seller:me.id, price:Number(f.price.value), delivery_days:Number(f.days.value||7), note:f.note.value.trim() });
   if (error) return toast(error.message);
   closeModal(); toast(t("msgSaved")); nav("explore", { tab:"jobs" });
 }
@@ -1502,22 +1514,32 @@ async function openOrderRoom(oid) {
   openModal(`#${o.id} — ${o.title}`, `
     <div class="stepper"><div class="step ${idx>=0?'done':''}">${t("step1")}</div><div class="step ${idx>=1?'done':''}">${t("step2")}</div><div class="step ${idx>=2?'done':''}">${t("step3")}</div><div class="step ${idx>=3?'done':''}">${t("step4")}</div></div>
     <p style="font-size:13px;margin:8px 0"><b>$${o.price}</b> • ${o.fee_percent}% • ${esc(o.status)}</p>
+    <div class="v7-note">💵 المرحلة التجريبية: الدفع مباشر بين الطرفين، ومنصة ثقة لا تحتجز الأموال حالياً. لا تعتبر المبلغ مضموناً قبل استلامه.</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+      ${(o.status==="requested") ? `<button class="btn-sm" onclick="changeOrderStatus(${oid},'cancelled')">✖ إلغاء الطلب</button>` : ""}
+      ${isBuyer && o.status==="delivered" ? `<button class="btn-sm" onclick="askRevision(${oid})">↩️ طلب تعديل (${o.revisions_left})</button>` : ""}
+      ${["active","delivered"].includes(o.status) ? `<button class="btn-red btn-sm" onclick="openDispute(${oid})">⚠️ فتح نزاع</button>` : ""}
       ${isSeller && o.status==="requested" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'active')">${t("step2")}</button>` : ""}
       ${isSeller && (o.status==="active"||o.status==="delivered") ? `<button class="btn-gold btn-sm" onclick="openDeliveryForm(${oid})">📤 Deliver</button>` : ""}
       ${isBuyer && o.status==="delivered" ? `<button class="btn-pri btn-sm" onclick="changeOrderStatus(${oid},'completed')">✅ ${t("step4")}</button>` : ""}
       <button class="btn-sm" onclick="closeModal();activeOrderRoom=${oid};activePeer='${isSeller?o.buyer:o.seller}';nav('chat','${isSeller?o.buyer:o.seller}')">💬 ${t("chats")}</button>
     </div>
-    ${(delivs||[]).map(d=>`<div class="card" style="padding:10px;margin:6px 0"><b>v${d.version}</b> — ${esc(d.note)}<div style="display:flex;gap:6px;margin-top:6px">${d.preview_path?`<button class="btn-sm" onclick="openSignedFile('previews','${esc(d.preview_path)}')">Preview</button>`:""}${d.original_path&&o.status==='completed'?`<button class="btn-pri btn-sm" onclick="openSignedFile('deliverables','${esc(d.original_path)}')">Download Original</button>`:""}</div></div>`).join("")}
+    ${(delivs||[]).map(d=>`<div class="card" style="padding:10px;margin:6px 0"><b>v${d.version}</b> — ${esc(d.note)}<div style="display:flex;gap:6px;margin-top:6px">${d.preview_path?`<button class="btn-sm" data-path="${esc(d.preview_path)}" onclick="window.open(db.storage.from('previews').getPublicUrl(this.dataset.path).data.publicUrl,'_blank','noopener')">Preview</button>`:""}${d.original_path&&o.status==='completed'?`<button class="btn-pri btn-sm" data-path="${esc(d.original_path)}" onclick="openSignedFile('deliverables',this.dataset.path)">Download Original</button>`:""}</div></div>`).join("")}
+    ${isBuyer && o.status==="completed" ? `<form onsubmit="event.preventDefault();sendReview(${oid},'${o.seller}',this)" class="v7-card"><b>⭐ قيّم المستقل</b>
+      <div class="form-group"><select name="stars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
+      <div class="form-group"><textarea name="comment" rows="2" maxlength="600"></textarea></div><button class="btn-pri btn-sm">${t("send")}</button></form>` : ""}
   `);
 }
+async function askRevision(oid) { const note = prompt("ما التعديل المطلوب؟"); if (!note?.trim()) return; const { error } = await db.rpc("request_revision", { oid, p_note: note.trim() }); if (error) return toast(error.message); openOrderRoom(oid); }
+async function openDispute(oid) { const note = prompt("اشرح سبب النزاع:"); if (!note?.trim()) return; const { error } = await db.rpc("set_order", { oid, s: "disputed", p_note: note.trim() }); if (error) return toast(error.message); toast("تم فتح النزاع وإبلاغ الإدارة"); openOrderRoom(oid); }
+async function sendReview(oid, seller, f) { const { error } = await db.from("reviews").insert({ order_id: oid, seller, stars: Number(f.stars.value), comment: f.comment.value.trim() || null }); if (error) return toast(error.code === "23505" ? "قيّمت هذه الصفقة مسبقاً" : error.message); closeModal(); toast(t("msgSaved")); }
 async function changeOrderStatus(oid, s) { const { error } = await db.rpc("set_order", { oid, s }); if (error) return toast(error.message); openOrderRoom(oid); }
 function openDeliveryForm(oid) { openModal(`Deliver #${oid}`, `<form onsubmit="event.preventDefault();uploadDelivery(${oid},this)"><div class="form-group"><textarea name="note" rows="2" required></textarea></div><div class="form-group"><input type="file" name="prev" accept="image/*"></div><div class="form-group"><input type="file" name="orig"></div><button class="btn-pri" style="width:100%">${t("send")}</button></form>`); }
 async function uploadDelivery(oid, f) {
   try {
     let pp = null, op = null;
-    if (f.prev.files[0]) { const i = await compressImage(f.prev.files[0], { maxDim:1400, maxKB:400, watermark:true }); pp = `${me.id}/dp_${Date.now()}.webp`; await db.storage.from("previews").upload(pp, i); }
-    if (f.orig.files[0]) { op = `${me.id}/do_${Date.now()}_${f.orig.files[0].name}`; await db.storage.from("deliverables").upload(op, f.orig.files[0]); }
+    if (f.prev.files[0]) { const i = await compressImage(f.prev.files[0], { maxDim:1400, maxKB:400, watermark:true }); pp = `${me.id}/dp_${Date.now()}.webp`; await mustUpload("previews", pp, i); }
+    if (f.orig.files[0]) { op = `${me.id}/do_${Date.now()}_${safeName(f.orig.files[0].name)}`; await mustUpload("deliverables", op, f.orig.files[0]); }
     const { error } = await db.rpc("submit_delivery", { oid, p_note:f.note.value.trim(), p_preview_path:pp, p_original_path:op });
     if (error) throw error; openOrderRoom(oid);
   } catch (e) { toast(e.message); }
@@ -1610,7 +1632,7 @@ function calcThiqaCommission(amount) {
   const n = Number(amount);
   if (!Number.isFinite(n) || n < 5) return { valid: false, error: "أقل قيمة للصفقة أو المرحلة هي $5" };
   if (n > 3000) return { valid: false, overCap: true, error: "الحد الأقصى للصفقة الواحدة هو $3,000 — يُرجى تقسيم المشروع إلى مراحل (Milestones)" };
-  const tier = THIQA_TIERS_V7.find(t => n >= t.min && n <= t.max) || THIQA_TIERS_V7[THIQA_TIERS_V7.length - 1];
+  const tier = THIQA_TIERS_V7.find(t => n <= t.max) || THIQA_TIERS_V7[THIQA_TIERS_V7.length - 1];
   const fee = Math.round(n * tier.pct) / 100;
   const net = Math.round((n - fee) * 100) / 100;
   return { valid: true, gross: n, pct: tier.pct, fee, net, clientPlatformFee: 0 };
@@ -1785,6 +1807,7 @@ function openTermsV7Modal() {
 
 // Upgraded Fair Proposals Modal (replaces v6 openJobProposalsModal)
 async function openJobProposalsModal(jid, sort = "trust") {
+  if (!me) { toast(t("msgNeedLogin")); return nav("me"); }
   try {
     const { data: rows, error } = await db.rpc("get_fair_proposals", { p_job_id: jid, p_sort: sort });
     if (error) throw error;
@@ -1812,7 +1835,7 @@ async function openJobProposalsModal(jid, sort = "trust") {
           </div>
         </div>
         ${r.note ? `<p style="font-size:12.5px;margin:8px 0 6px">${esc(r.note)}</p>` : ""}
-        <button class="btn btn-primary btn-sm" onclick="acceptProposal(${r.id})">قبول العرض وفتح غرفة الصفقة</button>
+        ${me && r.seller !== me.id ? `<button class="btn btn-primary btn-sm" onclick="acceptProposalNow(${r.id})">${t("acceptProposal")}</button>` : ""}
       </div>`).join("") : `<div class="v7-note">لا توجد عروض بعد على هذا المشروع.</div>`;
 
     openModal(`عروض المشروع (${list.length}/10 — عام ${openUsed}/7 • جدد ${newUsed}/3)`, tabs + body);
@@ -1977,4 +2000,5 @@ setInterval(() => {
 
 </script>
 </body>
+</html>
 </html>
