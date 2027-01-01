@@ -114,7 +114,7 @@
     .stat-num{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
     body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   
-/* === THIQA v8.0: Fairness, 8-Tier Commission & Symbolic Plans === */
+/* === THIQA FINAL: Fairness, 8-Tier Commission & Symbolic Plans === */
 .v7-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;max-width:980px;padding:0 12px}
 .v7-pill{background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.35);color:#0f766e;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
 .v7-pill:hover{background:#0d9488;color:#fff}
@@ -141,7 +141,7 @@ body{padding-bottom:110px !important}
 #v7QuickBar{margin:16px auto 26px !important;position:relative;z-index:2}
 
 
-/* === THIQA v8.2 Merged Upgrades (Splash, Reveal, Phosphor Feature Strip) === */
+/* === THIQA FINAL Merged Upgrades (Splash, Reveal, Phosphor Feature Strip) === */
 .thiqa-splash{position:fixed;inset:0;background:var(--bg,#f8fafc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:99999;transition:opacity 450ms ease,visibility 450ms ease}
 .thiqa-splash.done{opacity:0;visibility:hidden;pointer-events:none}
 .thiqa-splash svg{width:84px;height:84px}
@@ -242,11 +242,14 @@ body{padding-bottom:110px !important}
 
 
 <section class="v82-features reveal" id="v82Features"></section>
-<div id="v7QuickBar" class="v7-bar" aria-label="THIQA v8.0 Tools">
+<div id="v7QuickBar" class="v7-bar" aria-label="THIQA FINAL Tools">
   <button class="v7-pill" onclick="openCommissionCalcModal()">🧮 حاسبة العمولة ($5–$3,000)</button>
   <button class="v7-pill" onclick="openFairPlansModal()">⚖️ الحصة اليومية والباقات ($1–$7)</button>
   <button class="v7-pill" onclick="openTermsV7Modal()">📜 السياسة ورسوم التحويل</button>
-  <button class="v7-pill" onclick="openSecurityCenterModal()">🛡️ مركز الحماية والأمان</button>
+  <button class="v7-pill" onclick="openSecurityCenterModal()">🛡️ مركز الحماية</button>
+  <button class="v7-pill" onclick="openOneClickHireModal()">⚡ توظيف فوري</button>
+  <button class="v7-pill" onclick="openPriceOracleModal()">💰 مستشار السعر</button>
+  <button class="v7-pill" onclick="openTrustBubbleModal()">🫧 مؤشر الثقة</button>
 </div>
 
 <div id="modalRoot"></div>
@@ -1636,7 +1639,7 @@ async function loadMe(passedSession = null) {
 })();
 
 // ============================================================================
-// THIQA v8.0 — 8-Tier Commission ($5–$3,000), Smart Fairness Engine (7+3),
+// THIQA FINAL — 8-Tier Commission ($5–$3,000), Smart Fairness Engine (7+3),
 // Symbolic Plans ($3 Plus / $7 Pro / $1 Pack), Transfer-Fee Policy & NDA
 // Auth Policy: Google Sign-In + Email/Password ONLY.
 // ============================================================================
@@ -1894,7 +1897,7 @@ async function openJobProposalsModal(jid, sort = "trust") {
 
 
 // ============================================================================
-// THIQA v8.0 — Frontend Security Hardening & Protection Center
+// THIQA FINAL — Frontend Security Hardening & Protection Center
 // ============================================================================
 // Clickjacking frame-busting guard
 try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (_) {}
@@ -1930,7 +1933,7 @@ function openSecurityCenterModal() {
       </div>
       <button class="btn btn-primary btn-sm" onclick="quickSecurityReport()">🚨 الإبلاغ عن نشاط مشبوه أو احتيال</button>
     </div>`;
-  openModal("مركز الحماية والأمان (THIQA v8.0)", html);
+  openModal("مركز الحماية والأمان (THIQA FINAL)", html);
 }
 
 async function quickSecurityReport() {
@@ -2022,7 +2025,7 @@ setInterval(() => {
 
 
 // ============================================================================
-// THIQA v8.2 — Merged Experience Upgrades (Same Teal/Navy Theme & Live v8.0 Core)
+// THIQA FINAL — Merged Experience Upgrades (Same Teal/Navy Theme & Live v8.0 Core)
 //   • Animated Shield Splash Screen (respects prefers-reduced-motion)
 //   • 3-Layer Smart Theme (auto = system + night 19:00–06:00 | light | dark)
 //   • Scroll Reveal Animations + Phosphor Icons 6-Card Feature Strip (AR/EN/FR)
@@ -2147,6 +2150,98 @@ renderV82Features();
 initV82Reveal();
 // Re-render features strip smoothly when language changes
 document.getElementById("langBtn")?.addEventListener("click", () => setTimeout(renderV82Features, 80));
+
+
+// ============================================================================
+// THIQA FINAL — Best-of-Pack Interactive Tools (Trust Bubble, One-Click Hire,
+// Price Oracle, KYC v2.0 6-Digit Code, Trust Moment Celebration)
+// ============================================================================
+function renderTrustBubbleSvg(score = 0, size = 44) {
+  const s = Math.max(0, Math.min(100, Number(score || 0)));
+  const col = s >= 80 ? "#C9A961" : s >= 60 ? "#0d9488" : s >= 30 ? "#d97706" : "#dc2626";
+  const r = 18, c = 2 * Math.PI * r, off = c - (s / 100) * c;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-label="Trust: ${s}/100">
+    <circle cx="22" cy="22" r="${r}" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="4"/>
+    <circle cx="22" cy="22" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"
+      stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 22 22)"/>
+    <text x="22" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="${col}">${s}</text>
+  </svg>`;
+}
+
+async function openTrustBubbleModal() {
+  if (!me || !me.id) { toast?.("سجّل دخولك لعرض مؤشر الثقة الخاص بك"); return; }
+  try {
+    const { data, error } = await db.rpc("get_trust_breakdown", { p_user: me.id });
+    if (error) throw error;
+    const d = data || { score: me.trust_score || 0, kyc: 0, orders: 0, rating: 0, clean_record: 15 };
+    openModal("🫧 مؤشر الثقة (Trust Bubble)", `
+      <div style="text-align:center;padding:8px 0">${renderTrustBubbleSvg(d.score, 96)}<div style="font-weight:800;margin-top:6px">${d.score} / 100</div></div>
+      <div class="v7-card" style="display:grid;gap:6px;font-size:13px">
+        <div>🪪 توثيق الهوية: <b>+${d.kyc}</b> / 30</div>
+        <div>✅ الصفقات المكتملة: <b>+${d.orders}</b> / 25</div>
+        <div>⭐ التقييم الحقيقي: <b>+${d.rating}</b> / 30</div>
+        <div>🛡️ سجل خالٍ من المخالفات: <b>+${d.clean_record}</b> / 15</div>
+      </div>`);
+  } catch (e) { toast?.(e?.message || "تعذر حساب المؤشر"); }
+}
+
+function openOneClickHireModal() {
+  openModal("⚡ التوظيف الفوري (One-Click Hire)", `
+    <form onsubmit="event.preventDefault();submitOneClickHire(this)" style="display:grid;gap:10px">
+      <div class="v7-note">صف طلبك بجملة واحدة، وسيرشّح لك النظام أفضل مستقل موثّق فوراً (الحد الأقصى <b>$3,000</b>).</div>
+      <textarea name="prompt" rows="3" required placeholder="مثال: أريد شعاراً احترافياً لمتجر إلكتروني مع الهوية البصرية خلال 3 أيام"></textarea>
+      <div class="field-row">
+        <input type="number" name="budget" min="5" max="3000" value="150" required placeholder="الميزانية ($)">
+        <input type="number" name="days" min="1" max="60" value="5" required placeholder="الأيام">
+      </div>
+      <button class="btn-pri" style="width:100%">⚡ إيجاد أفضل مستقل فوراً</button>
+    </form>`);
+}
+
+async function submitOneClickHire(form) {
+  if (!me || !me.id) { toast?.("سجّل دخولك أولاً"); return; }
+  try {
+    const { data, error } = await db.rpc("create_one_click_hire", {
+      p_prompt: form.prompt.value.trim(),
+      p_budget: Number(form.budget.value),
+      p_days: Number(form.days.value)
+    });
+    if (error) throw error;
+    if (data?.freelancer) {
+      triggerTrustMoment("⚡ تم ترشيح أفضل مستقل لك فوراً!");
+      openModal("تم العثور على مرشّح مطابق", `<div class="v7-card featured">
+        <b>${esc(data.freelancer.name)}</b><br>
+        <span style="font-size:12.5px">⭐ ${data.freelancer.rating_avg} • منجز: ${data.freelancer.completed_orders} • مؤشر الثقة: ${data.freelancer.trust_score}/100</span>
+        <div style="margin-top:10px"><button class="btn-pri btn-sm" onclick="closeModal();startDirectChat('${data.freelancer.id}')">بدء المحادثة المحمية</button></div>
+      </div>`);
+    } else {
+      toast?.("لا يوجد مستقل مطابق متاح الآن — يمكنك نشر مشروع مفتوح.");
+    }
+  } catch (e) { toast?.(e?.message || "تعذر إرسال الطلب"); }
+}
+
+async function openPriceOracleModal() {
+  try {
+    const { data, error } = await db.rpc("get_price_oracle", { p_category: null });
+    if (error) throw error;
+    openModal("💰 مستشار السعر العادل (Price Oracle)", `
+      <div class="v7-grid">
+        <div class="v7-card"><div class="mut">اقتصادي</div><div style="font-size:22px;font-weight:800">$${data.budget}</div></div>
+        <div class="v7-card featured"><div class="mut">عادل (الموصى به)</div><div style="font-size:22px;font-weight:800;color:#0d9488">$${data.fair}</div></div>
+        <div class="v7-card"><div class="mut">احترافي متقدّم</div><div style="font-size:22px;font-weight:800">$${data.premium}</div></div>
+      </div>
+      <div class="v7-note">${esc(data.note || ("مبني على " + data.sample_size + " صفقة مكتملة على منصة ثقة"))}</div>`);
+  } catch (e) { toast?.(e?.message || "تعذر جلب الأسعار"); }
+}
+
+function triggerTrustMoment(message) {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { toast?.(message); return; }
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;top:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0d9488,#0b132b);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:999999;box-shadow:0 12px 30px rgba(13,148,136,.4)";
+  d.textContent = "🎉 " + message;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2600);
+}
 
 </script>
 </body>
