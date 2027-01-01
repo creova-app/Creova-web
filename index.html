@@ -1115,7 +1115,11 @@ async function renderAccount() {
           <button class="btn-pri" style="width:100%">${t("login")}</button>
         </form>
         <form id="fSig" hidden onsubmit="event.preventDefault();doSignup(this)">
-          <div class="form-group"><label>${t("fullName")}</label><input type="text" name="name" required></div>
+          <div class="field-row">
+            <div class="form-group"><label>الاسم الأول *</label><input type="text" name="first_name" minlength="2" required></div>
+            <div class="form-group"><label>اسم الأب *</label><input type="text" name="father_name" minlength="2" required></div>
+          </div>
+          <div class="form-group"><label>اسم العائلة *</label><input type="text" name="family_name" minlength="2" required></div>
           <div class="form-group"><label>${t("email")}</label><input type="email" name="email" required></div>
           <div class="form-group"><label>${t("roleLbl")}</label><select name="role" id="sigRole" onchange="toggleSellerUni(this.value)"><option value="buyer">${t("buyerRole")}</option><option value="seller">${t("sellerRole")}</option></select></div>
           <div id="sellerUniZone" hidden>
@@ -1897,6 +1901,79 @@ async function quickSecurityReport() {
     toast?.(e?.message || "تعذر إرسال البلاغ");
   }
 }
+
+
+// ============================================================================
+// THIQA v8.1 — Mandatory Manual 3-Part Real Name (Google / New Accounts)
+// ============================================================================
+function openCompleteIdentityModal() {
+  const html = `
+    <div style="display:grid;gap:10px">
+      <div class="v7-note">
+        <b>تأكيد الهوية الحقيقية:</b> لا تعتمد منصة ثقة الاسم التلقائي لحساب Google أو البريد الإلكتروني. يُرجى إدخال بياناتك الشخصية يدوياً كما في الوثيقة الرسمية.
+      </div>
+      <form onsubmit="event.preventDefault();submitCompleteIdentity(this)" style="display:grid;gap:10px">
+        <div class="form-group"><label>الاسم الأول *</label><input type="text" name="first_name" minlength="2" required placeholder="مثال: أحمد"></div>
+        <div class="form-group"><label>اسم الأب *</label><input type="text" name="father_name" minlength="2" required placeholder="مثال: محمد"></div>
+        <div class="form-group"><label>اسم العائلة *</label><input type="text" name="family_name" minlength="2" required placeholder="مثال: العلي"></div>
+        <div class="form-group">
+          <label>نوع الحساب *</label>
+          <select name="role" onchange="document.getElementById('ciSellerBox').hidden = this.value !== 'seller'">
+            <option value="buyer">صاحب عمل (مشترٍ)</option>
+            <option value="seller">مستقل (بائع)</option>
+          </select>
+        </div>
+        <div id="ciSellerBox" hidden>
+          <div class="form-group"><label>اسم الجامعة *</label><input type="text" name="university_name" placeholder="اسم الجامعة"></div>
+          <div class="form-group"><label>التخصص الأكاديمي *</label><input type="text" name="major" placeholder="التخصص"></div>
+        </div>
+        <button class="btn-pri" style="width:100%">حفظ البيانات والمتابعة</button>
+      </form>
+    </div>`;
+  openModal("استكمال البيانات الشخصية", html);
+}
+
+async function submitCompleteIdentity(form) {
+  try {
+    const fn = form.first_name.value.trim();
+    const fa = form.father_name.value.trim();
+    const ln = form.family_name.value.trim();
+    const role = form.role.value;
+    const uni = form.university_name?.value.trim() || null;
+    const major = form.major?.value.trim() || null;
+    const { data, error } = await db.rpc("complete_real_identity", {
+      p_first_name: fn,
+      p_father_name: fa,
+      p_family_name: ln,
+      p_role: role,
+      p_university_name: uni,
+      p_major: major
+    });
+    if (error) throw error;
+    if (typeof me === "object" && me) {
+      me.first_name = fn;
+      me.father_name = fa;
+      me.family_name = ln;
+      me.name = data?.name || `${fn} ${fa} ${ln}`;
+      me.role = role;
+      me.profile_completed = true;
+    }
+    toast?.("تم حفظ بياناتك الشخصية بنجاح ✅");
+    closeModal();
+    if (typeof nav === "function") nav("me");
+  } catch (e) {
+    toast?.(e?.message || "تعذر حفظ البيانات");
+  }
+}
+
+// Automatically prompt user if signed in with incomplete manual identity
+setInterval(() => {
+  try {
+    if (typeof me === "object" && me && me.id && me.profile_completed === false && !$("modalRoot")?.innerHTML.trim()) {
+      openCompleteIdentityModal();
+    }
+  } catch (_) {}
+}, 1800);
 
 </script>
 </body>
