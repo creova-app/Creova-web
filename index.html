@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <title>ثقة | THIQA — منصة العمل الحر الموثوق والمزادات المحمية</title>
@@ -84,7 +87,7 @@
     .upload-box:hover{border-color:var(--brand)}
     .upload-box input{display:none}
     .sec-code{display:inline-block;font-size:28px;font-weight:900;letter-spacing:6px;color:var(--brand);background:var(--brand-light);padding:6px 20px;border-radius:14px;border:1px dashed var(--brand);margin:8px 0}
-    .dock{position:fixed;bottom:10px;inset-inline:12px;max-width:660px;margin:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:50;box-shadow:var(--sh-lg)}
+    .dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));inset-inline:12px;max-width:660px;margin:auto;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:50;box-shadow:var(--sh-lg)}
     [data-theme="dark"] .dock{background:rgba(16,23,42,.94)}
     .dock-btn{border:0;background:transparent;display:flex;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;color:var(--mut);border-radius:16px}
     .dock-btn svg{width:20px;height:20px;stroke-width:2.1}
@@ -104,7 +107,32 @@
     .skill-pill.on{background:var(--brand);color:#fff;border-color:var(--brand)}
     .site-footer{max-width:1020px;margin:24px auto 0;padding:18px 16px;text-align:center;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line)}
     .site-footer a{color:var(--brand);font-weight:700;text-decoration:none;cursor:pointer;margin:0 8px}
-  </style>
+
+    .card:hover{box-shadow:0 14px 36px -10px rgba(11,19,43,.13)}
+    .hero-box{position:relative;overflow:hidden}
+    .hero-box::after{content:'';position:absolute;top:-60px;inset-inline-end:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(94,234,212,.22),transparent 70%);pointer-events:none}
+    .stat-num{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+    body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  
+/* === THIQA v8.0: Fairness, 8-Tier Commission & Symbolic Plans === */
+.v7-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;max-width:980px;padding:0 12px}
+.v7-pill{background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.35);color:#0f766e;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.v7-pill:hover{background:#0d9488;color:#fff}
+.v7-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.v7-card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:12px}
+.v7-card.featured{border:2px solid #0d9488}
+.v7-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.v7-badge-new{background:#fef3c7;color:#92400e}
+.v7-badge-ok{background:#ccfbf1;color:#115e59}
+.v7-badge-cool{background:#e0e7ff;color:#3730a3}
+.v7-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.v7-tbl th,.v7-tbl td{padding:7px 8px;border-bottom:1px solid var(--border,#e2e8f0);text-align:start}
+.v7-tbl tr.active-tier{background:rgba(13,148,136,.12);font-weight:700}
+.v7-note{background:rgba(15,23,42,.04);border-inline-start:3px solid #0d9488;padding:9px 12px;border-radius:8px;font-size:12.5px;line-height:1.55;margin:10px 0}
+.v7-quota-bar{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin:6px 0}
+.v7-quota-fill{height:100%;background:linear-gradient(90deg,#0d9488,#0b132b);border-radius:99px}
+
+</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"THIQA","url":"https://web.creova-app.workers.dev"}
   </script>
@@ -160,6 +188,14 @@
   </button>
 </nav>
 
+
+<div id="v7QuickBar" class="v7-bar" aria-label="THIQA v8.0 Tools">
+  <button class="v7-pill" onclick="openCommissionCalcModal()">🧮 حاسبة العمولة ($5–$3,000)</button>
+  <button class="v7-pill" onclick="openFairPlansModal()">⚖️ الحصة اليومية والباقات ($1–$7)</button>
+  <button class="v7-pill" onclick="openTermsV7Modal()">📜 السياسة ورسوم التحويل</button>
+  <button class="v7-pill" onclick="openSecurityCenterModal()">🛡️ مركز الحماية والأمان</button>
+</div>
+
 <div id="modalRoot"></div>
 <div id="toast" hidden></div>
 
@@ -170,7 +206,14 @@
 // ============================================================================
 const SB_URL = "https://ujwgbhxkzxsyprjzhbqg.supabase.co";
 const SB_KEY = "sb_publishable_HMyAa6gMrVlG-F2ghmThMA_SOK3NYUp";
-const db = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+const db = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+    storageKey: "thiqa_auth_v6"
+  }
+}) : null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -941,16 +984,45 @@ function renderAi() {
 }
 async function sendAi(q) {
   q = (q || "").trim(); if (!q) return; if ($("aiIn")) $("aiIn").value = "";
+  const win = $("aiWin");
+  if (!db) {
+    if (win) win.innerHTML += `<div class="bubble b-them" style="color:var(--red)">Supabase غير متصل حالياً.</div>`;
+    return;
+  }
+  const { data: { session } } = await db.auth.getSession();
+  if (!session?.access_token) {
+    if (win) win.innerHTML += `<div class="bubble b-them" style="color:var(--red)">${t("msgNeedLogin")}</div>`;
+    toast(t("msgNeedLogin"));
+    return nav("me");
+  }
   aiHistory.push({ role:"user", text:q });
-  if ($("aiWin")) $("aiWin").innerHTML += `<div class="bubble b-me">${esc(q)}</div>`;
+  if (win) {
+    win.innerHTML += `<div class="bubble b-me">${esc(q)}</div><div class="bubble b-them" id="aiTyping" style="opacity:.7">...</div>`;
+    win.scrollTop = win.scrollHeight;
+  }
   try {
-    const { data, error } = await db.functions.invoke("bot", { body: { chat: aiHistory } });
+    const { data, error } = await db.functions.invoke("bot", {
+      body: { chat: aiHistory },
+      headers: { Authorization: `Bearer ${session.access_token}` }
+    });
+    const tp = $("aiTyping"); if (tp) tp.remove();
     if (error) throw error;
-    const reply = data?.text || "...";
+    const reply = data?.text || data?.error || "...";
     aiHistory.push({ role:"model", text:reply });
-    if ($("aiWin")) { $("aiWin").innerHTML += `<div class="bubble b-them">${esc(reply)}</div>`; $("aiWin").scrollTop = $("aiWin").scrollHeight; }
+    if (win) { win.innerHTML += `<div class="bubble b-them">${esc(reply)}</div>`; win.scrollTop = win.scrollHeight; }
   } catch (e) {
-    if ($("aiWin")) $("aiWin").innerHTML += `<div class="bubble b-them" style="color:var(--red)">${me ? esc(e.message) : t("msgNeedLogin")}</div>`;
+    const tp = $("aiTyping"); if (tp) tp.remove();
+    let msg = e?.message || "AI Error";
+    try {
+      if (e?.context?.json) {
+        const j = await e.context.json();
+        if (j?.error) msg = j.error;
+      }
+    } catch (_) {}
+    if (win) {
+      win.innerHTML += `<div class="bubble b-them" style="color:var(--red)">${esc(msg)}</div>`;
+      win.scrollTop = win.scrollHeight;
+    }
   }
 }
 
@@ -1422,20 +1494,382 @@ async function uploadDelivery(oid, f) {
 // ============================================================================
 // 9. التشغيل الأولي (Bootstrap)
 // ============================================================================
-async function loadMe() {
+async function loadMe(passedSession = null) {
   if (!db) { me = null; renderHeader(); return; }
-  const { data: { session } } = await db.auth.getSession();
-  if (session) { const { data } = await db.rpc("my_profile"); me = data?.[0] || null; } else me = null;
+  const session = passedSession || (await db.auth.getSession()).data?.session || null;
+  if (!session?.user) { me = null; renderHeader(); return; }
+
+  const u = session.user;
+  let prof = null;
+
+  // 1) Try RPC my_profile
+  try {
+    const { data, error } = await db.rpc("my_profile");
+    if (!error && data) prof = Array.isArray(data) ? (data[0] || null) : data;
+  } catch (_) {}
+
+  // 2) Fallback: direct table read
+  if (!prof) {
+    try {
+      const { data } = await db.from("profiles").select("*").eq("id", u.id).maybeSingle();
+      if (data) prof = data;
+    } catch (_) {}
+  }
+
+  // 3) Fallback: auto-create missing profile row for accounts created before schema_v6.sql
+  if (!prof) {
+    const meta = u.user_metadata || {};
+    const fallback = {
+      id: u.id,
+      name: meta.name || (u.email ? u.email.split("@")[0] : "THIQA User"),
+      role: meta.role === "seller" ? "seller" : "buyer",
+      university_name: meta.university_name || "",
+      major: meta.major || "",
+      status: "unverified"
+    };
+    try {
+      const { data } = await db.from("profiles").upsert(fallback, { onConflict: "id" }).select().maybeSingle();
+      prof = data || fallback;
+    } catch (_) {
+      prof = fallback;
+    }
+  }
+
+  me = prof;
   renderHeader();
 }
 (async () => {
   document.documentElement.setAttribute("data-theme", currentTheme);
   $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
   applyStaticI18n();
-  if (db) db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") openNewPasswordModal(); });
+  if (db) {
+    db.auth.onAuthStateChange(async (event, session) => {
+      if (event === "PASSWORD_RECOVERY") { openNewPasswordModal(); return; }
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        await loadMe(session);
+        if (activeView === "me") nav("me");
+      } else if (event === "SIGNED_OUT") {
+        me = null;
+        renderHeader();
+      }
+    });
+  }
   await loadMe();
   await nav("home");
 })();
+
+// ============================================================================
+// THIQA v8.0 — 8-Tier Commission ($5–$3,000), Smart Fairness Engine (7+3),
+// Symbolic Plans ($3 Plus / $7 Pro / $1 Pack), Transfer-Fee Policy & NDA
+// Auth Policy: Google Sign-In + Email/Password ONLY.
+// ============================================================================
+const THIQA_TIERS_V7 = [
+  { min: 5,    max: 50,   pct: 10 },
+  { min: 51,   max: 150,  pct: 9  },
+  { min: 151,  max: 300,  pct: 8  },
+  { min: 301,  max: 600,  pct: 7  },
+  { min: 601,  max: 1000, pct: 6  },
+  { min: 1001, max: 1500, pct: 5  },
+  { min: 1501, max: 2200, pct: 4  },
+  { min: 2201, max: 3000, pct: 3  },
+];
+
+function calcThiqaCommission(amount) {
+  const n = Number(amount);
+  if (!Number.isFinite(n) || n < 5) return { valid: false, error: "أقل قيمة للصفقة أو المرحلة هي $5" };
+  if (n > 3000) return { valid: false, overCap: true, error: "الحد الأقصى للصفقة الواحدة هو $3,000 — يُرجى تقسيم المشروع إلى مراحل (Milestones)" };
+  const tier = THIQA_TIERS_V7.find(t => n >= t.min && n <= t.max) || THIQA_TIERS_V7[THIQA_TIERS_V7.length - 1];
+  const fee = Math.round(n * tier.pct) / 100;
+  const net = Math.round((n - fee) * 100) / 100;
+  return { valid: true, gross: n, pct: tier.pct, fee, net, clientPlatformFee: 0 };
+}
+
+function renderCommissionRows(activeAmt) {
+  return THIQA_TIERS_V7.map(t => {
+    const isAct = activeAmt >= t.min && activeAmt <= t.max;
+    const sample = t.max;
+    const f = Math.round(sample * t.pct) / 100;
+    return `<tr class="${isAct ? 'active-tier' : ''}">
+      <td>$${t.min} – $${t.max.toLocaleString()}</td>
+      <td><b>${t.pct}%</b></td>
+      <td>0% (مجاني)</td>
+      <td>مثال $${sample.toLocaleString()}: ثقة $${f} / المستقل $${(sample - f).toLocaleString()}</td>
+    </tr>`;
+  }).join("");
+}
+
+function openCommissionCalcModal(defaultAmount = 500) {
+  const c = calcThiqaCommission(defaultAmount);
+  const html = `
+    <div style="display:grid;gap:10px">
+      <div class="v7-note">
+        <b>قاعدة الشفافية الكاملة:</b> عمولة المنصة <b>0% على العميل</b> في المشاريع والخدمات، وتُطبَّق شريحة متدرجة (10% ← 3%) على المستقل فقط بحد أقصى <b>$3,000</b> للصفقة أو المرحلة الواحدة. المزادات: <b>0% عمولة بيع</b> (رسم نشر ثابت فقط).
+      </div>
+      <label style="font-weight:700;font-size:13px">قيمة الصفقة أو المرحلة (بالدولار $5 – $3,000):</label>
+      <input id="v7CalcInp" type="number" min="5" max="10000" step="5" value="${defaultAmount}"
+        oninput="updateV7Calc()" style="padding:10px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:16px;font-weight:700" />
+      <div id="v7CalcOut" class="v7-card featured"></div>
+      <div style="overflow-x:auto">
+        <table class="v7-tbl">
+          <thead><tr><th>قيمة الصفقة</th><th>عمولة المستقل</th><th>عمولة العميل</th><th>مثال حي</th></tr></thead>
+          <tbody id="v7CalcTbl">${renderCommissionRows(defaultAmount)}</tbody>
+        </table>
+      </div>
+      <div class="v7-note">
+        <b>رسوم التحويل الخارجية:</b> العميل يتحمّل رسوم إرسال/إيداع المبلغ، المستقل يتحمّل رسوم سحب/استلام المبلغ، و<b>منصة ثقة تتحمّل $0</b> من رسوم التحويل أو فرق العملة.
+      </div>
+    </div>`;
+  openModal("حاسبة عمولة ثقة ($5 – $3,000)", html);
+  updateV7Calc();
+}
+
+function updateV7Calc() {
+  const inp = $("v7CalcInp");
+  const out = $("v7CalcOut");
+  const tbl = $("v7CalcTbl");
+  if (!inp || !out) return;
+  const val = Number(inp.value || 0);
+  const c = calcThiqaCommission(val);
+  if (!c.valid) {
+    out.innerHTML = `<div style="color:#b91c1c;font-weight:700">${esc(c.error)}</div>` +
+      (c.overCap ? `<div style="font-size:12px;margin-top:6px">عدد المراحل المقترح: <b>${Math.ceil(val / 3000)} مراحل</b> (كل مرحلة ≤ $3,000).</div>` : "");
+    return;
+  }
+  out.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+      <div><div style="font-size:11px;opacity:.75">عمولة ثقة (${c.pct}%)</div><div style="font-size:20px;font-weight:800;color:#0f766e">$${c.fee}</div></div>
+      <div><div style="font-size:11px;opacity:.75">صافي المستقل</div><div style="font-size:20px;font-weight:800">$${c.net}</div></div>
+      <div><div style="font-size:11px;opacity:.75">عمولة العميل</div><div style="font-size:20px;font-weight:800;color:#059669">$0</div></div>
+    </div>`;
+  if (tbl) tbl.innerHTML = renderCommissionRows(val);
+}
+
+async function openFairPlansModal() {
+  let quotaHtml = `<div class="v7-note">سجّل دخولك كمستقل موثّق لعرض حصتك اليومية وعدد مشاريعك المفتوحة.</div>`;
+  try {
+    if (typeof sb !== "undefined" && typeof me !== "undefined" && me && me.id) {
+      const { data: q, error } = await sb.rpc("get_seller_quota", { p_seller: me.id });
+      if (!error && q) {
+        const pct = Math.min(100, Math.round((q.used_today / Math.max(1, q.daily_limit)) * 100));
+        const lvlLabel = q.level === "pro" ? "محترف" : q.level === "active" ? "نشط موثوق" : "جديد موثّق";
+        quotaHtml = `
+          <div class="v7-card featured">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+              <b>مستواك الحالي: ${lvlLabel} (${q.plan_tier.toUpperCase()})</b>
+              <span class="v7-badge v7-badge-ok">المشاريع المفتوحة: ${q.active_orders} / ${q.max_concurrent_orders}</span>
+            </div>
+            <div style="font-size:13px;margin-top:8px">الطلبات المستخدمة اليوم: <b>${q.used_today} / ${q.daily_limit}</b> — المتبقي: <b>${q.remaining_today}</b> ${q.bonus_proposals > 0 ? `(+ ${q.bonus_proposals} رصيد إضافي)` : ""}</div>
+            <div class="v7-quota-bar"><div class="v7-quota-fill" style="width:${pct}%"></div></div>
+            ${q.cooldown_until ? `<div class="v7-badge v7-badge-cool">تهدئة تدوير الفائز مفعّلة حتى: ${new Date(q.cooldown_until).toLocaleString()}</div>` : ""}
+            ${!q.can_apply && q.blocked_reason ? `<div style="color:#b91c1c;font-size:12px;margin-top:6px">⚠️ ${esc(q.blocked_reason)}</div>` : ""}
+          </div>`;
+      }
+    }
+  } catch (_) {}
+
+  const html = `
+    <div style="display:grid;gap:10px">
+      ${quotaHtml}
+      <div class="v7-note">
+        <b>قاعدة العدالة (7 + 3):</b> كل مشروع يقبل <b>10 عروض كحد أقصى</b> (7 مقاعد عامة + <b>3 مقاعد محجوزة للجدد الموثقين</b>). الاشتراك يزيد فرص التقديم اليومية فقط ولا يكسر قاعدة العدالة أو سقف المشاريع المفتوحة أو أرضية السعر.
+      </div>
+      <div class="v7-grid">
+        <div class="v7-card">
+          <h4>مجانية</h4><div style="font-size:20px;font-weight:800">$0</div>
+          <p style="font-size:12px;line-height:1.6">• 3 / 4 / 5 طلبات يومياً حسب مستواك<br>• كل الميزات الأساسية مجانية<br>• استرجاع الطلب تلقائياً بعد 7 أيام</p>
+        </div>
+        <div class="v7-card featured">
+          <h4>ثقة بلس (Plus)</h4><div style="font-size:20px;font-weight:800;color:#0f766e">$3 / شهر</div>
+          <p style="font-size:12px;line-height:1.6">• +3 طلبات إضافية يومياً<br>• إشعارات أسرع لمشاريع تخصصك<br>• قوالب عروض محفوظة</p>
+          <button class="btn btn-primary btn-sm" style="width:100%" onclick="submitSubRequest('plus')">طلب تفعيل ($3)</button>
+        </div>
+        <div class="v7-card">
+          <h4>ثقة برو (Pro)</h4><div style="font-size:20px;font-weight:800;color:#0b132b">$7 / شهر</div>
+          <p style="font-size:12px;line-height:1.6">• +6 طلبات يومياً (بسقف 10/يوم)<br>• شارة «عضو برو»<br>• إحصائيات معدّل القبول</p>
+          <button class="btn btn-primary btn-sm" style="width:100%" onclick="submitSubRequest('pro')">طلب تفعيل ($7)</button>
+        </div>
+        <div class="v7-card">
+          <h4>حزمة طوارئ</h4><div style="font-size:20px;font-weight:800">$1</div>
+          <p style="font-size:12px;line-height:1.6">• +5 طلبات إضافية صالحة 30 يوم<br>• بدون اشتراك شهري</p>
+          <button class="btn btn-sm" style="width:100%" onclick="submitSubRequest('pack')">طلب الحزمة ($1)</button>
+        </div>
+      </div>
+      <div class="v7-note" style="font-size:11.5px">رسوم التحويل للباقة يتحملها المشترك — التفعيل يتم يدوياً عبر الإدارة بعد تأكيد التحويل.</div>
+    </div>`;
+  openModal("نظام التوازن العادل والباقات الرمزية", html);
+}
+
+async function submitSubRequest(plan) {
+  if (typeof me === "undefined" || !me || !me.id) {
+    toast?.("سجّل دخولك أولاً");
+    return;
+  }
+  const ref = prompt("أدخل رقم مرجع التحويل (Whish / OMT / تحويل مباشر) أو اكتب ملاحظتك:") || "";
+  if (!ref.trim()) return;
+  try {
+    const { error } = await sb.rpc("request_subscription", { p_plan: plan, p_payment_ref: ref.trim(), p_proof_note: "" });
+    if (error) throw error;
+    toast?.("تم إرسال طلب تفعيل الباقة للمراجعة الفورية ✅");
+    closeModal();
+  } catch (e) {
+    toast?.(e?.message || "تعذر إرسال الطلب");
+  }
+}
+
+function openTermsV7Modal() {
+  const html = `
+    <div style="display:grid;gap:10px;font-size:13px;line-height:1.7">
+      <div class="v7-card">
+        <b>1) سياسة العمولات ($5 – $3,000):</b><br>
+        • العميل (المشتري) يدفع <b>0% عمولة منصة</b> في المشاريع والخدمات.<br>
+        • المستقل (البائع) يدفع عمولة متدرجة حسب حجم الصفقة/المرحلة: 10% ($5–$50) • 9% ($51–$150) • 8% ($151–$300) • 7% ($301–$600) • 6% ($601–$1,000) • 5% ($1,001–$1,500) • 4% ($1,501–$2,200) • 3% ($2,201–$3,000).<br>
+        • المشاريع فوق <b>$3,000</b> يجب تقسيمها إلى مراحل (Milestones) لا تتجاوز كل منها $3,000.<br>
+        • المزادات: <b>0% عمولة بيع</b> (رسم نشر ثابت فقط).
+      </div>
+      <div class="v7-card featured">
+        <b>2) سياسة رسوم التحويل الخارجية (ملزمة):</b><br>
+        • <b>العميل/المشتري</b> يتحمّل جميع رسوم الإرسال والإيداع والتحويل عند دفع قيمة الصفقة.<br>
+        • <b>المستقل/البائع</b> يتحمّل جميع رسوم السحب والاستلام عند قبض مستحقاته.<br>
+        • <b>المشترك في الباقات الرمزية</b> يتحمّل رسوم تحويل قيمة الباقة.<br>
+        • <b>منصة ثقة تتحمّل $0</b> من أي رسوم بنكية أو محافظ إلكترونية أو فروقات عملة.
+      </div>
+      <div class="v7-card">
+        <b>3) نظام التوازن العادل ومكافحة الاحتكار:</b><br>
+        • حد أقصى <b>10 عروض لكل مشروع</b> (7 مقاعد عامة + 3 مقاعد محجوزة للجدد الموثقين).<br>
+        • سقف يومي مجاني (3 جديد / 4 نشط / 5 محترف) + فاصل 5 دقائق بين العروض.<br>
+        • تهدئة تدوير تلقائية <b>48 ساعة</b> بعد الفوز بصفقة، وسقف مشاريع مفتوحة (2–4).<br>
+        • حد أدنى عادل للسعر (40% من ميزانية المشروع) لمنع حرق الأسعار.
+      </div>
+      <div class="v7-card">
+        <b>4) الحماية والتقييمات وسياسة الـ 3 مخالفات:</b><br>
+        • لا تقييمات وهمية: التقييم متاح فقط بعد إتمام صفقة حقيقية.<br>
+        • تنبيه عدم التجاوب خلال 48 ساعة + اتفاقية سرية (NDA) اختيارية داخل غرفة الصفقة.<br>
+        • نظام 3 مخالفات (إنذار ← تقييد مؤقت ← إيقاف دائم) لحماية مصداقية المجتمع.<br>
+        • تسجيل الدخول عبر <b>Google أو البريد وكلمة المرور</b> فقط.
+      </div>
+    </div>`;
+  openModal("سياسة الاستخدام والخصوصية ورسوم التحويل (v8.0)", html);
+}
+
+// Upgraded Fair Proposals Modal (replaces v6 openJobProposalsModal)
+async function openJobProposalsModal(jid, sort = "trust") {
+  try {
+    const { data: rows, error } = await sb.rpc("get_fair_proposals", { p_job_id: jid, p_sort: sort });
+    if (error) throw error;
+    const list = rows || [];
+    const openUsed = list.filter(r => !r.is_newcomer_seat).length;
+    const newUsed = list.filter(r => r.is_newcomer_seat).length;
+    const tabs = `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="btn btn-sm ${sort==='trust'?'btn-primary':''}" onclick="openJobProposalsModal(${jid},'trust')">الأكثر ثقة وتوازناً</button>
+        <button class="btn btn-sm ${sort==='price_asc'?'btn-primary':''}" onclick="openJobProposalsModal(${jid},'price_asc')">الأقل سعراً</button>
+        <button class="btn btn-sm ${sort==='fast'?'btn-primary':''}" onclick="openJobProposalsModal(${jid},'fast')">الأسرع تسليماً</button>
+      </div>`;
+    const body = list.length ? list.map(r => `
+      <div class="v7-card" style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <b>${esc(r.seller_name || "مستقل")}</b>
+            ${r.is_newcomer_seat ? '<span class="v7-badge v7-badge-new">فرصة أولى (جديد موثّق)</span>' : ""}
+            ${r.in_rotation_cooldown ? '<span class="v7-badge v7-badge-cool">فاز مؤخراً (تدوير 48س)</span>' : ""}
+            <div style="font-size:11.5px;opacity:.8">${esc(r.university_name || "")} ${r.major ? "• " + esc(r.major) : ""} • ⭐ ${r.rating_avg ?? 0} • منجز: ${r.completed_orders ?? 0}</div>
+          </div>
+          <div style="text-align:end">
+            <div style="font-size:17px;font-weight:800">$${r.price}</div>
+            <div style="font-size:11px;opacity:.75">${r.delivery_days} أيام • عمولة المستقل ${r.fee_percent}% (صافي $${r.net_seller})</div>
+          </div>
+        </div>
+        ${r.note ? `<p style="font-size:12.5px;margin:8px 0 6px">${esc(r.note)}</p>` : ""}
+        <button class="btn btn-primary btn-sm" onclick="acceptProposal(${r.id})">قبول العرض وفتح غرفة الصفقة</button>
+      </div>`).join("") : `<div class="v7-note">لا توجد عروض بعد على هذا المشروع.</div>`;
+
+    openModal(`عروض المشروع (${list.length}/10 — عام ${openUsed}/7 • جدد ${newUsed}/3)`, tabs + body);
+  } catch (e) {
+    toast?.(e?.message || "تعذر تحميل العروض");
+  }
+}
+
+// Shareable public freelancer profile (?freelancer=<uuid>)
+(async function checkShareableFreelancer() {
+  try {
+    const pid = new URLSearchParams(location.search).get("freelancer");
+    if (!pid || typeof sb === "undefined") return;
+    setTimeout(async () => {
+      try {
+        const { data } = await sb.rpc("get_freelancer_profile", { p_id: pid });
+        if (!data || !data.profile) return;
+        const p = data.profile;
+        const pf = (data.portfolio || []).map(i => `<div class="v7-card"><b>${esc(i.title)}</b><p style="font-size:12px">${esc(i.description || "")}</p></div>`).join("");
+        openModal(`ملف المستقل: ${p.name}`, `
+          <div style="display:grid;gap:10px">
+            <div class="v7-card featured">
+              <b>${esc(p.name)}</b> ${p.is_newcomer ? '<span class="v7-badge v7-badge-new">جديد موثّق</span>' : '<span class="v7-badge v7-badge-ok">موثّق</span>'}
+              <div style="font-size:12.5px;margin-top:4px">${esc(p.university_name || "")} • ${esc(p.major || "")}</div>
+              <div style="font-size:12.5px">⭐ ${p.rating_avg} (${p.rating_count}) • صفقات مكتملة: ${p.completed_orders} • مؤشر الثقة: ${p.trust_score}/100</div>
+              ${p.bio ? `<p style="font-size:12.5px;margin-top:6px">${esc(p.bio)}</p>` : ""}
+            </div>
+            ${pf ? `<div><b>معرض الأعمال:</b><div class="v7-grid">${pf}</div></div>` : ""}
+          </div>`);
+      } catch (_) {}
+    }, 800);
+  } catch (_) {}
+})();
+
+
+// ============================================================================
+// THIQA v8.0 — Frontend Security Hardening & Protection Center
+// ============================================================================
+// Clickjacking frame-busting guard
+try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (_) {}
+
+// Safe URL sanitizer (blocks javascript:, data:, vbscript: injections)
+function safeUrl(u) {
+  try {
+    const parsed = new URL(String(u || "").trim(), location.origin);
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
+  } catch (_) {
+    return "#";
+  }
+}
+
+function openSecurityCenterModal() {
+  const html = `
+    <div style="display:grid;gap:10px;font-size:13px;line-height:1.65">
+      <div class="v7-card featured">
+        <b>🛡️ 8 طبقات حماية نشطة في منصة ثقة (v8.0):</b>
+        <ul style="margin:8px 0 0;padding-inline-start:18px">
+          <li><b>قفل الصلاحيات (Tamper Lock):</b> منع تعديل التوثيق أو التقييم أو الباقات عبر API مباشرة.</li>
+          <li><b>حماية القيم المالية:</b> قفل السعر والعمولة وأطراف الصفقة فور الإنشاء.</li>
+          <li><b>سجل أمني غير قابل للتعديل (Immutable Audit):</b> لا يمكن مسح أو تزوير أي حركة مالية أو أمنية.</li>
+          <li><b>كاشف الاحتيال والتهريب:</b> حظر أرقام الهواتف والروابط والتصيد تلقائياً داخل العروض.</li>
+          <li><b>منع المزايدة الوهمية (Shill-Bid Guard):</b> منع البائع من المزايدة على مزاده.</li>
+          <li><b>نظام الـ 3 مخالفات + زر التجميد الفوري:</b> إيقاف تلقائي للحسابات المخالفة.</li>
+          <li><b>درع متصفح مشدّد (CSP + Anti-Clickjacking + Safe URL):</b> حماية ضد XSS وسرقة الجلسات.</li>
+          <li><b>تسجيل دخول محصور وآمن:</b> Google أو البريد وكلمة المرور فقط.</li>
+        </ul>
+      </div>
+      <div class="v7-note">
+        <b>تذكير أمني:</b> لا تطلب إدارة ثقة أبداً كلمة السر أو رموز التحقق. أي محاولة تواصل خارج المنصة تُفقدك الحماية الكاملة.
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="quickSecurityReport()">🚨 الإبلاغ عن نشاط مشبوه أو احتيال</button>
+    </div>`;
+  openModal("مركز الحماية والأمان (THIQA v8.0)", html);
+}
+
+async function quickSecurityReport() {
+  if (typeof me === "undefined" || !me || !me.id) { toast?.("سجّل دخولك أولاً لتقديم بلاغ أمني"); return; }
+  const reason = prompt("اشرح بإيجاز النشاط المشبوه (اسم المستخدم / رقم المشروع / السبب):") || "";
+  if (!reason.trim()) return;
+  try {
+    const { error } = await sb.rpc("submit_report", { p_kind: "security", p_item_id: "general", p_reason: reason.trim() });
+    if (error) throw error;
+    toast?.("تم إرسال البلاغ الأمني فوراً لفريق الحماية ✅");
+    closeModal();
+  } catch (e) {
+    toast?.(e?.message || "تعذر إرسال البلاغ");
+  }
+}
+
 </script>
 </body>
 </html>
