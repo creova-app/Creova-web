@@ -1,253 +1,856 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ثقة | THIQA</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E40AF">
+<title>THIQA — ثقة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet">
+<link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" rel="stylesheet">
+
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#0b1f33;--em:#0f9d8a;--gold:#e9b44c}
-.dark{--bg:#081521;--card:#102437;--ink:#eef5f8}
-*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-header,main{max-width:900px;margin:auto;padding:16px}header{display:flex;gap:8px;align-items:center}header b{font-size:24px;margin-inline-end:auto}
-.card{background:var(--card);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px #0001}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #8886;background:var(--card);color:var(--ink);font:inherit}
-input[type=checkbox]{width:auto}button{padding:10px 18px;border:0;border-radius:99px;background:var(--em);color:#fff;font:inherit;cursor:pointer}
-button:disabled{opacity:.5}.alt{background:transparent;color:var(--em);border:1px solid var(--em)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.row{display:flex;gap:8px;align-items:center}
-i[class*=ph-]{color:var(--em);font-size:1.4em;vertical-align:middle}.gold{color:var(--gold);font-weight:700}
-.hidden{display:none!important}meter{width:100%}canvas{border:2px dashed var(--em);border-radius:12px;background:#fff;width:100%;touch-action:none}
-dialog{border:0;border-radius:18px;max-width:520px;width:94%;background:var(--card);color:var(--ink)}
-#toast{position:fixed;bottom:16px;inset-inline:16px;background:var(--ink);color:var(--bg);padding:12px;border-radius:12px;z-index:9}
-.confetti{position:fixed;top:-20px;width:9px;height:14px;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* ============================================
+   THIQA DESIGN SYSTEM — v2.0
+   ============================================ */
+:root {
+  /* Light Theme */
+  --bg: #FAF7F0;
+  --surface: #FFFFFF;
+  --surface-2: #F5F1E8;
+  --surface-3: #EFEADE;
+  --ink: #0F172A;
+  --ink-2: #475569;
+  --ink-3: #94A3B8;
+  --primary: #1E40AF;
+  --primary-hover: #1E3A8A;
+  --primary-soft: #DBEAFE;
+  --primary-text: #FFFFFF;
+  --gold: #C9A961;
+  --gold-hover: #B8944D;
+  --gold-soft: #F3E7C9;
+  --gold-text: #7A5F1F;
+  --border: #E5E0D2;
+  --border-2: #CBD5E1;
+  --border-strong: #94A3B8;
+  --success: #059669;
+  --success-soft: #D1FAE5;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.06);
+  --shadow-md: 0 4px 12px rgba(15,23,42,0.08);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,0.12);
+  --shadow-xl: 0 24px 64px rgba(15,23,42,0.18);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', 'IBM Plex Sans Arabic', Georgia, serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --header-h: 68px;
+  --container: 1280px;
+}
+
+[data-theme="dark"] {
+  --bg: #0A0E1A;
+  --surface: #121826;
+  --surface-2: #1A2332;
+  --surface-3: #232E42;
+  --ink: #F1F5F9;
+  --ink-2: #CBD5E1;
+  --ink-3: #64748B;
+  --primary: #3B82F6;
+  --primary-hover: #60A5FA;
+  --primary-soft: #1E3A8A;
+  --primary-text: #FFFFFF;
+  --gold: #D4B775;
+  --gold-hover: #E5C889;
+  --gold-soft: #3B3220;
+  --gold-text: #D4B775;
+  --border: #1E293B;
+  --border-2: #334155;
+  --border-strong: #475569;
+  --success: #10B981;
+  --success-soft: #064E3B;
+  --warning: #F59E0B;
+  --warning-soft: #451A03;
+  --danger: #EF4444;
+  --danger-soft: #450A0A;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,0.6);
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+  min-height: 100vh;
+}
+html[lang="ar"] body { font-family: var(--font-arabic); }
+img, svg, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: transparent; }
+input, textarea, select { font: inherit; }
+
+/* ============================================
+   SPLASH
+   ============================================ */
+.splash {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 9999;
+  transition: opacity 500ms ease, visibility 500ms ease;
+}
+.splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-logo { width: 88px; height: 88px; }
+.splash-logo path, .splash-logo circle { stroke: var(--gold); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.splash-logo path:nth-child(2) { animation-delay: 0.35s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.splash-text {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0;
+  animation: fadeIn 600ms 1s forwards;
+  letter-spacing: 0.02em;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  transition: background var(--transition), border-color var(--transition);
+}
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: var(--header-h);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: transform var(--transition-fast);
+}
+.brand:hover { transform: scale(1.02); }
+.brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+.brand-mark .shield { stroke: var(--gold); fill: color-mix(in srgb, var(--gold) 12%, transparent); stroke-width: 2.5; }
+.brand-mark .check { stroke: var(--gold); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.nav { display: flex; gap: 2px; margin-inline-start: auto; }
+.nav a {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+
+.actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  transition: all var(--transition-fast);
+}
+.icon-btn:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-2); }
+.icon-btn:active { transform: scale(0.95); }
+
+.lang-btn { width: auto; padding: 0 12px; font-weight: 600; font-size: 13px; letter-spacing: 0.05em; }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.btn-primary:hover { background: var(--primary-hover); box-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 40%, transparent); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-2);
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); background: var(--surface); }
+.btn-gold { background: var(--gold); color: #1A1A1A; }
+.btn-gold:hover { background: var(--gold-hover); }
+.btn-ghost { color: var(--ink-2); }
+.btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+.btn-lg { padding: 14px 26px; font-size: 16px; }
+.btn-sm { padding: 8px 14px; font-size: 13px; }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 88px 24px 72px;
+  text-align: center;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gold) 8%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.6;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--gold-soft);
+  color: var(--gold-text);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 28px;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.hero-badge i { font-size: 15px; }
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 6.5vw, 84px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+html[lang="ar"] .hero h1 {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.hero h1 .accent {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 700;
+}
+html[lang="ar"] .hero h1 .accent { font-style: normal; }
+
+.hero-sub {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--ink-2);
+  max-width: 660px;
+  margin: 0 auto 36px;
+  line-height: 1.65;
+}
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat { text-align: center; }
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 8px;
+  display: block;
+  font-weight: 500;
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.section {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 88px 24px;
+}
+.section-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+  line-height: 1.15;
+}
+html[lang="ar"] .section-head h2 { font-family: var(--font-arabic); line-height: 1.3; }
+.section-head p {
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.6vw, 17px);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Feature Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.feature {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, color-mix(in srgb, var(--gold) 5%, transparent) 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+.feature:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+  box-shadow: var(--shadow-lg);
+}
+.feature:hover::before { opacity: 1; }
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius);
+  background: var(--gold-soft);
+  color: var(--gold-text);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin-bottom: 18px;
+  transition: transform var(--transition);
+}
+.feature:hover .feature-icon { transform: scale(1.05) rotate(-3deg); }
+.feature h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.feature p {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1), transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .header-inner { padding: 10px 16px; gap: 12px; }
+  .actions .btn-secondary { display: none; }
+  .hero { padding: 56px 16px 40px; }
+  .section { padding: 56px 16px; }
+  .hero-stats { gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .brand span { display: none; }
+  .btn { padding: 10px 16px; font-size: 14px; }
+}
 </style>
 </head>
 <body>
-<header><b><i class="ph-duotone ph-shield-check"></i> <span data-t="brand"></span></b>
-<button class="alt" id="lang" data-t="other"></button><button class="alt" id="theme">🌙</button><button class="alt hidden" id="out" data-t="logout"></button></header>
-<main>
-<section class="card"><h1 data-t="hero"></h1><p data-t="sub"></p><p class="gold" id="offer"></p></section>
 
-<section class="card" id="auth">
-  <form id="authForm">
-    <div id="signupOnly" class="hidden">
-      <input id="name" data-p="name" maxlength="60">
-      <select id="role"><option value="seller" data-t="seller"></option><option value="buyer" data-t="buyer"></option></select>
+<!-- Splash Screen -->
+<div class="splash" id="splash">
+  <svg class="splash-logo" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 8 L86 24 L86 55 Q86 82 50 96 Q14 82 14 55 L14 24 Z"/>
+    <path d="M31 51 L44 64 L71 36"/>
+  </svg>
+  <div class="splash-text">THIQA</div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="shield" d="M50 8 L86 24 L86 55 Q86 82 50 96 Q14 82 14 55 L14 24 Z"/>
+        <path class="check" d="M31 51 L44 64 L71 36"/>
+      </svg>
+      <span data-t="brand"></span>
+    </a>
+
+    <nav class="nav">
+      <a href="#how" data-t="nav_how"></a>
+      <a href="#features" data-t="nav_features"></a>
+      <a href="#pricing" data-t="nav_pricing"></a>
+      <a href="#trust" data-t="nav_trust"></a>
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="Language">
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+        <i class="ph ph-moon" id="themeIcon"></i>
+      </button>
+      <a href="#login" class="btn btn-secondary" data-t="login"></a>
+      <a href="#signup" class="btn btn-primary" data-t="signup"></a>
     </div>
-    <input id="email" type="email" data-p="email" required>
-    <div class="row"><input id="pass" type="password" data-p="pass" required><button type="button" class="alt" id="eye">👁</button></div>
-    <small class="gold hidden" id="caps" data-t="caps"></small>
-    <div id="signupExtra" class="hidden">
-      <meter id="meter" max="4" low="2" high="3" optimum="4" value="0"></meter><small data-t="passRule"></small>
-      <input id="pass2" type="password" data-p="pass2">
-      <label><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <span class="hero-badge reveal">
+    <i class="ph-fill ph-shield-check"></i>
+    <span data-t="hero_badge"></span>
+  </span>
+  <h1 class="reveal">
+    <span data-t="hero_h1_a"></span>
+    <span class="accent" data-t="hero_h1_b"></span>
+  </h1>
+  <p class="hero-sub reveal" data-t="hero_sub"></p>
+  <div class="hero-cta reveal">
+    <a href="#signup" class="btn btn-primary btn-lg">
+      <i class="ph ph-rocket-launch"></i>
+      <span data-t="hero_cta_primary"></span>
+    </a>
+    <a href="#how" class="btn btn-secondary btn-lg">
+      <i class="ph ph-play-circle"></i>
+      <span data-t="hero_cta_secondary"></span>
+    </a>
+  </div>
+  <div class="hero-stats reveal">
+    <div class="stat">
+      <span class="stat-value" data-t="stat_commission_v"></span>
+      <span class="stat-label" data-t="stat_commission"></span>
     </div>
-    <button id="go"></button> <button type="button" class="alt" id="switch"></button>
-  </form>
+    <div class="stat">
+      <span class="stat-value" data-t="stat_verify_v"></span>
+      <span class="stat-label" data-t="stat_verify"></span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" data-t="stat_lang_v"></span>
+      <span class="stat-label" data-t="stat_lang"></span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" data-t="stat_escrow_v"></span>
+      <span class="stat-label" data-t="stat_escrow"></span>
+    </div>
+  </div>
 </section>
 
-<section class="card hidden" id="account"><h2 id="hello"></h2><p id="state"></p>
-  <div id="verify" class="hidden"><p><span data-t="codeHelp"></span> <b class="gold" id="code" dir="ltr"></b></p>
-    <div class="grid" id="files"></div><button id="send" data-t="send"></button></div>
+<!-- Features -->
+<section class="section" id="features">
+  <div class="section-head reveal">
+    <h2 data-t="features_title"></h2>
+    <p data-t="features_sub"></p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature reveal">
+      <div class="feature-icon"><i class="ph ph-identification-card"></i></div>
+      <h3 data-t="f_kyc_t"></h3>
+      <p data-t="f_kyc_d"></p>
+    </div>
+    <div class="feature reveal">
+      <div class="feature-icon"><i class="ph ph-chats-circle"></i></div>
+      <h3 data-t="f_room_t"></h3>
+      <p data-t="f_room_d"></p>
+    </div>
+    <div class="feature reveal">
+      <div class="feature-icon"><i class="ph ph-file-arrow-down"></i></div>
+      <h3 data-t="f_files_t"></h3>
+      <p data-t="f_files_d"></p>
+    </div>
+    <div class="feature reveal">
+      <div class="feature-icon"><i class="ph ph-shield-warning"></i></div>
+      <h3 data-t="f_mod_t"></h3>
+      <p data-t="f_mod_d"></p>
+    </div>
+    <div class="feature reveal">
+      <div class="feature-icon"><i class="ph ph-robot"></i></div>
+      <h3 data-t="f_ai_t"></h3>
+      <p data-t="f_ai_d"></p>
+    </div>
+    <div class="feature reveal">
+      <div class="feature-icon"><i class="ph ph-globe-hemisphere-west"></i></div>
+      <h3 data-t="f_global_t"></h3>
+      <p data-t="f_global_d"></p>
+    </div>
+  </div>
 </section>
 
-<section class="card hidden" id="publish"><h2 data-t="addService"></h2>
-  <textarea id="idea" data-p="idea" maxlength="1500"></textarea><button type="button" class="alt" id="aiFill" data-t="aiFill"></button>
-  <form id="svcForm">
-  <input id="title" data-p="title" minlength="5" maxlength="80" required>
-  <textarea id="details" data-p="details" minlength="20" maxlength="1000" required></textarea>
-  <select id="cat"></select><input id="price" type="number" min="5" max="3000" data-p="price" required>
-  <button data-t="publish"></button></form></section>
-
-<section class="card hidden" id="helper"><h2><i class="ph-duotone ph-robot"></i> <span data-t="helper"></span></h2>
-  <div id="log" style="white-space:pre-wrap;max-height:300px;overflow:auto"></div>
-  <form id="chatForm" class="row"><input id="msg" data-p="ask" maxlength="1200" required><button data-t="ok"></button></form></section>
-
-<section class="card"><h2><i class="ph-duotone ph-calculator"></i> <span data-t="calc"></span></h2>
-  <input id="amount" type="number" min="5" max="3000" value="100"><p id="result"></p></section>
-
-<section><h2 data-t="services"></h2><input id="search" data-p="search"><select id="filter"></select><div class="grid" id="list"></div></section>
-<section class="card"><h2 data-t="policyTitle"></h2><p data-t="policy" style="white-space:pre-line"></p></section>
-</main>
-
-<dialog id="sign"><h2 data-t="signTitle"></h2><p data-t="policy" style="white-space:pre-line;max-height:35vh;overflow:auto"></p>
-  <input id="signName" data-p="fullName"><canvas id="pad" width="480" height="160"></canvas>
-  <label><input type="checkbox" id="agree"> <span data-t="agree"></span></label>
-  <p><button id="signBtn" data-t="signBtn"></button> <button class="alt" id="clear" data-t="clear"></button> <button class="alt" id="later" data-t="later"></button></p>
-  <p id="signMsg" class="gold"></p></dialog>
-<div id="toast" class="hidden"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL='https://PROJECT_REF.supabase.co', SUPABASE_KEY='ANON_KEY';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-// كل نص إله عربي وإنجليزي بنفس السطر
-const T={
-brand:['ثقة','THIQA'],other:['EN','عربي'],logout:['خروج','Log out'],
-hero:['اشتغل ووظّف بثقة','Work and hire with trust'],sub:['حسابات موثّقة وخدمات تُراجَع قبل النشر.','Verified accounts and services reviewed before publishing.'],
-offer:['عرض المؤسسين: خصم 25% على العمولة لمدة 90 يوماً. المقاعد المتبقية: ','Founder offer: 25% off commission for 90 days. Places left: '],
-name:['الاسم الكامل','Full name'],seller:['مستقل','Freelancer'],buyer:['زبون','Client'],email:['البريد الإلكتروني','Email'],pass:['كلمة السر','Password'],pass2:['أعد كلمة السر','Repeat password'],
-caps:['زر الأحرف الكبيرة مفعّل','Caps Lock is on'],passRule:['8 أحرف على الأقل، مع حرف كبير ورقم ورمز.','At least 8 characters, with a capital, a number and a symbol.'],
-consent:['أوافق على معالجة صور هويتي للتوثيق (بما فيها الفحص الآلي عبر طرف ثالث) وعلى السياسات.','I agree to the processing of my ID images for verification (including automated third-party checks) and to the policies.'],
-login:['دخول','Log in'],signup:['إنشاء حساب','Sign up'],toSignup:['حساب جديد','New account'],toLogin:['عندي حساب','I have an account'],
-checkMail:['تفقّد بريدك لتأكيد الحساب.','Check your email to confirm your account.'],weak:['كلمة السر ضعيفة أو غير متطابقة، أو الموافقة ناقصة.','Password is weak or does not match, or consent is missing.'],
-'Invalid login credentials':['البريد أو كلمة السر غير صحيحة.','Wrong email or password.'],'Email not confirmed':['أكّد بريدك الإلكتروني أولاً.','Please confirm your email first.'],'User already registered':['هذا البريد مسجّل.','This email is already registered.'],
-hello:['أهلاً','Welcome'],s_new:['ارفع وثائقك للتوثيق.','Upload your documents to get verified.'],s_pending:['طلبك قيد المراجعة.','Your request is under review.'],s_approved:['تمت الموافقة على حسابك.','Your account is approved.'],s_rejected:['تم رفض الطلب، أعد الرفع.','Request rejected, please upload again.'],s_banned:['الحساب محظور.','Account banned.'],
-verified:['حساب موثّق ✅','Verified account ✅'],suspended:['حسابك موقوف حتى ','Your account is suspended until '],strikes:['المخالفات: ','Strikes: '],
-r_blur:['الصورة غير واضحة.','The image is unclear.'],r_match:['الرمز أو الاسم غير مطابق.','Code or name does not match.'],r_deg:['الشهادة غير مقبولة.','The degree was not accepted.'],r_fraud:['اشتباه تزوير.','Suspected forgery.'],r_expired:['انتهت مهلة المراجعة.','The review window expired.'],
-codeHelp:['في صورة الرمز، احمل ورقة مكتوباً عليها:','In the code photo, hold a paper showing:'],
-id_front:['وجه الهوية','ID front'],id_back:['ظهر الهوية','ID back'],selfie:['سيلفي مع الهوية','Selfie with ID'],selfie_code:['سيلفي مع ورقة الرمز','Selfie with code paper'],degree:['الشهادة الجامعية','University degree'],degree_selfie:['سيلفي مع الشهادة','Selfie with degree'],
-send:['إرسال للتوثيق','Submit for verification'],sent:['تم الإرسال.','Sent.'],
-addService:['أضف خدمة','Add a service'],idea:['صف خدمتك بكلامك','Describe your service in your own words'],aiFill:['اكتبها بالذكاء الاصطناعي ✨','Write it with AI ✨'],title:['عنوان الخدمة','Service title'],details:['التفاصيل (20 حرفاً على الأقل)','Details (at least 20 characters)'],price:['السعر بالدولار (5–3000)','Price in USD (5–3000)'],publish:['إرسال للمراجعة','Send for review'],
-helper:['مساعد ثقة','THIQA assistant'],ask:['اكتب سؤالك','Type your question'],ok:['إرسال','Send'],SLOW_DOWN:['انتظر دقيقة ثم حاول.','Please wait a minute and try again.'],
-dev:['برمجة','Programming'],ai:['ذكاء اصطناعي','Artificial intelligence'],eng:['هندسة','Engineering'],des:['تصميم','Design'],vid:['فيديو ومونتاج','Video editing'],wri:['كتابة وترجمة','Writing & translation'],mkt:['تسويق','Marketing'],biz:['أعمال','Business'],fin:['مالية ومحاسبة','Finance & accounting'],leg:['قانون','Legal'],edu:['تعليم','Education'],sec:['أمن معلومات','Cybersecurity'],all:['كل القطاعات','All categories'],
-calc:['حاسبة العمولة','Commission calculator'],fee:['العمولة','Commission'],net:['تقبض (قبل رسوم التحويل)','You receive (before transfer fees)'],range:['أدخل مبلغاً بين 5 و3000.','Enter an amount from 5 to 3000.'],
-services:['الخدمات','Services'],search:['ابحث...','Search...'],empty:['لا توجد خدمات بعد.','No services yet.'],by:['بواسطة ','By '],
-policyTitle:['السياسات والخصوصية','Policies and privacy'],
-policy:['• العمولة: 12% على أول 100$، و10% حتى 500$، و7% فوق ذلك.\n• كل خدمة تُراجَع قبل النشر.\n• المخالفات: إنذار، ثم إيقاف 7 أيام، ثم حظر. الغش: حظر فوري.\n• يُمنع حل الامتحانات والواجبات عن الطلاب، وبيع الحسابات والمتابعين الوهميين.\n• أرباح العمل المقبول تبقى لصاحبها. الأموال المرتبطة بالغش تُجمَّد للتحقيق.\n• تُحذف صور الهوية بعد 24 ساعة من القرار، وتبقى بصمة رقمية لكشف التكرار.\n• يحق لك الاعتراض على أي عقوبة بمراسلة الإدارة.','• Commission: 12% on the first $100, 10% up to $500, 7% above that.\n• Every service is reviewed before publishing.\n• Strikes: warning, then 7-day suspension, then ban. Fraud: immediate ban.\n• Doing exams or assignments for students, and selling accounts or fake followers, are prohibited.\n• Earnings for accepted work remain yours. Money linked to fraud is frozen for investigation.\n• ID images are deleted 24 hours after the decision; a digital fingerprint is kept to detect duplicates.\n• You may appeal any penalty by contacting the administration.'],
-signTitle:['خطوة أخيرة: وقّع','Last step: sign'],fullName:['اسمك الثلاثي','Your full name'],agree:['قرأت وأوافق على كل السياسات.','I have read and accept all policies.'],signBtn:['أوافق وأوقّع','Accept and sign'],clear:['مسح','Clear'],later:['لاحقاً','Later'],
-congrats:['مبروك! صرت من أهل ثقة 🎉 أهلاً وسهلاً، التزم بالقوانين ومواعيدك.','Congratulations! You are part of THIQA 🎉 Welcome, please follow the rules and meet your deadlines.'],
-NOT_ALLOWED:['هذا الإجراء غير متاح لحسابك.','This action is not available for your account.'],MISSING_FILE:['بعض الملفات ناقصة.','Some files are missing.'],BAD_SIGNATURE:['اكتب اسمك ووقّع ووافق.','Enter your name, sign and accept.'],LIMIT:['لديك 5 خدمات قيد المراجعة.','You already have 5 services under review.'],
-err:['حدث خطأ، حاول مجدداً.','Something went wrong, please try again.'],offline:['لا يوجد اتصال بالإنترنت.','You are offline.']};
+/* ============================================
+   THIQA — BATCH 1: Foundation
+   ============================================ */
 
-const $=id=>document.getElementById(id), CATS=['dev','ai','eng','des','vid','wri','mkt','biz','fin','leg','edu','sec'];
-let L=localStorage.lang==='en'?1:0, me=null, signup=false, items=[], left=0, drawn=false, chat=[];
-const t=k=>(T[k]||T.err)[L];
-const toast=k=>{$('toast').textContent=t(k);$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),4000)};
-const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
-const fail=e=>{console.error(e);toast(T[e.message]?e.message:'err')};
+// ---------- i18n (ar/en/fr) ----------
+const T = {
+  brand: { ar: 'ثقة', en: 'THIQA', fr: 'THIQA' },
+  nav_how: { ar: 'كيف يعمل', en: 'How it works', fr: 'Comment ça marche' },
+  nav_features: { ar: 'المزايا', en: 'Features', fr: 'Fonctionnalités' },
+  nav_pricing: { ar: 'الأسعار', en: 'Pricing', fr: 'Tarifs' },
+  nav_trust: { ar: 'الثقة', en: 'Trust', fr: 'Confiance' },
+  login: { ar: 'دخول', en: 'Log in', fr: 'Connexion' },
+  signup: { ar: 'ابدأ الآن', en: 'Get started', fr: 'Commencer' },
 
-function translate(){
-  document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
-  $('go').textContent=t(signup?'signup':'login');$('switch').textContent=t(signup?'toLogin':'toSignup');
-  for(const [id,list] of [['cat',CATS],['filter',['all',...CATS]]]){
-    const v=$(id).value;$(id).replaceChildren(...list.map(c=>new Option(t(c),c)));if(v)$(id).value=v}
-  render();calc();renderList();
-}
-function render(){
-  $('offer').textContent=left?t('offer')+left:'';
-  $('auth').classList.toggle('hidden',!!me);
-  ['account','out','helper'].forEach(id=>$(id).classList.toggle('hidden',!me));
-  const suspended=me&&me.banned_until&&new Date(me.banned_until)>new Date();
-  const ok=me&&me.status==='approved'&&me.signed_version;
-  $('publish').classList.toggle('hidden',!(ok&&me.role==='seller'&&!suspended));
-  if(!me)return;
-  $('hello').textContent=t('hello')+' '+me.name;
-  const lines=[ok?t('verified'):t('s_'+me.status)];
-  if(me.reason)lines.push(t('r_'+me.reason));
-  if(suspended)lines.push(t('suspended')+new Date(me.banned_until).toLocaleDateString(L?'en':'ar'));
-  if(me.strikes)lines.push(t('strikes')+me.strikes);
-  $('state').textContent=lines.join(' — ');
-  const up=['new','rejected'].includes(me.status);
-  $('verify').classList.toggle('hidden',!up);$('code').textContent=me.verify_code;
-  const key=me.id+me.verify_code+L; // حتى ما تختفي المعاينة لما ترجع من الكاميرا
-  if(up&&$('files').dataset.key!==key){
-    $('files').dataset.key=key;
-    const names=['id_front','id_back','selfie','selfie_code',...(me.role==='seller'?['degree','degree_selfie']:[])];
-    $('files').replaceChildren(...names.map(n=>{
-      const box=el('label',t(n)),inp=document.createElement('input'),img=document.createElement('img'),mark=el('span','');
-      inp.type='file';inp.accept='image/*';if(n.startsWith('selfie'))inp.capture='user';img.style.maxWidth='100%';
-      inp.onchange=()=>upload(n,inp.files[0],img,mark);box.append(inp,mark,img);return box}));
+  hero_badge: {
+    ar: 'منصة عالمية موثوقة',
+    en: 'Global trusted marketplace',
+    fr: 'Marketplace mondial de confiance'
+  },
+  hero_h1_a: {
+    ar: 'اشتغل ووظّف',
+    en: 'Work and hire',
+    fr: 'Travaillez et recrutez'
+  },
+  hero_h1_b: {
+    ar: 'بثقة.',
+    en: 'with trust.',
+    fr: 'en confiance.'
+  },
+  hero_sub: {
+    ar: 'حسابات موثّقة، خدمات مُراجَعة، عمولات عادلة، ونظام حماية متكامل. السوق العالمي للمستقلين — في منصة واحدة.',
+    en: 'Verified accounts, reviewed services, fair commissions, and a complete protection system. The global freelancer marketplace — one platform.',
+    fr: 'Comptes vérifiés, services contrôlés, commissions équitables et système de protection complet. La marketplace mondiale des freelances — une seule plateforme.'
+  },
+  hero_cta_primary: { ar: 'ابدأ مشروعك', en: 'Start your project', fr: 'Démarrer votre projet' },
+  hero_cta_secondary: { ar: 'اكتشف كيف', en: 'See how it works', fr: 'Voir comment ça marche' },
+
+  stat_commission_v: { ar: '12%', en: '12%', fr: '12%' },
+  stat_verify_v: { ar: '24h', en: '24h', fr: '24h' },
+  stat_lang_v: { ar: '3', en: '3', fr: '3' },
+  stat_escrow_v: { ar: '100%', en: '100%', fr: '100%' },
+  stat_commission: { ar: 'عمولة شفافة', en: 'transparent commission', fr: 'commission transparente' },
+  stat_verify: { ar: 'مراجعة سريعة', en: 'fast review', fr: 'examen rapide' },
+  stat_lang: { ar: 'لغات', en: 'languages', fr: 'langues' },
+  stat_escrow: { ar: 'حماية الدفع', en: 'payment protection', fr: 'protection des paiements' },
+
+  features_title: {
+    ar: 'كل شي لسوق ثقة.',
+    en: 'Everything for a trusted marketplace.',
+    fr: 'Tout pour un marketplace de confiance.'
+  },
+  features_sub: {
+    ar: 'مبنية على أمان صارم، مراجعة محتوى، وتجربة عربية أصيلة.',
+    en: 'Built on strict security, content moderation, and a native Arabic experience.',
+    fr: 'Construit sur une sécurité stricte, une modération du contenu et une expérience arabe native.'
+  },
+
+  f_kyc_t: { ar: 'توثيق الهوية', en: 'Identity verification', fr: "Vérification d'identité" },
+  f_kyc_d: {
+    ar: 'توثيق ثلاثي مع كشف تزوير آلي ومراجعة بشرية.',
+    en: 'Triple verification with automated fraud detection and human review.',
+    fr: 'Triple vérification avec détection de fraude automatisée et revue humaine.'
+  },
+  f_room_t: { ar: 'غرفة المشروع', en: 'Project room', fr: 'Salle de projet' },
+  f_room_d: {
+    ar: 'شات، ملفات، ومراحل مشروع — كل شيء في مكان واحد.',
+    en: 'Chat, files, and milestones — everything in one place.',
+    fr: 'Chat, fichiers et jalons — tout au même endroit.'
+  },
+  f_files_t: { ar: 'ضغط ذكي', en: 'Smart compression', fr: 'Compression intelligente' },
+  f_files_d: {
+    ar: 'نضغط قبل التخزين — نوفّر حتى 70% من الحجم.',
+    en: 'We compress before storage — save up to 70%.',
+    fr: 'Nous compressons avant le stockage — économisez jusqu’à 70 %.'
+  },
+  f_mod_t: { ar: 'حماية صارمة', en: 'Strict protection', fr: 'Protection stricte' },
+  f_mod_d: {
+    ar: 'فلترة محتوى، كشف تلاعب، ونظام إنذارات متدرّج.',
+    en: 'Content filtering, manipulation detection, and tiered warnings.',
+    fr: 'Filtrage du contenu, détection de manipulation et avertissements progressifs.'
+  },
+  f_ai_t: { ar: 'ذكاء اصطناعي', en: 'AI assistant', fr: 'Assistant IA' },
+  f_ai_d: {
+    ar: 'مساعد ذكي يكتب خدماتك باحترافية — بالعربية.',
+    en: 'Smart assistant writes your services professionally — in Arabic.',
+    fr: 'Un assistant intelligent rédige vos services professionnellement — en arabe.'
+  },
+  f_global_t: { ar: 'ثلاث لغات', en: 'Three languages', fr: 'Trois langues' },
+  f_global_d: {
+    ar: 'عربي، إنجليزي، وفرنسي — واجهة أصيلة لكل لغة.',
+    en: 'Arabic, English, and French — native UI for each language.',
+    fr: 'Arabe, anglais et français — interface native pour chaque langue.'
   }
-  if(me.status==='approved'&&!me.signed_version&&!$('sign').open)$('sign').showModal();
-}
-async function upload(name,file,img,mark){
-  if(!file)return;mark.textContent='⏳';$('send').disabled=true;
-  try{
-    const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
-    c.width=bmp.width*k;c.height=bmp.height*k;c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));
-    const {error}=await sb.storage.from('docs').upload(me.id+'/'+name,blob,{upsert:true,contentType:'image/jpeg'});
-    if(error)throw error;
-    img.src=URL.createObjectURL(blob);mark.textContent='✅';
-  }catch(e){mark.textContent='❌';fail(e)}
-  $('send').disabled=false;
-}
-async function load(){
-  const {data:{session}}=await sb.auth.getSession();me=null;
-  if(session){const {data,error}=await sb.from('profiles').select('*').eq('id',session.user.id).single();if(error)fail(error);else me=data}
-  else{chat=[];$('log').textContent='';$('files').dataset.key=''}
-  const [a,b]=await Promise.all([sb.rpc('list_services'),sb.rpc('founder_left')]);
-  if(a.error)fail(a.error);items=a.data||[];left=b.data||0;
-  render();calc();renderList();
-}
-function calc(){
-  const p=+$('amount').value;if(!(p>=5&&p<=3000)){$('result').textContent=t('range');return}
-  let f=Math.max(1,Math.min(p,100)*.12)+Math.max(0,Math.min(p,500)-100)*.10+Math.max(0,p-500)*.07;
-  if(me&&new Date(me.founder_until)>new Date())f*=.75;
-  $('result').textContent=`${t('fee')}: $${f.toFixed(2)} | ${t('net')}: $${(p-f).toFixed(2)}`;
-}
-function renderList(){
-  const q=$('search').value.toLowerCase(),c=$('filter').value;
-  const found=items.filter(s=>(c==='all'||s.category===c)&&(s.title+s.details).toLowerCase().includes(q));
-  $('list').replaceChildren(...(found.length?found.map(s=>{const d=el('article','','card');
-    d.append(el('h3',s.title),el('small',t(s.category)+' | '+t('by')+s.seller),el('p',s.details),el('b','$'+s.price,'gold'));return d}):[el('p',t('empty'))]));
-}
-
-async function askAi(body){
-  const {data,error}=await sb.functions.invoke('bot',{body});
-  if(error){const info=await error.context?.json?.().catch(()=>null);throw new Error(info?.error||'err')}
-  return data;
-}
-$('aiFill').onclick=async()=>{
-  if(!$('idea').value.trim())return;$('aiFill').disabled=true;
-  try{const r=await askAi({ai:$('idea').value});
-    $('title').value=String(r.title||'').slice(0,80);$('details').value=String(r.details||'').slice(0,1000);
-    if(CATS.includes(r.category))$('cat').value=r.category;$('price').value=r.min_price||'';
-  }catch(e){fail(e)}
-  $('aiFill').disabled=false;
-};
-$('chatForm').onsubmit=async e=>{
-  e.preventDefault();const text=$('msg').value.trim(),btn=e.submitter;if(!text)return;btn.disabled=true;
-  try{const r=await askAi({chat:[...chat,{role:'user',text}]});
-    chat.push({role:'user',text},{role:'model',text:r.text});$('msg').value='';
-    $('log').append(el('p','👤 '+text),el('p','🤖 '+r.text));$('log').scrollTop=$('log').scrollHeight;
-  }catch(err){fail(err)}
-  btn.disabled=false;
 };
 
-const score=v=>[v.length>=8,/[A-Z]/.test(v),/\d/.test(v),/[^A-Za-z0-9]/.test(v)].filter(Boolean).length;
-$('pass').oninput=()=>$('meter').value=score($('pass').value);
-$('pass').onkeyup=e=>$('caps').classList.toggle('hidden',!e.getModifierState?.('CapsLock'));
-$('eye').onclick=()=>$('pass').type=$('pass').type==='password'?'text':'password';
-$('switch').onclick=()=>{signup=!signup;$('signupOnly').classList.toggle('hidden',!signup);$('signupExtra').classList.toggle('hidden',!signup);translate()};
-$('authForm').onsubmit=async e=>{
-  e.preventDefault();const email=$('email').value,password=$('pass').value;
-  if(signup&&(score(password)<4||password!==$('pass2').value||!$('consent').checked||!$('name').value.trim()))return toast('weak');
-  const {data,error}=signup?await sb.auth.signUp({email,password,options:{data:{name:$('name').value.trim(),role:$('role').value}}}):await sb.auth.signInWithPassword({email,password});
-  if(error)return fail(error);
-  if(signup&&!data.session)toast('checkMail');
+// ---------- State ----------
+const state = {
+  lang: localStorage.lang || 'ar',
+  themeMode: localStorage.theme || 'auto', // 'auto' | 'light' | 'dark'
+  effectiveTheme: 'light'
 };
-$('send').onclick=async()=>{$('send').disabled=true;const {error}=await sb.rpc('submit_verification');$('send').disabled=false;if(error)return fail(error);toast('sent');load()};
-$('svcForm').onsubmit=async e=>{e.preventDefault();
-  const {error}=await sb.rpc('create_service',{p_title:$('title').value,p_details:$('details').value,p_category:$('cat').value,p_price:+$('price').value});
-  if(error)return fail(error);e.target.reset();$('idea').value='';toast('sent')};
 
-const pad=$('pad'),ctx=pad.getContext('2d');let down=false;
-const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
-pad.onpointerdown=e=>{down=true;pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pos(e))};
-pad.onpointermove=e=>{if(!down)return;ctx.lineWidth=3;ctx.lineTo(...pos(e));ctx.stroke();drawn=true};
-pad.onpointerup=pad.onpointercancel=()=>down=false;
-$('clear').onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);drawn=false};
-$('later').onclick=()=>$('sign').close();
-$('signBtn').onclick=async()=>{
-  if(!drawn||!$('agree').checked||$('signName').value.trim().length<3)return $('signMsg').textContent=t('BAD_SIGNATURE');
-  const {error}=await sb.rpc('sign_policies',{p_name:$('signName').value,p_sig:pad.toDataURL('image/png')});
-  if(error){$('signMsg').textContent=t('err');return console.error(error)}
-  $('sign').close();toast('congrats');
-  for(let i=0;i<80;i++){const c=el('div','','confetti');c.style.left=Math.random()*100+'vw';c.style.background=['#0f9d8a','#e9b44c','#0b1f33'][i%3];c.style.animationDelay=Math.random()+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}
-  load();
-};
-$('lang').onclick=()=>{L=1-L;localStorage.lang=L?'en':'ar';translate()};
-$('theme').onclick=()=>localStorage.dark=document.body.classList.toggle('dark')?'1':'';
-if(localStorage.dark)document.body.classList.add('dark');
-$('out').onclick=()=>sb.auth.signOut();
-$('amount').oninput=calc;$('search').oninput=$('filter').onchange=renderList;
-window.addEventListener('offline',()=>toast('offline'));
-sb.auth.onAuthStateChange(ev=>{if(ev!=='TOKEN_REFRESHED')setTimeout(load,0)});
-translate();
+// ---------- i18n ----------
+const LANG_ORDER = ['ar', 'en', 'fr'];
+const LANG_LABELS = { ar: 'AR', en: 'EN', fr: 'FR' };
+
+function t(key) {
+  const entry = T[key];
+  if (!entry) return key;
+  return entry[state.lang] || entry.ar || key;
+}
+
+function nextLang(current) {
+  const i = LANG_ORDER.indexOf(current);
+  return LANG_ORDER[(i + 1) % LANG_ORDER.length];
+}
+
+function applyLang(lang) {
+  state.lang = lang;
+  localStorage.lang = lang;
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.getElementById('langLabel').textContent = LANG_LABELS[nextLang(lang)];
+
+  document.querySelectorAll('[data-t]').forEach(el => {
+    el.textContent = t(el.dataset.t);
+  });
+
+  // Update meta theme-color based on current effective theme
+  updateThemeMeta();
+}
+
+// ---------- Theme ----------
+function computeEffectiveTheme(mode) {
+  if (mode === 'light') return 'light';
+  if (mode === 'dark') return 'dark';
+
+  // Auto mode: 3 layers
+  // 1. System preference (strongest)
+  if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+    // Respect system if it says dark
+    return 'dark';
+  }
+  // 2. Time-based (19:00 - 06:00 = dark)
+  const hour = new Date().getHours();
+  if (hour >= 19 || hour < 6) return 'dark';
+  return 'light';
+}
+
+function applyTheme(mode) {
+  state.themeMode = mode;
+  if (mode === 'auto') {
+    localStorage.removeItem('theme');
+  } else {
+    localStorage.theme = mode;
+  }
+  const effective = computeEffectiveTheme(mode);
+  state.effectiveTheme = effective;
+  document.documentElement.dataset.theme = effective;
+
+  const icon = document.getElementById('themeIcon');
+  if (icon) {
+    icon.className = effective === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+  }
+  updateThemeMeta();
+}
+
+function updateThemeMeta() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  const styles = getComputedStyle(document.documentElement);
+  const bg = styles.getPropertyValue('--bg').trim();
+  meta.setAttribute('content', bg || '#1E40AF');
+}
+
+function cycleTheme() {
+  const order = ['auto', 'light', 'dark'];
+  const i = order.indexOf(state.themeMode);
+  applyTheme(order[(i + 1) % order.length]);
+}
+
+// ---------- Reveal on scroll ----------
+function initReveal() {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ---------- Splash ----------
+function initSplash() {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  // Respect reduced motion
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    splash.classList.add('done');
+    return;
+  }
+  setTimeout(() => splash.classList.add('done'), 1500);
+}
+
+// ---------- Init ----------
+function init() {
+  applyLang(state.lang);
+  applyTheme(state.themeMode);
+
+  // Splash
+  initSplash();
+
+  // Language button
+  document.getElementById('langBtn').addEventListener('click', () => {
+    applyLang(nextLang(state.lang));
+  });
+
+  // Theme button
+  document.getElementById('themeBtn').addEventListener('click', cycleTheme);
+
+  // Reveal animations
+  initReveal();
+
+  // Re-check auto theme every minute
+  setInterval(() => {
+    if (state.themeMode === 'auto') applyTheme('auto');
+  }, 60 * 1000);
+
+  // Re-check on system preference change
+  window.matchMedia?.('(prefers-color-scheme: dark)')
+    .addEventListener?.('change', () => {
+      if (state.themeMode === 'auto') applyTheme('auto');
+    });
+}
+
+// Start
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 </script>
 </body>
 </html>
