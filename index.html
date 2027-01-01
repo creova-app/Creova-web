@@ -1233,7 +1233,7 @@ async function saveNewPassword(f) {
 async function doGoogleLogin() {
   try {
     const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await sb.auth.signInWithOAuth({
+    const { error } = await db.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo }
     });
@@ -1675,8 +1675,8 @@ function updateV7Calc() {
 async function openFairPlansModal() {
   let quotaHtml = `<div class="v7-note">سجّل دخولك كمستقل موثّق لعرض حصتك اليومية وعدد مشاريعك المفتوحة.</div>`;
   try {
-    if (typeof sb !== "undefined" && typeof me !== "undefined" && me && me.id) {
-      const { data: q, error } = await sb.rpc("get_seller_quota", { p_seller: me.id });
+    if (typeof db !== "undefined" && typeof me !== "undefined" && me && me.id) {
+      const { data: q, error } = await db.rpc("get_seller_quota", { p_seller: me.id });
       if (!error && q) {
         const pct = Math.min(100, Math.round((q.used_today / Math.max(1, q.daily_limit)) * 100));
         const lvlLabel = q.level === "pro" ? "محترف" : q.level === "active" ? "نشط موثوق" : "جديد موثّق";
@@ -1735,7 +1735,7 @@ async function submitSubRequest(plan) {
   const ref = prompt("أدخل رقم مرجع التحويل (Whish / OMT / تحويل مباشر) أو اكتب ملاحظتك:") || "";
   if (!ref.trim()) return;
   try {
-    const { error } = await sb.rpc("request_subscription", { p_plan: plan, p_payment_ref: ref.trim(), p_proof_note: "" });
+    const { error } = await db.rpc("request_subscription", { p_plan: plan, p_payment_ref: ref.trim(), p_proof_note: "" });
     if (error) throw error;
     toast?.("تم إرسال طلب تفعيل الباقة للمراجعة الفورية ✅");
     closeModal();
@@ -1782,7 +1782,7 @@ function openTermsV7Modal() {
 // Upgraded Fair Proposals Modal (replaces v6 openJobProposalsModal)
 async function openJobProposalsModal(jid, sort = "trust") {
   try {
-    const { data: rows, error } = await sb.rpc("get_fair_proposals", { p_job_id: jid, p_sort: sort });
+    const { data: rows, error } = await db.rpc("get_fair_proposals", { p_job_id: jid, p_sort: sort });
     if (error) throw error;
     const list = rows || [];
     const openUsed = list.filter(r => !r.is_newcomer_seat).length;
@@ -1821,10 +1821,10 @@ async function openJobProposalsModal(jid, sort = "trust") {
 (async function checkShareableFreelancer() {
   try {
     const pid = new URLSearchParams(location.search).get("freelancer");
-    if (!pid || typeof sb === "undefined") return;
+    if (!pid || typeof db === "undefined") return;
     setTimeout(async () => {
       try {
-        const { data } = await sb.rpc("get_freelancer_profile", { p_id: pid });
+        const { data } = await db.rpc("get_freelancer_profile", { p_id: pid });
         if (!data || !data.profile) return;
         const p = data.profile;
         const pf = (data.portfolio || []).map(i => `<div class="v7-card"><b>${esc(i.title)}</b><p style="font-size:12px">${esc(i.description || "")}</p></div>`).join("");
@@ -1889,7 +1889,7 @@ async function quickSecurityReport() {
   const reason = prompt("اشرح بإيجاز النشاط المشبوه (اسم المستخدم / رقم المشروع / السبب):") || "";
   if (!reason.trim()) return;
   try {
-    const { error } = await sb.rpc("submit_report", { p_kind: "security", p_item_id: "general", p_reason: reason.trim() });
+    const { error } = await db.rpc("submit_report", { p_kind: "security", p_item_id: "general", p_reason: reason.trim() });
     if (error) throw error;
     toast?.("تم إرسال البلاغ الأمني فوراً لفريق الحماية ✅");
     closeModal();
