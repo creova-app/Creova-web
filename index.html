@@ -383,9 +383,9 @@ const I18N = {
     pwRule:"كلمة السر (10 خانات على الأقل + رقم + رمز)", forgot:"نسيت كلمة السر؟",
     verifyTitle:"فعّل بريدك الإلكتروني أولاً", verifyBody:"أرسلنا رابط تفعيل إلى بريدك (تفقّد مجلد Spam أيضاً). افتح الرابط ثم سجّل الدخول.",
     resendBtn:"إعادة إرسال رابط التفعيل",
-    kycTitle:"طلب التوثيق والتدقيق اليدوي", kycNote:"اكتب هذا الرمز على ورقة واحمله مع الهوية في السيلفي:",
+    kycTitle:"طلب التوثيق والتحقق من الهوية", kycNote:"ارفع صورة الهوية من الأمام والخلف + سيلفي مع الهوية + فيديو قصير للوجه من كل الاتجاهات (يمين، يسار، أعلى، أسفل):",
     uploadAvatar:"صورة البروفايل الشخصية (إلزامية للبائع)", idFront:"1. وجه الهوية", idBack:"2. ظهر الهوية",
-    selfie:"3. سيلفي مع الهوية + الرمز", deg:"4. الشهادة الجامعية (صورة/PDF)", degSelfie:"5. سيلفي حاملاً الشهادة",
+    selfie:"3. سيلفي مع الهوية", faceVideo:"4. فيديو سيلفي للوجه من كل الاتجاهات", deg:"5. الشهادة الجامعية (صورة/PDF)", degSelfie:"6. سيلفي حاملاً الشهادة",
     submitKyc:"إرسال الوثائق للمراجعة", noFreelancers:"لا يوجد مستقلون معتمدون بعد.",
     footCopy:"© 2026 منصة ثقة | THIQA — جميع الحقوق محفوظة", privacy:"سياسة الخصوصية", terms:"الشروط والأحكام",
     privBody:"نحترم خصوصيتك بالكامل. تُحفظ وثائق الهوية والشهادات داخل مساحة تخزين خاصة ومقفولة لا تُعرض للعامة، ولا نبيع بيانات المستخدمين لأي جهة خارجية.",
@@ -493,9 +493,9 @@ const I18N = {
     pwRule:"Password (10+ chars, number & symbol)", forgot:"Forgot password?",
     verifyTitle:"Verify your email first", verifyBody:"We sent a verification link to your inbox (check Spam too). Open it, then log in.",
     resendBtn:"Resend verification link",
-    kycTitle:"Manual Verification Request", kycNote:"Write this code on paper and hold it with your ID in the selfie:",
+    kycTitle:"Identity Verification Request", kycNote:"Upload front & back ID, selfie holding ID, and a short face video turning in all directions (left, right, up, down):",
     uploadAvatar:"Profile Photo (Mandatory for Sellers)", idFront:"1. ID Front", idBack:"2. ID Back",
-    selfie:"3. Selfie with ID + Code", deg:"4. University Degree (Image/PDF)", degSelfie:"5. Selfie holding Degree",
+    selfie:"3. Selfie with ID", faceVideo:"4. Face Liveness Video (all angles)", deg:"5. University Degree (Image/PDF)", degSelfie:"6. Selfie holding Degree",
     submitKyc:"Submit Documents for Review", noFreelancers:"No verified freelancers yet.",
     footCopy:"© 2026 THIQA Platform — All rights reserved", privacy:"Privacy Policy", terms:"Terms of Use",
     privBody:"We respect your privacy. ID and degree documents are stored in private restricted storage and are never shared or sold.",
@@ -605,7 +605,7 @@ const I18N = {
     resendBtn:"Renvoyer le lien d'activation",
     kycTitle:"Demande de Vérification Manuelle", kycNote:"Écrivez ce code sur une feuille avec votre pièce d'identité :",
     uploadAvatar:"Photo de Profil (Obligatoire pour vendeur)", idFront:"1. Recto Pièce", idBack:"2. Verso Pièce",
-    selfie:"3. Selfie avec Pièce + Code", deg:"4. Diplôme Universitaire (Image/PDF)", degSelfie:"5. Selfie avec Diplôme",
+    selfie:"3. Selfie avec Pièce", faceVideo:"4. Vidéo du visage (tous les angles)", deg:"5. Diplôme Universitaire (Image/PDF)", degSelfie:"6. Selfie avec Diplôme",
     submitKyc:"Soumettre pour Examen", noFreelancers:"Aucun freelance vérifié pour le moment.",
     footCopy:"© 2026 Plateforme THIQA — Tous droits réservés", privacy:"Confidentialité", terms:"Conditions",
     privBody:"Vos pièces d'identité et diplômes sont conservés dans un espace privé sécurisé et ne sont jamais vendus.",
@@ -1183,7 +1183,6 @@ async function renderAccount() {
   }
 
   const allowed = me.approved_categories || [], selected = me.selected_skills || [];
-  const kycCode = (me.id || "0000").slice(-4).toUpperCase();
   const sBadge = { approved:`<span class="badge badge-ok">${t("verified")} ✓</span>`, pending:`<span class="badge badge-gold">${t("pending")} ⏳</span>`, rejected:`<span class="badge badge-red">${t("rejected")}: ${esc(me.reason||"")}</span>`, new:`<span class="badge badge-gray">${t("unverified")}</span>` }[me.status] || "";
   const { data: orders } = await db.from("orders").select("*").or(`buyer.eq.${me.id},seller.eq.${me.id}`).order("id", { ascending:false }).limit(25);
 
@@ -1204,13 +1203,14 @@ async function renderAccount() {
       <div class="card" style="border:2px solid var(--gold)">
         <h3>🛡 ${t("kycTitle")}</h3>
         <div style="text-align:center;background:var(--bg);border-radius:14px;padding:12px;margin:10px 0">
-          <div style="font-size:12px;font-weight:700">${t("kycNote")}</div><div class="sec-code">${kycCode}</div>
+          <div style="font-size:12.5px;font-weight:700;line-height:1.6">${t("kycNote")}</div>
         </div>
         <form onsubmit="event.preventDefault();uploadKyc()">
           ${me.role === "seller" ? `<div class="upload-box" onclick="$('fAv').click()"><b>📷 ${t("uploadAvatar")}</b><div class="mut" id="lAv"></div><input id="fAv" type="file" accept="image/*" ${me.avatar?'':'required'} onchange="showPicked(this,'lAv')"></div>` : ""}
           <div class="upload-box" onclick="$('fIdF').click()"><b>${t("idFront")}</b><div class="mut" id="lIdF"></div><input id="fIdF" type="file" accept="image/*" required onchange="showPicked(this,'lIdF')"></div>
           <div class="upload-box" onclick="$('fIdB').click()"><b>${t("idBack")}</b><div class="mut" id="lIdB"></div><input id="fIdB" type="file" accept="image/*" required onchange="showPicked(this,'lIdB')"></div>
           <div class="upload-box" onclick="$('fSf').click()"><b>${t("selfie")}</b><div class="mut" id="lSf"></div><input id="fSf" type="file" accept="image/*" required onchange="showPicked(this,'lSf')"></div>
+          <div class="upload-box" onclick="$('fVid').click()"><b>🎥 ${t("faceVideo")}</b><div class="mut" id="lVid"></div><input id="fVid" type="file" accept="video/*" capture="user" required onchange="showPicked(this,'lVid')"></div>
           ${me.role === "seller" ? `
             <div class="upload-box" onclick="$('fDeg').click()"><b>${t("deg")}</b><div class="mut" id="lDeg"></div><input id="fDeg" type="file" accept="image/*,.pdf" required onchange="showPicked(this,'lDeg')"></div>
             <div class="upload-box" onclick="$('fDegS').click()"><b>${t("degSelfie")}</b><div class="mut" id="lDegS"></div><input id="fDegS" type="file" accept="image/*" required onchange="showPicked(this,'lDegS')"></div>
@@ -1329,12 +1329,43 @@ async function doSignup(form) {
 }
 async function doSignOut() { await db.auth.signOut(); me = null; renderHeader(); nav("home"); }
 async function saveProfile(f) {
-  const { error } = await db.from("profiles").update({
-    university_name: f.university_name.value.trim() || null, major: f.major.value.trim() || null,
-    grad_year: f.grad_year.value ? Number(f.grad_year.value) : null, birth_year: f.birth_year.value ? Number(f.birth_year.value) : null,
-    bio: f.bio.value.trim() || null, selected_skills: (me.selected_skills || []).slice(0, 3),
-  }).eq("id", me.id);
-  if (error) return toast(error.message); await loadMe(); toast(t("msgSaved")); nav("me");
+  const btn = f.querySelector("button[type=submit], button");
+  const oldTxt = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = t("loading"); }
+  try {
+    const payload = {
+      university_name: f.university_name.value.trim() || null,
+      major: f.major.value.trim() || null,
+      grad_year: f.grad_year.value ? Number(f.grad_year.value) : null,
+      birth_year: f.birth_year.value ? Number(f.birth_year.value) : null,
+      bio: f.bio.value.trim() || null,
+      selected_skills: (me.selected_skills || []).slice(0, 3),
+    };
+    let saved = null;
+    const rpcRes = await db.rpc("update_my_profile", {
+      p_university_name: payload.university_name,
+      p_major: payload.major,
+      p_grad_year: payload.grad_year,
+      p_birth_year: payload.birth_year,
+      p_bio: payload.bio,
+      p_selected_skills: payload.selected_skills,
+    });
+    if (!rpcRes.error && rpcRes.data) {
+      saved = rpcRes.data;
+    } else {
+      const { data, error } = await db.from("profiles").update(payload).eq("id", me.id).select().single();
+      if (error) throw error;
+      saved = data;
+    }
+    if (saved) me = { ...me, ...saved };
+    await loadMe();
+    toast(t("msgSaved"));
+    nav("me");
+  } catch (e) {
+    toast(e?.message || "تعذّر حفظ التعديلات");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldTxt; }
+  }
 }
 async function uploadKyc() {
   const btn = $("kycBtn"); btn.disabled = true; btn.textContent = t("loading");
@@ -1346,12 +1377,24 @@ async function uploadKyc() {
       const avUrl = db.storage.from("avatars").getPublicUrl(avPath).data.publicUrl;
       await db.from("profiles").update({ avatar: avUrl }).eq("id", me.id);
     }
-    const items = [{ name:"id_front", f:$("fIdF").files[0] }, { name:"id_back", f:$("fIdB").files[0] }, { name:"selfie", f:$("fSf").files[0] }];
+    const items = [
+      { name:"id_front", f:$("fIdF").files[0] },
+      { name:"id_back", f:$("fIdB").files[0] },
+      { name:"selfie", f:$("fSf").files[0] },
+      { name:"face_video", f:$("fVid").files[0] },
+    ];
     if (me.role === "seller") { items.push({ name:"degree", f:$("fDeg").files[0] }); items.push({ name:"degree_selfie", f:$("fDegS").files[0] }); }
     for (const it of items) {
       if (!it.f) continue;
+      if (it.name === "face_video" && it.f.size > 25 * 1024 * 1024) {
+        throw new Error("حجم فيديو السيلفي يجب أن يكون أقل من 25 ميجابايت");
+      }
       const ready = it.f.type.startsWith("image/") ? await compressImage(it.f, { maxDim:1920, maxKB:800, quality:0.85 }) : it.f;
-      const { error } = await db.storage.from("docs").upload(`${me.id}/${it.name}`, ready, { upsert:true }); if (error) throw error;
+      const { error } = await db.storage.from("docs").upload(`${me.id}/${it.name}`, ready, {
+        upsert: true,
+        contentType: it.f.type || (it.name === "face_video" ? "video/mp4" : "image/jpeg"),
+      });
+      if (error) throw error;
     }
     const { error: rErr } = await db.rpc("submit_verification"); if (rErr) throw rErr;
     toast(t("msgSaved")); await loadMe(); nav("me");
