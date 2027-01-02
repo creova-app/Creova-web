@@ -1219,23 +1219,44 @@ async function renderAccount() {
         </form>
       </div>` : ""}
 
-    <div class="card">
-      <form onsubmit="event.preventDefault();saveProfile(this)">
-        <div class="field-row">
-          <div class="form-group"><label>${t("uni")}</label><input name="university_name" value="${esc(me.university_name||"")}" ${me.role==='seller'?'required':''}></div>
-          <div class="form-group"><label>${t("major")}</label><input name="major" value="${esc(me.major||"")}" ${me.role==='seller'?'required':''}></div>
-        </div>
-        <div class="field-row">
-          <div class="form-group"><label>${t("gradYear")}</label><input type="number" name="grad_year" value="${esc(me.grad_year||"")}"></div>
-          <div class="form-group"><label>${t("birthYear")}</label><input type="number" name="birth_year" value="${esc(me.birth_year||"")}"></div>
-        </div>
-        <div class="form-group"><label>${t("bio")}</label><textarea name="bio" rows="2">${esc(me.bio||"")}</textarea></div>
-        ${me.role === "seller" ? `<div class="form-group"><label>${t("skillsLbl")} (${selected.length}/3)</label><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
-          ${allowed.length===0 ? `<span class="mut" style="font-size:12px">${t("skillsWait")}</span>` : CATS.filter(c=>allowed.includes(c.slug)).flatMap(c=>c.subs.map(sub=>`<span class="skill-pill ${selected.includes(sub)?'on':''}" onclick="toggleSkill(this,'${esc(sub)}')">${esc(sub)}</span>`)).join("")}
-        </div></div>` : ""}
-        <button class="btn-pri">${t("save")}</button>
-      </form>
-    </div>
+    ${(() => {
+      const hasSavedProfile = !!(me.university_name || me.major || me.grad_year || me.birth_year || me.bio);
+      if (hasSavedProfile && !window._editProfileOpen) {
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <h3 style="margin:0">✅ بيانات الملف الشخصي محفوظة</h3>
+            <button class="btn-sm" onclick="window._editProfileOpen=true;nav('me')">✏️ تعديل</button>
+          </div>
+          <div class="mut" style="font-size:13px;line-height:1.9">
+            ${me.university_name ? `<div>🎓 ${t("uni")}: <b style="color:var(--txt)">${esc(me.university_name)}</b></div>` : ""}
+            ${me.major ? `<div>📚 ${t("major")}: <b style="color:var(--txt)">${esc(me.major)}</b></div>` : ""}
+            ${me.grad_year ? `<div>📅 ${t("gradYear")}: <b style="color:var(--txt)">${esc(me.grad_year)}</b></div>` : ""}
+            ${me.birth_year ? `<div>🎂 ${t("birthYear")}: <b style="color:var(--txt)">${esc(me.birth_year)}</b></div>` : ""}
+            ${me.bio ? `<div>📝 ${t("bio")}: <b style="color:var(--txt)">${esc(me.bio)}</b></div>` : ""}
+          </div>
+        </div>`;
+      }
+      return `<div class="card">
+        <form onsubmit="event.preventDefault();saveProfile(this)">
+          <div class="field-row">
+            <div class="form-group"><label>${t("uni")}</label><input name="university_name" value="${esc(me.university_name||"")}" ${me.role==='seller'?'required':''}></div>
+            <div class="form-group"><label>${t("major")}</label><input name="major" value="${esc(me.major||"")}" ${me.role==='seller'?'required':''}></div>
+          </div>
+          <div class="field-row">
+            <div class="form-group"><label>${t("gradYear")}</label><input type="number" name="grad_year" value="${esc(me.grad_year||"")}"></div>
+            <div class="form-group"><label>${t("birthYear")}</label><input type="number" name="birth_year" value="${esc(me.birth_year||"")}"></div>
+          </div>
+          <div class="form-group"><label>${t("bio")}</label><textarea name="bio" rows="2">${esc(me.bio||"")}</textarea></div>
+          ${me.role === "seller" ? `<div class="form-group"><label>${t("skillsLbl")} (${selected.length}/3)</label><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+            ${allowed.length===0 ? `<span class="mut" style="font-size:12px">${t("skillsWait")}</span>` : CATS.filter(c=>allowed.includes(c.slug)).flatMap(c=>c.subs.map(sub=>`<span class="skill-pill ${selected.includes(sub)?'on':''}" onclick="toggleSkill(this,'${esc(sub)}')">${esc(sub)}</span>`)).join("")}
+          </div></div>` : ""}
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-pri">${t("save")}</button>
+            ${hasSavedProfile ? `<button type="button" class="btn-sm" onclick="window._editProfileOpen=false;nav('me')">إلغاء</button>` : ""}
+          </div>
+        </form>
+      </div>`;
+    })()}
 
     <div class="card">
       <h3 style="margin-bottom:10px">${t("myOrders")} (${(orders||[]).length})</h3>
@@ -1358,6 +1379,7 @@ async function saveProfile(f) {
       saved = data;
     }
     if (saved) me = { ...me, ...saved };
+    window._editProfileOpen = false;
     await loadMe();
     toast(t("msgSaved"));
     nav("me");
